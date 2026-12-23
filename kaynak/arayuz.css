@@ -128,3 +128,4 @@
 @media(forced-colors:active){.c,.s,.oner button,.ilg button,.bag a,.kays a,.tar li,.yaz,.tam,.ayr,.cub button,.ac,.pn{border:1px solid}.sah,.hal{display:none}}
 
 .c p.sik{margin:2px 0}
+.c a.ku{color:var(--vurgu);font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;padding:6px 0}

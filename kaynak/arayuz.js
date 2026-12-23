@@ -46,7 +46,7 @@
   function metin(y) { // **kalın**, - madde, 1. sıra
     var f = document.createDocumentFragment(), l = null;
     y.split('\n').forEach(function (s) {
-      var m = s.match(/^(-|\d+\.) (.*)/), ic = kacir(m ? m[2] : s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'), t = m && (m[1] === '-' ? 'UL' : 'OL');
+      var m = s.match(/^(-|\d+\.) (.*)/), ic = kacir(m ? m[2] : s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(<strong>)?\bKuARK\b(<\/strong>)?/g, function (x, a, b) { return (a && !b ? a : '') + '<a class="ku" href="https://oyun.idu.edu.tr" target="_blank" rel="noopener" aria-label="KuARK' + T('yeniS') + '">KuARK</a>' + (b && !a ? b : ''); }), t = m && (m[1] === '-' ? 'UL' : 'OL');
       if (m) { if (!l || l.tagName !== t) { l = el(t); f.appendChild(l); } var li = el('li'); li.innerHTML = ic; l.appendChild(li); }
       else { l = null; var p = el('p'); p.innerHTML = ic; f.appendChild(p); }
     }); return f;

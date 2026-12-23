@@ -4,7 +4,7 @@
   python3 tara.py --tam     bütün site (ilk kurulumda ve haftada bir)
   python3 tara.py           yalnızca yeni ve değişen içerik (yarım saatte bir)
 """
-import argparse, collections, hashlib, io, json, re, shutil, subprocess, sys, tempfile, time, pathlib, urllib.parse as U
+import argparse, collections, hashlib, io, json, re, shutil, subprocess, sys, tempfile, threading, time, pathlib, urllib.parse as U
 try: import fcntl
 except ImportError: fcntl = None                    # Windows
 import httpx
@@ -130,7 +130,7 @@ TARIHLI = r"""() => { document.querySelectorAll('[data-idil]').forEach(e => e.re
 class Gezgin:
     def __init__(s, v, tarayici):
         s.v, s.http = v, httpx.Client(headers={"User-Agent": KIMLIK}, follow_redirects=True, timeout=40)
-        s.sekme = tarayici.new_page(user_agent=KIMLIK); s.sekme.route("**/*", lambda r: r.abort() if r.request.resource_type in ("media", "font") else r.continue_())
+        s.sekme = tarayici.new_page(user_agent=KIMLIK); s.sekme.route("**/*", lambda r: r.abort() if r.request.resource_type in ("media", "font", "image") else r.continue_())
         s.sekme.on("dialog", lambda d: d.dismiss()); s.degisen, s.say, s.hatali = set(), 0, collections.Counter()
 
     def ac(s, u):
@@ -271,26 +271,45 @@ def calis(tam, dakika=0):
     with sync_playwright() as p:
         t = p.chromium.launch(); g = Gezgin(v, t); sss_al(v, g)
         bas = [duzelt(u) for u in AYAR["baslangic"]]; bas = [u for u in bas if u]
-        once = bas if tam or not v.execute("SELECT 1 FROM sayfa WHERE tur='liste'").fetchone() else \
+        suren = v.execute("SELECT 1 FROM bilgi WHERE ad='tam_suruyor'").fetchone()
+        once = [] if tam and suren else bas if tam or not v.execute("SELECT 1 FROM sayfa WHERE tur='liste'").fetchone() else \
             list(dict.fromkeys(bas + [r["url"] for r in v.execute("SELECT url FROM sayfa WHERE tur='duyuru' AND tarih>=date('now','-21 day') AND son<datetime('now','localtime','-20 hour') ORDER BY son LIMIT 40")]))
         gorulen = set()
         for u in once:
             if time.time() > bitis: break
             gorulen.add(u); g.sayfa(u); v.execute("DELETE FROM kuyruk WHERE url=?", (u,)); v.commit()
-        suren = v.execute("SELECT 1 FROM bilgi WHERE ad='tam_suruyor'").fetchone()
         if tam and not suren: v.executemany("INSERT OR IGNORE INTO kuyruk VALUES(?,?)", [(r["url"], simdi()) for r in v.execute("SELECT url FROM sayfa WHERE tur NOT IN ('sss')").fetchall() if r["url"] not in gorulen]); v.commit()
         if tam: v.execute("INSERT OR REPLACE INTO bilgi VALUES('tam_suruyor',?)", (simdi(),)); v.commit()
         sinir = AYAR["en_cok_sayfa"] if tam else 250
-        while g.say < sinir and time.time() < bitis:
-            r = v.execute("SELECT url FROM kuyruk ORDER BY (url LIKE '%duyuru%' OR url LIKE '%detail%') DESC, eklendi LIMIT 1").fetchone()
-            if not r:
-                if tam: v.execute("DELETE FROM bilgi WHERE ad='tam_suruyor'"); v.execute("INSERT OR REPLACE INTO bilgi VALUES('tam_bitti',?)", (str(time.time()),)); v.commit()
-                break
-            v.execute("DELETE FROM kuyruk WHERE url=?", (r["url"],)); v.commit()
-            if r["url"] in gorulen: continue
-            gorulen.add(r["url"]); g.sayfa(r["url"])
-            if g.say % 50 == 0: print(f"  {g.say} sayfa gezildi")
         t.close()
+    kilit, durum, hepsi, t0 = threading.Lock(), {"say": g.say, "calisan": 0}, [g], time.time()
+    def isci():                                             # her işçinin kendi tarayıcısı ve veritabanı bağlantısı var
+        w = baglan()
+        with sync_playwright() as p:
+            t = p.chromium.launch(); y = Gezgin(w, t); hepsi.append(y)
+            while time.time() < bitis:
+                with kilit:
+                    if durum["say"] >= sinir: break
+                    r = w.execute("SELECT url FROM kuyruk ORDER BY (url LIKE '%duyuru%' OR url LIKE '%detail%') DESC, eklendi LIMIT 1").fetchone()
+                    if r:
+                        w.execute("DELETE FROM kuyruk WHERE url=?", (r["url"],)); w.commit()
+                        if r["url"] in gorulen: continue
+                        gorulen.add(r["url"]); durum["calisan"] += 1; durum["say"] += 1; n = durum["say"]
+                    elif not durum["calisan"]: break
+                if not r: time.sleep(1); continue           # kuyruk boş ama başka işçi yeni bağlantı bulabilir
+                try: y.sayfa(r["url"])
+                except Exception as h: w.rollback(); print("  atlandı:", r["url"], str(h)[:90])
+                finally:
+                    with kilit: durum["calisan"] -= 1
+                if n % 50 == 0: print(f"  {n} sayfa gezildi, sayfa başına {(time.time() - t0) / max(1, n - g.say):.1f} sn")
+            t.close()
+        w.close()
+    L = [threading.Thread(target=isci) for _ in range(AYAR.get("isci", 1))]
+    for x in L: x.start()
+    for x in L: x.join()
+    if tam and time.time() < bitis and durum["say"] < sinir and not v.execute("SELECT 1 FROM kuyruk").fetchone():
+        v.execute("DELETE FROM bilgi WHERE ad='tam_suruyor'"); v.execute("INSERT OR REPLACE INTO bilgi VALUES('tam_bitti',?)", (str(time.time()),)); v.commit()
+    g.degisen = set().union(*(x.degisen for x in hepsi)); g.hatali = sum((x.hatali for x in hepsi), collections.Counter()); g.say = durum["say"]
     for b in AYAR.get("gecersiz_belgeler", []):          # sonradan geçersiz sayılan belgeler bellekten de çıkar
         for r in v.execute("SELECT url FROM sayfa WHERE url LIKE ?", ("%/" + b,)).fetchall():
             with v: sil_parca(v, r["url"]); v.execute("DELETE FROM sayfa WHERE url=?", (r["url"],))
