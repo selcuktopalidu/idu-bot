@@ -23,7 +23,7 @@
     ['sure', /\b(sure\w*|kac (is gunu|gun\w*|hafta|ay|yil|yariyil|donem)|how long|how many (days|weeks|years|semesters))\b/, /(\d+\)?|(^|\s)(bir|iki|üç|dört|beş|altı|yedi|sekiz|dokuz|on|yirmi|otuz)( iki| beş)?)\s?(\(\d+\) )?(iş )?(gün|hafta|ay|yıl|yarıyıl|dönem|days|weeks)/i],
     ['kisi', /\b(kim|kimdir|kimler|who|hocasi|hocalari|baskani|dekani|muduru|sekreteri|koordinatoru|danismani|sorumlusu)\b/, /\b(Prof|Doç|Dr|Öğr|Arş|Uzm|Yrd)\.\s?|\b[A-ZÇĞİÖŞÜ][a-zçğıöşü]+ [A-ZÇĞİÖŞÜ]{2,}\b/],
     ['posta', /\b(e ?posta\w*|mail\w*|email)\b/, /[\w.+-]+@[\w-]+\.[\w.]+/],
-    ['tel', /\b(telefon\w*|numara\w*|dahili|phone|fax|faks)\b/, /(\(?0?\s?232\)?[\s\d]{7,}|\b299 ?\d\d ?\d\d|dahili|\b\d{3} \d{2} \d{2}\b)/i],
+    ['tel', /\b(telefon\w*|numara\w*|dahili|phone|fax|faks)\b/, /((\+90\s?)?\(?0?\s?232\)?[\s\d]{7,}|\b299 ?\d\d ?\d\d|dahili|\b\d{3} \d{2} \d{2}\b)/i],
     ['para', /\b(ucret\w*|kac (tl|lira|para)|fiyat\w*|ne kadar|harc\w*|fee|cost|price)\b/, /\d[\d.,]*\s?(TL|₺|lira|avro|euro|€|\$|USD)/i],
     ['sayi', /\b(kac|kacinci|sayisi|en az|en fazla|yuzde|how (many|much|long))\b/, /\d|(^|\s)(iki|üç|dört|beş|altı|yedi|sekiz|dokuz|on|yirmi|otuz)\s/i],
     ['yer', /\b(nerede|nereye|nerde|neresi|adres\w*|hangi (kampus|salon|derslik|amfi|bina|kat)\w*|where|address)\b/, /\b(yerleşke|kampüs|kat\b|blok|cad\.|cadde|bulvar|mah\.|mahalle|sokak|bina|oda|salon|No:|amfi|[A-Z]-\d{3})/i]];
@@ -40,6 +40,10 @@
 
   var FIILEK = /(^[dt]$|d[iu]|t[iu]|m[iu]s|acak|ecek|m[ae]k|yor)$/;
   function Arsiv(adres) { this.kok = adres.replace(/\/?$/, '/'); this.dosya = {}; this.ust = null; }
+  var ADLAR = { dis: 'Diş Hekimliği Fakültesi', egitim: 'Eğitim Fakültesi', fef: 'Fen-Edebiyat Fakültesi', gsf: 'Güzel Sanatlar Fakültesi', hukuk: 'Hukuk Fakültesi', iibf: 'İktisadi ve İdari Bilimler Fakültesi', mimarlik: 'Mimarlık Fakültesi', muhendislik: 'Mühendislik Fakültesi', sbf: 'Sağlık Bilimleri Fakültesi', tip: 'Tıp Fakültesi', lisansustu: 'Lisansüstü Eğitim Enstitüsü', ydyo: 'Yabancı Diller Yüksekokulu', shmyo: 'Sağlık Hizmetleri MYO', myo: 'Meslek Yüksekokulu', bidb: 'Bilgi İşlem Daire Başkanlığı', pdb: 'Personel Daire Başkanlığı', oidb: 'Öğrenci İşleri Daire Başkanlığı', sksdb: 'Sağlık, Kültür ve Spor Daire Başkanlığı', kutuphane: 'Kütüphane', international: 'Uluslararası İlişkiler Ofisi', bap: 'BAP Koordinatörlüğü', kalite: 'Kalite Koordinatörlüğü', idusem: 'Sürekli Eğitim Merkezi', matematik: 'Matematik Bölümü', psikoloji: 'Psikoloji Bölümü', sosyoloji: 'Sosyoloji Bölümü', eem: 'Elektrik-Elektronik Mühendisliği', bme: 'Biyomedikal Mühendisliği', endustri: 'Endüstri Mühendisliği', hemsirelik: 'Hemşirelik Bölümü', ftr: 'Fizyoterapi ve Rehabilitasyon Bölümü', beslenme: 'Beslenme ve Diyetetik Bölümü', isletme: 'İşletme Bölümü', iktisat: 'İktisat Bölümü', peyzaj: 'Peyzaj Mimarlığı Bölümü', idudilmer: 'Dil Eğitimi Merkezi (DİLMER)', tto: 'Teknoloji Transfer Merkezi', www: 'İzmir Demokrasi Üniversitesi' };
+  // "İletişim", "Yönetim" gibi başlıklar tek başına anlaşılmaz: hangi birimin sayfası olduğu eklenir
+  Arsiv.ev = function (url) { var m = String(url).match(/^https?:\/\/([^.\/]+)\.idu\.edu\.tr/); return m ? ADLAR[m[1]] || m[1] + '.idu.edu.tr' : ''; };
+  Arsiv.tamAd = function (bas, url) { var e = Arsiv.ev(url), a = katla(bas); return !e || bas.length > 60 || a.indexOf(katla(e).slice(0, 9)) >= 0 || e === ADLAR.www && bas.length > 34 ? bas : bas + ', ' + e; };
   Arsiv.katla = katla; Arsiv.govde = govde; Arsiv.kelimeler = kelimeler;
   Arsiv.prototype.al = function (ad) {
     var s = this; if (!this.dosya[ad]) this.dosya[ad] = this.getir(ad === 'dizin' ? 'dizin.json' : this.ust.surum + '/' + ad + '.json', ad === 'dizin').catch(function (h) { delete s.dosya[ad]; throw h; });
@@ -72,6 +76,7 @@
     if (rol) q.forEach(function (o) { if (new RegExp('^(' + ROLLER.filter(function (x) { return x[0] === rol; })[0][1] + ')').test(o.k)) o.rol = 1; else if (/^yardimc|^vice/.test(o.k)) o.yard = 1; });
     if (bir) { var bk = kelimeler(bir.soz).map(govde); q.forEach(function (o) { if (bk.indexOf(o.k) >= 0) o.b = 1; }); }
     else if (/ (universite(miz|nin|si)?\w*|university) /.test(h)) bir = { ev: 'www', soz: '' };
+    if (!bir && / uyeleri /.test(h) && !/ (fakulte|bolum|enstitu|yuksekokul|merkez)/.test(h)) bir = { ev: 'www', soz: '' };
     var onc = h.match(/ (\S+) universitesi/); // başka bir üniversitenin kişileri
     return { q: q, tur: t, h: h, en: dil === 'en', birim: bir, rol: rol, yard: / yardimci| vice /.test(h), cok: / kimler |lari |leri |hocalar/.test(h), hoca: / (hoca|ogretim (uye|eleman)|akademik (kadro|personel)|academic staff|professors)/.test(h), uye: / uyeleri | members /.test(h), dis: / en (iyi|kotu|kolay|zor|guzel|yakisikli|sevilen) .*(hoca|ogretmen|dekan|akademisyen)/.test(h) || onc && t.some(function (x) { return x[0] === 'kisi'; }) && !/^(demokrasi|idu|izmir|engelsiz|cocuk|bizim|hangi)$/.test(onc[1]) };
   }

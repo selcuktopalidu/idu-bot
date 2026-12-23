@@ -12,7 +12,7 @@ const a = new A('x'); a.getir = async y => JSON.parse(fs.readFileSync(P.join(B, 
     const es = A.esik(r, q, dil), x = es != null ? await a.ara(q, dil) : null, kul = !!(x && x.tam) && x.guven >= es;
     if (!kul && r.eksik && r.tur === 'madde') r.zayif = true;
     const s = kul ? 'SİTE' : r.tur === 'madde' ? (r.zayif ? (x && x.guven >= .8 ? 'YAKIN' : 'HAZIR?') : 'HAZIR') : r.tur === 'yok' ? 'YOK' : r.tur.toUpperCase(); say[s] = (say[s] || 0) + 1;
-    console.log(`#${++no} ${q}\n   ${s}` + (kul ? ` ${x.guven.toFixed(2)} [${x.bas.slice(0, 80)}] ${x.tarih} ${x.url.slice(8, 90)}\n   > ${x.satir.join(' / ').slice(0, 330)}` : ` ${r.m ? r.m.b : r.b ? r.b[0] : r.ms ? r.ms.map(m => m.b).join(' | ') : ''}` + (x ? `\n   (aday ${x.guven.toFixed(2)} [${x.bas.slice(0, 70)}] ${x.satir.join(' / ').slice(0, 150)})` : '')));
+    console.log(`#${++no} ${q}\n   ${s}` + (kul ? ` ${x.guven.toFixed(2)} [${A.tamAd(x.bas, x.url).slice(0, 90)}] ${x.tarih} ${x.url.slice(8, 90)}\n   > ${x.satir.join(' / ').slice(0, 330)}` : ` ${r.m ? r.m.b : r.b ? r.b[0] : r.ms ? r.ms.map(m => m.b).join(' | ') : ''}` + (x ? `\n   (aday ${x.guven.toFixed(2)} [${x.bas.slice(0, 70)}] ${x.satir.join(' / ').slice(0, 150)})` : '')));
   }
   console.log(say);
 })();

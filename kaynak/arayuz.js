@@ -197,7 +197,7 @@
   }
   // ---- bütün site: taranmış sayfaların dizini ----
   var arsiv = ayar.arsiv ? new Arsiv(new URL(ayar.arsiv, betik.src || location.href).href) : null, arsSon = '';
-  function sayfalar(l) { var k = el('div', 'kays'); l.forEach(function (x) { var a = bag(x[0], x[1]); if (x[2]) a.appendChild(el('small', '', tarihYaz(x[2]))); k.appendChild(a); }); return k; }
+  function sayfalar(l) { var k = el('div', 'kays'); l.forEach(function (x) { var a = bag(Arsiv.tamAd(x[0], x[1]), x[1]); if (x[2]) a.appendChild(el('small', '', tarihYaz(x[2]))); k.appendChild(a); }); return k; }
   function arsivMi(r, soru) { return arsiv && !r.butun && Arsiv.esik(r, soru, dil) != null || arsiv && r.butun; }
   function arsivCevap(a, r, soru) {
     if (!a || !a.tam) {
@@ -205,13 +205,13 @@
       var y = el('div', 'c'); y.lang = dil; y.appendChild(gizli(bilgi.ad + ': ')); y.appendChild(el('p', '', T('arsYakin'))); y.appendChild(sayfalar([[a.bas, a.url, a.tarih]].concat(a.diger))); if (r.m || r.ms) y.appendChild(sorular(r.ms || [r.m])); y.appendChild(insan(soru, T('yokL'), true)); return y;
     }
     var c = el('div', 'c'); c.lang = dil; c.appendChild(gizli(bilgi.ad + ': ')); c.appendChild(el('p', 'not', a.tarih ? T('arsKay').replace('{T}', tarihYaz(a.tarih)) + ':' : T('arsKaySiz')));
-    var h = el('h2', '', a.bas); h.lang = 'tr'; c.appendChild(h);
+    var h = el('h2', '', Arsiv.tamAd(a.bas, a.url)); h.lang = 'tr'; c.appendChild(h);
     var st = (a.etiket ? [a.etiket] : []).concat(a.satir.filter(function (x) { return x !== a.bas; })).map(function (x) { return x.replace(/\*/g, '').replace(/^[-•·]\s*/, '- '); });
     var kisa = st.length > 2 && st.every(function (x) { return x.length < 90; }), m = metin(st.map(function (x, i) { var v = x; a.bic.forEach(function (b) { if (v === x) v = x.replace(b, function (t) { return /kisi|sayi/.test(a.tur.join()) || !t.trim() ? t : '**' + t.trim() + '**' + (/\s$/.test(t) ? ' ' : ''); }); }); return v; }).join('\n'));
     [].forEach.call(m.children, function (e) { e.lang = 'tr'; if (kisa) e.classList.add('sik'); }); c.appendChild(m);
     if (a.liste) c.appendChild(el('p', 'not', T('arsListe')));
     if (a.gun > 400) c.appendChild(el('p', 'uyari', T('arsEski'))); if (T('arsDil')) c.appendChild(el('p', 'not', T('arsDil')));
-    c.appendChild(kaynak([a.bas, a.url])); if (r.tur === 'birim') c.appendChild(baglar([[T('birimL'), r.b[1]]]));
+    c.appendChild(kaynak([Arsiv.tamAd(a.bas, a.url), a.url])); if (r.tur === 'birim') c.appendChild(baglar([[T('birimL'), r.b[1]]]));
     if (a.diger.length) { c.appendChild(el('p', 'not', T('arsDiger'))); c.appendChild(sayfalar(a.diger)); } return c;
   }
   function uymuyor(r, a) { if (r.eksik && r.tur === 'madde') r.zayif = true; return r; }
