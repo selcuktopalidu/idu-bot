@@ -107,3 +107,15 @@ if f.exists():
                 n += 1; print("  >", m[0].strip(), "|", r["url"] if a == "*" or a[-1] == "*" else "")
                 break
             if n > 14: break
+
+bas("UNVAN UYUŞMAZLIĞI")
+UN = re.compile(r"(Prof\.? ?Dr\.?|Doç\.? ?Dr\.?|Dr\.? ?Öğr\.? ?Üyesi|Öğr\.? ?Gör\.? ?Dr\.?|Öğr\.? ?Gör\.?|Arş\.? ?Gör\.? ?Dr\.?|Arş\.? ?Gör\.?)[ \t]+((?:[A-ZÇĞİÖŞÜ][a-zçğıöşü]+|[A-ZÇĞİÖŞÜ]{2,})(?:[ \t]+(?:[A-ZÇĞİÖŞÜ][a-zçğıöşü]+|[A-ZÇĞİÖŞÜ]{2,})){1,3})")
+SAY = re.compile(r"kurul|komisyon|yönetim|kadro|personel|koordinatör|başkan|dekan|müdür|ekip|üyeler|temsilci")
+c = collections.defaultdict(lambda: collections.defaultdict(list))
+for r in S:
+    b = kucuk(r["baslik"])
+    if not SAY.search(b) or "english" in b or re.search(r"rapor|proje|karar|tutanak|yönetmeli|yönerge", b): continue
+    for m in UN.finditer(r["metin"]):
+        c[" ".join(katla(m[2]).split())][re.sub(r"[ .]", "", katla(m[1]))].append((ev(r["url"]), r["baslik"][:38], r["url"].split("?")[-1]))
+for ad, a in sorted(c.items()):
+    if len(a) > 1 and not any(ad != x and x.startswith(ad + " ") for x in c): print("-", ad, "|", " || ".join(f"{u}: " + "; ".join(f"{p}/{q}/{s}" for p, q, s in dict.fromkeys(l)) for u, l in a.items())[:900])
