@@ -26,7 +26,8 @@ def calis(cikis, v=None):
         for x, k in ((m, 1), (sayfa[r["url"]]["baslik"], 3), (ilk, 1.5)):
             for w in kelimeler(x):
                 if w not in DUR and (len(w) > 1 or w.isdigit()): c[govde(w)] += k
-        agir.append(c); boy.append(sum(c.values())); dag.update(c.keys())
+        boy.append(sum(c.values())); c["zz" + (re.match(r"https?://([^./]+)", r["url"]) or ["", ""])[1]] = 1      # hangi birimin sitesi
+        agir.append(c); dag.update(c.keys())
     N, ort = len(satir), sum(boy) / max(1, len(boy)); ters = collections.defaultdict(list)
     for i, c in enumerate(agir):
         for t, f in c.items(): ters[t].append((i, f * 2.2 / (f + 1.2 * (.3 + .7 * boy[i] / ort))))
