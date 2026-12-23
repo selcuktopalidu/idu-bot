@@ -129,3 +129,9 @@
 
 .c p.sik{margin:2px 0}
 .c a.ku{color:var(--vurgu);font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;padding:6px 0}
+.kim h1.slo{position:relative;width:clamp(96px,100vw - 230px,148px);padding:8px 11px 7px;box-sizing:border-box;font-size:0!important;line-height:0;transform:none;filter:none!important;-webkit-text-stroke:0!important;background:#153453;border-radius:14px 4px 14px 4px;box-shadow:0 0 0 1.5px #e2d1a3}.kim h1.slo svg{display:block;width:100%;height:auto}.kim h1.slo path{stroke:#e2d1a3;stroke-width:5}
+@media(min-width:900px){.sayfa .kim h1.slo,.sayfa.kucuk .kim h1.slo{width:clamp(210px,19vw,300px);padding:14px 20px 12px;border-radius:20px 5px 20px 5px}}
+:host([data-karsit]) .kim h1.slo{background:#000;box-shadow:0 0 0 2px #fff}
+@media(min-width:900px){.sayfa .cub,.sayfa.kucuk .cub{top:calc(28px + clamp(210px,19vw,300px)*.42 + 14px)}}
+@media(max-width:899px){.pn:not(.kucuk) .kim p{max-width:186px}}
+@media(min-width:900px){.sayfa .ayr{top:calc(28px + clamp(210px,19vw,300px)*.42 + 68px)}}

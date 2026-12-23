@@ -24,7 +24,7 @@ yazi = ""
 for ad, ar in (("temel", "U+0000-00FF,U+2000-206F"), ("ek", "U+0100-024F")):
     b = base64.b64encode((k / f"yazi-{ad}.woff2").read_bytes()).decode()
     yazi += f'@font-face{{font-family:"Mona IDU";font-weight:200 900;font-stretch:75% 125%;font-display:swap;unicode-range:{ar};src:url(data:font/woff2;base64,{b}) format("woff2")}}'
-js = oku("arayuz.js").replace("/*BILGI*/null", json.dumps(bilgi, ensure_ascii=False, separators=(",", ":"))).replace("/*YAZI*/''", json.dumps(yazi, ensure_ascii=False)).replace("/*CSS*/''", json.dumps(oku("arayuz.css"), ensure_ascii=False))
+js = oku("arayuz.js").replace("/*BILGI*/null", json.dumps(bilgi, ensure_ascii=False, separators=(",", ":"))).replace("/*YAZI*/''", json.dumps(yazi, ensure_ascii=False)).replace("/*SLOGAN*/''", json.dumps(oku("slogan.svg").replace("<svg ", '<svg aria-hidden="true" '), ensure_ascii=False)).replace("/*CSS*/''", json.dumps(oku("arayuz.css"), ensure_ascii=False))
 import re, ast
 soz = ast.literal_eval(re.search(r"^SOZLUK = (\{.*\})$", (K / "yapay-zeka/ortak.py").read_text(encoding="utf-8"), re.M)[1])
 ars = oku("arsiv.js").replace("/*SOZLUK*/{}", json.dumps(soz, ensure_ascii=False, separators=(",", ":")))
