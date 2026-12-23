@@ -1,6 +1,6 @@
 name: Siteyi tara ve yayınla
 on:
-  schedule: [{cron: "23 0 * * *"}]   # her gece 03.23 (Türkiye)
+  schedule: [{cron: "0 11 * * *"}]   # her gün 14.00 (Türkiye)
   workflow_dispatch: {inputs: {dakika: {description: "Tarama süresi (dakika)", default: "300"}}}
 permissions: {contents: read, pages: write, id-token: write}
 concurrency: {group: tara, cancel-in-progress: false}

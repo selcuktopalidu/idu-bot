@@ -34,7 +34,7 @@ Ayrıntılar: [SITE-TARAMA.md](SITE-TARAMA.md)
 
 ## Nasıl çalışır
 
-- Herkese açık idu.edu.tr sayfaları her gece bir kez taranır ve bir arama dizini çıkarılır. robots.txt kurallarına uyulur; giriş isteyen sistemler (OBS, EBYS, e-posta) taranmaz.
+- Herkese açık idu.edu.tr sayfaları her gün 14.00’te bir kez taranır ve bir arama dizini çıkarılır. robots.txt kurallarına uyulur; giriş isteyen sistemler (OBS, EBYS, e-posta) taranmaz.
 - Soru, ziyaretçinin tarayıcısında yanıtlanır. Yazılanlar cihazdan çıkmaz, kayıt tutulmaz, çerez kullanılmaz.
 - Dosyalar GitHub'dan yüklendiği için ziyaretçinin IP adresini GitHub görür.
 - Bot metin üretmez; sitede yazanı kaynağıyla gösterir. Yanılabilir, bağlayıcı olan kaynak sayfadır.

@@ -22,7 +22,7 @@ Bitince `yayin` klasörünü `/asistan/` olarak sunucuya koyun. Kendi sayfası h
 ## Sürekli güncel tutma
 
 - **Bilgi İşlem sunucusu:** `23 3 * * * /yol/idu-asistan/tara-dizinle.sh --dakika 300`
-- **GitHub:** depoya koyun, Settings, Pages bölümünde kaynağı "GitHub Actions" seçin. `.github/workflows/tara.yml` her gece 03.23'te bir kez tarar ve botu yayınlar. Site yurt dışından gelen bağlantıları engelliyorsa bu yol çalışmaz.
+- **GitHub:** depoya koyun, Settings, Pages bölümünde kaynağı "GitHub Actions" seçin. `.github/workflows/tara.yml` her gün 14.00'te bir kez tarar ve botu yayınlar. Site yurt dışından gelen bağlantıları engelliyorsa bu yol çalışmaz.
 
 ## Alınmayanlar
 
