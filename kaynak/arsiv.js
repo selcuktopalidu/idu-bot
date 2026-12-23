@@ -144,7 +144,7 @@
     l.forEach(function (x) {
       var ktb = katla(x.s[1]); if (c.uye) { var bg = gecen(x.s[1], c.q); if (!nit.length || !nit.every(function (o) { return bg[c.q.indexOf(o)] || x.ev && o.b; }) || !c.birim && !/\/\/www\./.test(x.s[0]) && !/fakul|enstitu|yuksekokul/.test(c.h) && en) return; } else if (!/akademik (personel|kadro)|ogretim (uye|eleman)|academic/.test(ktb)) return; var S = x.m.split('\n').map(function (t) { return t.trim(); }).filter(Boolean), ad = [];
       S.forEach(function (t, i) { var a = t.length < 90 && isim(t); if (!a) return; var j = i + 1; while (j < S.length && j < i + 4 && !isim(S[j])) j++; var v = gecen(S.slice(i, j).join(' '), c.q), b = gecen(x.s[1], c.q); if (nit.every(function (o) { var n = c.q.indexOf(o); return v[n] || b[n] || x.ev && o.b; }) && !ad.some(function (z) { return z.slice(-12) === a.slice(-12); })) ad.push(a); });
-      if (!ad.length) return; if (en && en.x.s[0] === x.s[0]) ad.forEach(function (a) { if (en.ad.indexOf(a) < 0) en.ad.push(a); }); else if (!en || ad.length > en.ad.length + 2) en = { x: x, ad: ad };
+      if (!ad.length) return; if (en && en.x.s[0] === x.s[0]) ad.forEach(function (a) { if (!en.ad.some(function (z) { return z.slice(-12) === a.slice(-12); })) en.ad.push(a); }); else if (!en || (c.birim ? ad.length > en.ad.length + 2 : /\/\/www\./.test(x.s[0]) && !/\/\/www\./.test(en.x.s[0]) || ad.length > en.ad.length + 2 && !/\/\/www\./.test(en.x.s[0]))) en = { x: x, ad: ad };
     }); return en;
   }
   function sec(l, c) {
@@ -154,9 +154,9 @@
       var bs = gecen(x.s[1], c.q), bp = 0, tp = 0; c.q.forEach(function (o, n) { tp += o.idf; bp += o.idf * (bs[n] || 0); }); x.bas = bp / tp; x.p *= 1 + .8 * x.bas; if (c.tur.some(function (t) { return /tel|posta|yer/.test(t[0]); }) && /iletisim|contact/.test(katla(x.s[1])) && (!c.birim || x.ev)) { x.p *= 2; x.ilet = 1; }
       if (x.s[2]) { var g = (bugun - Date.parse(x.s[2])) / 864e5; x.gun = g; if (!eskiSoru) x.p *= g < 60 ? 1.15 : g < 330 ? 1 : g < 700 ? .72 : .5; }
       if (x.s[3] === 'sayfa') x.p *= 1.12; else if (/[?&]type=1(&|$)|detailType=news|bulten\./.test(x.s[0])) x.p *= .65; // haberler bilgi sayfalarından sonra gelir
-      if (/kurulu|komisyon|paydas/.test(katla(x.s[1])) && !/ (kurul|komisyon|paydas|uye)/.test(c.h)) x.p *= .55; if (c.en && /signature|name-surname/i.test(x.m)) x.p *= .3;
+      if (/kurulu|komisyon|paydas/.test(katla(x.s[1])) && !/ (kurul|komisyon|paydas|uye)/.test(c.h)) x.p *= .55; if (c.en && /signature|name-surname/i.test(x.m)) x.p *= .02; if (/\/\/international\./.test(x.s[0]) && !x.ev) x.p *= .7;
       if (/mevzuat\.gov\.tr/.test(x.s[0]) && !/ (kanun|madde|mevzuat|yonetmelik|law|regulation)/.test(c.h)) x.p *= .5;
-      if (c.birim && !x.ev && c.birim.ev !== 'www' && !/\/\/www\./.test(x.s[0])) x.p *= .75;
+      if (c.birim && !x.ev && !/\/\/www\./.test(x.s[0])) x.p *= c.birim.ev === 'www' ? .6 : .75;
       // cümle penceresi
       var S = cumleler(x.m), V = S.map(function (t) { return gecen(t, c.q); }), en = null;
       var T = S.map(function (t) { return c.tur.some(function (u) { return u[2].test(t); }); });
