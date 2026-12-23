@@ -35,6 +35,6 @@ cikti = "/* İDÜ öğrenci asistanı. Selçuk Topal, selcuk.topal@idu.edu.tr. Y
 simge = K / "logo/idu-bot-logo.svg"
 if simge.exists(): (y / "logo.svg").write_text(simge.read_text(encoding="utf-8"), encoding="utf-8")
 BAS = '<!doctype html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>İDÜ öğrenci asistanı</title>\n<meta name="description" content="İzmir Demokrasi Üniversitesi öğrenci asistanı">\n<link rel="icon" type="image/svg+xml" href="logo.svg">\n<meta name="theme-color" content="#0c1246">\n<style>html,body{margin:0;height:100%;background:#0c1246}</style>\n</head>\n<body>\n'
-(y / "index.html").write_text(BAS + '<script src="asistan.js" data-mod="sayfa" data-arsiv="bellek/"></script>\n</body>\n</html>\n', encoding="utf-8")
+(y / "index.html").write_text(BAS + '<script src="asistan.js?v=' + __import__("hashlib").md5(cikti.encode()).hexdigest()[:8] + '" data-mod="sayfa" data-arsiv="bellek/"></script>\n</body>\n</html>\n', encoding="utf-8")
 (K / "onizleme.html").write_text(BAS + '<script data-mod="sayfa">' + cikti.replace("</script", "<\\/script") + "</script>\n</body>\n</html>\n", encoding="utf-8")
 print("tamam:", len(idler), "Türkçe,", len(en["maddeler"]), "İngilizce konu,", (y / "asistan.js").stat().st_size // 1024, "KB")

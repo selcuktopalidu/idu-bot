@@ -51,8 +51,14 @@
   Arsiv.tamAd = function (bas, url) { var e = Arsiv.ev(url), a = katla(bas); return !e || bas.length > 60 || a.indexOf(katla(e).slice(0, 9)) >= 0 || e === ADLAR.www && bas.length > 34 ? bas : bas + ', ' + e; };
   Arsiv.katla = katla; Arsiv.govde = govde; Arsiv.kelimeler = kelimeler;
   Arsiv.prototype.al = function (ad) {
-    var s = this; if (!this.dosya[ad]) this.dosya[ad] = this.getir(ad === 'dizin' ? 'dizin.json' : this.ust.surum + '/' + ad + '.json', ad === 'dizin').catch(function (h) { delete s.dosya[ad]; throw h; });
-    return this.dosya[ad];
+    var s = this, D = this.dosya; if (!D[ad]) D[ad] = this.getir(ad === 'dizin' ? 'dizin.json' + (this.yeni || '') : this.ust.surum + '/' + ad + '.json', ad === 'dizin').catch(function (h) { delete D[ad]; if (s.dosya === D) s.kopuk = true; throw h; });
+    return D[ad];
+  };
+  // site güncellenirken açık kalan sayfa silinmiş dosyaları arar: dizin tazelenip soru bir kez daha denenir
+  Arsiv.prototype.dene = function (is) {
+    var s = this; function tur() { s.kopuk = false; return Promise.resolve().then(is); }
+    function taze() { s.dosya = {}; s.yeni = '?' + Date.now(); return tur().then(function (y) { if (s.kopuk) throw new Error('kopuk'); return y; }); }
+    return tur().then(function (y) { return s.kopuk ? taze() : y; }, taze);
   };
   Arsiv.prototype.getir = function (yol, taze) { return fetch(this.kok + yol, { cache: taze ? 'no-cache' : 'force-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
   Arsiv.prototype.hazir = function () { var s = this; return this.al('dizin').then(function (u) { s.ust = u; s.kova = {}; u.kova.forEach(function (k) { s.kova[k] = 1; }); return u; }); };
@@ -194,7 +200,7 @@
       return en && !(esit && (T.length === 1 || en.p < T.length - .2)) ? { k: R[en.a], net: T.length > 1 } : null;
     }
     function cogul(T) {
-      if (T.length !== 1 || !/ (hoca\w*|bey|hanim) | kim(dir)? /.test(c.h) || !R.__soz[T[0]]) return null; var L = []; for (var a in R) if (a.split(' ').indexOf(T[0]) >= 0) L.push(R[a]);
+      if (T.length !== 1 || kelimeler(c.soru).length > 1 && !/ (hoca\w*|bey|hanim) | kim(dir)? /.test(c.h) || !R.__soz[T[0]]) return null; var L = []; for (var a in R) if (a.split(' ').indexOf(T[0]) >= 0) L.push(R[a]);
       return !L.length || L.length > 8 ? null : { net: true, k: L.length < 2 ? L[0] : [L.map(function (x) { return [x[0][0]].concat(x[0].filter(function (y) { return /@/.test(y); })).join(', '); }), 'Bu adla ' + L.length + ' kişi var', L[0][2], L.map(function (x) { return [x[0][0] + ': ' + x[1], x[2], '']; })] };
     }
     var H = kelimeler(c.soru).filter(function (w) { return w.length > 1 && (R.__soz[w] || !DUR[w] && !SORUDA[w] && !KISIDIS.test(w)); }); return H.length > 1 && ara(H) || ara(ayik(kelimeler(c.soru))) || ara(ayik(kelimeler(c.soru), 1)) || ara(ayik(kel)) || cogul(ayik(kelimeler(c.soru)));
