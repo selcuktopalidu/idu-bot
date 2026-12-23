@@ -70,7 +70,9 @@ GUNAY = re.compile(r"(?<![\d.])(\d{1,2})(?:\s*(?:[-–,]|ve|ile)\s*(\d{1,2}))?\s
 SAAT = re.compile(r"(?<![\d./])([01]?\d|2[0-3])[.:]([0-5]\d)(?![\d./]|\s*(?:tl|tarih))")
 YER = re.compile(r"^(?:[-*•]\s*)?(?:yer|yeri|mekan|adres|salon|platform)\s*[:;]\s*(.{4,110})$", re.I | re.M)
 SALON = re.compile(r"[^\n.;:]*?((?:Rektörlük|Uzundere|Kemalpaşa|Konak|Üçkuyular|Prof\. Dr\. Fuat Sezgin|Konferans|Mavi|Fuaye|Amfi|Derslik)[^\n;:]{0,70}?(?:Salonu|Alanı|Amfisi|Sahası|Merkezi|Atölyesi|Binası|Derslik[^\n]{0,12}))", re.M)
-ETKIN = re.compile(r"seminer|konferans|soylesi|sergi|konser|panel|calistay|turnuva|senlik|atolye|webinar|sempozyum|kongre|toren|bulusma|bilim kafe|bilim cafe|tanitim gunu|kariyer gun|oryantasyon|gosteri|film|tiyatro|dinleti|bilgilendirme toplanti|etkinli")
+ETKIN = re.compile(r"seminer|konferans|soylesi|sergi|konser|panel|calistay|turnuva|senlik|atolye|webinar|sempozyum|kongre|toren|bulusma|bilim kafe|bilim cafe|tanitim gunu|kariyer gun|oryantasyon|gosteri|film|tiyatro|dinleti|bilgilendirme toplanti|etkinli|gunleri\b|festival|fuari\b")
+
+MANSET = re.compile(r"^[ \t]*(.{6,110}?)[ \t]+(\d{1,2}) (" + "|".join("Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık".split()) + r") (20\d\d)[’'](?:da|de|ta|te)\b.{0,20}$", re.M)      # birim sayfasının üstündeki kayan başlık
 
 def etkinlikler(v, bugun=None):                            # duyurulardaki etkinliklerin günü, saati ve yeri; geçmişler yazılmaz
     bugun = bugun or datetime.date.today(); l, gor = [], set()
@@ -78,7 +80,7 @@ def etkinlikler(v, bugun=None):                            # duyurulardaki etkin
         b = " ".join(r["baslik"].split()); kb = ortak.katla(b); ana = re.search(r"//www\.idu.*type=2(&|$)", r["url"])
         if len(b) < 10 or kb == "izmir demokrasi universitesi" or re.search(r"[?&]type=1(&|$)|detailType=news", r["url"]) or not (ana or ETKIN.search(kb)): continue
         if re.search(r"gerceklestirildi|duzenlendi|yapildi|sonuc|kabul|basladi|iptal|ertelen|alim|ilan|sinav|ders program|burs|teslim|kayit", kb): continue
-        ilan = datetime.date.fromisoformat(r["tarih"][:10]); m = YAYIN.sub("", r["metin"], count=1)[:3000]; km = ortak.katla(m); g = []
+        ilan = datetime.date.fromisoformat(r["tarih"][:10]); m = MANSET.sub(lambda x: x[0] if ortak.katla(x[1]).strip(" |") in kb else "", YAYIN.sub("", r["metin"], count=1))[:3000]; km = ortak.katla(m); g = []
         for x in GUNAY.finditer(km):
             if re.search(r"(son|basvuru|kayit)[^\n]{0,40}$", km[max(0, x.start() - 45):x.start()]) or re.match(r"[^\n]{0,25}(kadar|son)", km[x.end():]): continue
             try:
@@ -88,21 +90,30 @@ def etkinlikler(v, bugun=None):                            # duyurulardaki etkin
             except (ValueError, TypeError): continue
             if ilan - datetime.timedelta(3) <= bas <= ilan + datetime.timedelta(150) and son >= bas:
                 once, son2 = km[max(0, x.start() - 25):x.start()], km[x.end():x.end() + 45]
-                p = 3 * bool(re.search(r"tarih\w*\s*[:;]?\s*$", once)) + 1.5 * bool(re.match(r"\W*(pazartesi|sali|carsamba|persembe|cuma|cumartesi|pazar)", son2)) + bool(SAAT.search(son2)) - 2 * (x[0] in kb)
+                dv = re.match(r"\s*(20\d\d)?\s*[-–]\s*\d{1,2}\s+[a-z]+", km[x.end():]) or x[2]
+                gn = re.match(r"\W*(pazartesi|sali|carsamba|persembe|cumartesi|cuma|pazar)\b", son2); GN = ["pazartesi", "sali", "carsamba", "persembe", "cuma", "cumartesi", "pazar"]
+                if gn and GN.index(gn[1]) not in (bas.weekday(), son.weekday()) or not (x[4] or x[7] or gn or ana or dv): continue      # gün adı tutmuyorsa tarih yanlış okunmuştur
+                p = 3 * bool(re.search(r"tarih\w*\s*[:;]?\s*$", once)) + 1.5 * bool(re.match(r"\W*(pazartesi|sali|carsamba|persembe|cuma|cumartesi|pazar)", son2)) + bool(SAAT.search(son2)) + 2 * bool(dv) - 2 * (x[0] in kb)
                 g.append((bas, son, x.end(), p))
         if not g: continue
         sec = max(range(len(g)), key=lambda n: (g[n][3], -n)); bas, son, i, _ = g[sec]
+        if sec and re.fullmatch(r"\W*(20\d\d)?\s*(\w+)?\s*[-–]\s*\d{1,2}\s+\w+(\s+20\d\d)?", km[g[sec - 1][2]:i]) and g[sec - 1][0] < bas: bas = g[sec - 1][0]
         for z in g[sec + 1:sec + 3]:                                   # "20 Nisan – 15 Mayıs"
             if re.fullmatch(r"\s*(20\d\d)?\s*[-–]\s*\d{1,2}\s+\w+(\s+20\d\d)?", km[i:z[2]]) and z[0] > son: son = z[0]
         if son < bugun or bas > bugun + datetime.timedelta(90): continue
-        st = SAAT.search(km, i) or SAAT.search(km); yr = YER.search(m); yr = yr[1] if yr else (SALON.search(m) or ["", ""])[1]
+        st = next((z for z in SAAT.finditer(km, i, i + 250) if 8 <= int(z[1]) <= 22), None) or re.search(r"saat\w*\s*[:;]?\s*(0?[89]|1\d|2[0-2])[.:]([0-5]\d)", km); yr = YER.search(m); yr = yr[1] if yr else (SALON.search(m) or ["", ""])[1]
         an = re.sub(r"\b(duzenlen\w+|gerceklestiril\w+|baslikli|davetlisiniz|konferansi\w*)\b|[^a-z0-9 ]", "", kb).strip()
         if an in gor: continue
-        gor.add(an); l.append([bas.isoformat(), b[:150], r["url"], son.isoformat() if son > bas else "", f"{int(st[1]):02d}.{st[2]}" if st else "", " ".join((yr or "").split()).strip(" .,")[:110]])
+        gor.add(an); l.append([bas.isoformat(), b[:150], r["url"], son.isoformat() if son > bas else "", f"{int(st[1]):02d}.{st[2]}" if st else "", " ".join((yr or "").split()).strip(" .,*")[:110]])
+    for r in v.execute("SELECT url,metin FROM sayfa WHERE tur IN ('sayfa','duyuru') AND url LIKE '%idu.edu.tr%' AND metin LIKE '%' || ? || '%'", (str(bugun.year),)):
+        for x in MANSET.finditer(r["metin"][:4000]):
+            try: d = datetime.date(int(x[4]), AYLAR[ortak.katla(x[3])], int(x[2]))
+            except ValueError: continue
+            if bugun <= d <= bugun + datetime.timedelta(90) and re.search(ETKIN.pattern , ortak.katla(x[1])) and not any(y[1] == x[1].strip(" |-") for y in l): l.append([d.isoformat(), x[1].strip(" |-"), re.match(r"https?://[^/]+/", r["url"])[0], "", "", ""])
     l.sort(key=lambda x: (x[0], x[4], "//www." not in x[2])); tek = []
     for x in l:                                            # aynı etkinliği hem ana site hem fakülte duyurur
         k = {w[:6] for w in ortak.katla(x[1]).split() if len(w) > 4}
-        if not any(y[0] == x[0] and (y[4] == x[4] or not x[4]) and len(k & {w[:6] for w in ortak.katla(y[1]).split() if len(w) > 4}) >= 3 for y in tek): tek.append(x)
+        if not any(y[0] == x[0] and (y[4] == x[4] or not x[4]) and len(k & {w[:6] for w in ortak.katla(y[1]).split() if len(w) > 4}) >= min(3, max(1, len(k))) for y in tek): tek.append(x)
     return tek[:40]
 
 def sonlar(v, kosul):                                      # her gece yenilenen "son duyurular" ve "etkinlikler"
