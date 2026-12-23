@@ -201,7 +201,7 @@
   function arsivMi(r, soru) { return arsiv && !r.butun && Arsiv.esik(r, soru, dil) != null || arsiv && r.butun; }
   function arsivCevap(a, r, soru) {
     if (!a || !a.tam) {
-      if (!/yok|secenek/.test(r.tur) && !r.zayif || !a || a.guven < (r.tur === 'yok' ? .45 : .7)) return cevap(r, soru);
+      if (!/yok|secenek/.test(r.tur) && !r.zayif || !a || a.guven < (r.tur === 'yok' ? .45 : .8)) return cevap(r, soru);
       var y = el('div', 'c'); y.lang = dil; y.appendChild(gizli(bilgi.ad + ': ')); y.appendChild(el('p', '', T('arsYakin'))); y.appendChild(sayfalar([[a.bas, a.url, a.tarih]].concat(a.diger))); if (r.m || r.ms) y.appendChild(sorular(r.ms || [r.m])); y.appendChild(insan(soru, T('yokL'), true)); return y;
     }
     var c = el('div', 'c'); c.lang = dil; c.appendChild(gizli(bilgi.ad + ': ')); c.appendChild(el('p', 'not', a.tarih ? T('arsKay').replace('{T}', tarihYaz(a.tarih)) + ':' : T('arsKaySiz')));
@@ -214,12 +214,13 @@
     c.appendChild(kaynak([a.bas, a.url])); if (r.tur === 'birim') c.appendChild(baglar([[T('birimL'), r.b[1]]]));
     if (a.diger.length) { c.appendChild(el('p', 'not', T('arsDiger'))); c.appendChild(sayfalar(a.diger)); } return c;
   }
-  function arsivSor(soru, r) { var o = arsSon; return arsiv.ara(soru, dil, o).then(function (a) { var kul = !!(a && a.tam) && a.guven >= (r.butun ? 0 : Arsiv.esik(r, soru, dil)); if (kul) arsSon = soru; return { c: arsivCevap(kul || r.tur === 'yok' || r.zayif || r.tur === 'secenek' ? a : null, r, soru), t: kul ? 'madde' : r.zayif ? 'secenek' : r.tur, b: kul }; }).catch(function () { return { c: cevap(r, soru), t: r.tur }; }); }
+  function uymuyor(r, a) { if (r.eksik && r.tur === 'madde') r.zayif = true; return r; }
+  function arsivSor(soru, r) { var o = arsSon; return arsiv.ara(soru, dil, o).then(function (a) { var kul = !!(a && a.tam) && a.guven >= (r.butun ? 0 : Arsiv.esik(r, soru, dil)); if (kul) arsSon = soru; else uymuyor(r); return { c: arsivCevap(kul || r.tur === 'yok' || r.zayif || r.tur === 'secenek' ? a : null, r, soru), t: kul ? 'madde' : r.zayif ? 'secenek' : r.tur, b: kul }; }).catch(function () { return { c: cevap(r, soru), t: r.tur }; }); }
   function arsivDugme(c, soru) { var b = el('button', '', T('arsAra')), d = el('div', 'ilg'); b.type = 'button'; b.onclick = function () { if (!mesgul) { gecmis.push([soru, '*', dil]); yanitla(soru, '*'); } }; d.appendChild(b); c.appendChild(d); return c; }
   function yanitla(soru, id, don) {
     if (!pn.classList.contains('kucuk')) { ak.textContent = ''; pn.classList.add('kucuk'); $('[data-is=yeni]').hidden = false; }
     var s = el('div', 's', soru); s.lang = dil; s.insertBefore(gizli(T('siz')), s.firstChild); ak.appendChild(s);
-    var butun = id === '*'; if (butun) id = null; var r = butun ? { tur: 'yok', butun: true } : id ? { tur: 'madde', m: motor.ara(id) } : motor.sor(soru, onceki);
+    var butun = id === '*'; if (butun) id = null; var r = butun ? { tur: 'yok', butun: true } : id ? { tur: 'madde', m: motor.ara(id) } : Arsiv.duzelt(motor.sor(soru, onceki), soru, dil);
     if (don) { var yr = ak.appendChild(don.yanit ? eskiYz(don) : cevap(r, soru)); if (!don.yanit && (arsivMi(r, soru))) arsivSor(soru, r).then(function (x) { if (yr.parentNode) yr.parentNode.replaceChild(x.c, yr); }); return; }
     if (yzAdres && !id && r.tur !== 'acil' && !r.sabit) return yzSor(r.temiz || soru, s);
     var d = el('div', 'dus'); d.innerHTML = '<span>' + T('incele') + '</span>'; ak.appendChild(d); pn.classList.add('dusunuyor'); Maskot.durum('dusun'); de('dDusun'); ak.scrollTop = ak.scrollHeight;

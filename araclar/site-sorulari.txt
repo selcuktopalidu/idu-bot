@@ -1,4 +1,5 @@
 # kişiler
+mühendislik fakültesi dekanı kim
 hukuk fakültesi dekanı kim
 tıp fakültesi dekanı kim
 diş hekimliği fakültesi dekanı kim
@@ -131,3 +132,66 @@ EN graduate application dates
 EN how many days is the compulsory internship
 EN list of student clubs
 EN who is the head of the mathematics department
+# ikinci tur
+mimarlık bölüm başkanı kim
+hemşirelik bölüm başkanı kim
+sosyoloji bölümü hocaları kimler
+tıp fakültesi dekan yardımcıları kimler
+fen edebiyat fakültesi dekan yardımcıları
+meslek yüksekokulu müdürü kim
+sağlık hizmetleri meslek yüksekokulu müdürü kim
+Seda Postalcıoğlu mail adresi
+Eyüp Altunsöğüt telefonu
+Meltem Çarlı kim
+fen edebiyat fakültesi telefonu
+erasmus ofisi telefonu
+tıp fakültesi kaç yıl
+hukuk fakültesinde hangi dersler var
+psikoloji bölümü hakkında bilgi
+biyomedikal mühendisliği eğitim dili ne
+peyzaj mimarlığı ingilizce mi
+turnitin nasıl kullanılır
+e-posta şifremi unuttum
+microsoft office lisansı var mı
+yemekhane saatleri
+yemekhane ücreti ne kadar
+satranç topluluğu var mı
+sosyal topluluklar hangileri
+ders programı
+haftalık ders programı matematik
+akademik takvim tıp fakültesi
+staj formları
+muafiyet dilekçesi
+kayıt silme dilekçesi
+mezuniyet için kaç akts gerekir
+tek ders sınavı şartları
+lisansüstü yatay geçiş
+doktora bilim sınavı tarihi
+bahar yarıyılı lisansüstü öğrenci alımı
+tezsiz yüksek lisans ücreti ne kadar
+öğretim görevlisi alım ilanı ne zaman
+sözleşmeli personel alımı
+avukat alım ilanı
+sempozyum ne zaman
+çocuk hakları sempozyumu
+COP31
+üniversite sanayi iş birliği
+aday öğrenci
+tercih edilecek bölümler
+kontenjanlar
+klinik araştırmalar etik kurulu üyeleri
+akreditasyon
+kütüphane kuralları
+kütüphanede kaç kitap var
+cep kütüphanem uygulaması
+tez kontrol formu
+yök atlas
+farabi programı
+uzaktan eğitim sistemi
+organizasyon şeması
+yönetim kurulu üyeleri kimler
+senato üyeleri kimler
+EN tuition fees for international students
+EN is there a preparatory class
+EN who is the rector
+EN mission of the university
