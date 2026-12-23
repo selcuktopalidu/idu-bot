@@ -4,7 +4,7 @@
 
   IDIL_AYAR=ayar-dizin.json python3 dizin.py ../yayin/bellek
 """
-import collections, json, math, pathlib, re, shutil, sys, time
+import collections, datetime, json, math, pathlib, re, shutil, sys, time
 import ortak
 from ortak import baglan, govde, kelimeler, DUR
 
@@ -16,6 +16,13 @@ def oncelik(u, r):                                     # eski rapor ve boş form
     if "mevzuat.gov.tr" in u: return .5
     a = ortak.katla(r["baslik"] + " " + u.rsplit("/", 1)[-1])
     return .5 if re.search(r"rapor|bidr|gorev tanim|_gt_|is akis|faaliyet", a) else .6 if re.search(r"form|dilekce|tutanak|beyan|\bkanun", a) else .85
+
+CEP = re.compile(r"(?<![\d.])(?:\+?90|0)?[ \t]?\(?0?5[0-6]\d\)?[ \t-]?\d{3}[ \t-]?\d{2}[ \t-]?\d{2}(?!\d)")
+OZELPOSTA = re.compile(r"[\w.+-]+@(?:gmail|hotmail|outlook|icloud|yahoo|yandex|windowslive|live|std\.idu)\.[\w. ]{2,7}\w", re.I)
+AD = r"[A-ZÇĞİÖŞÜ][A-Za-zÇĞİÖŞÜçğıöşü]+(?:[ \n]+[A-ZÇĞİÖŞÜ][A-Za-zÇĞİÖŞÜçğıöşü]+){1,3}"
+OGRENCI = re.compile(r"(?<!\d)[12]\d{7,10}(?!\d)[ |\n\t]*" + AD + r"|" + AD + r"\d{0,3}[ |\n\t]+[12]\d{7,10}(?!\d)")
+def liste_mi(m): return len(set(OGRENCI.findall(m))) >= 3  # öğrenci adı ve numarası yazan liste: dizine hiç girmez
+def gizle(m): return OZELPOSTA.sub("", CEP.sub("", m))      # cep telefonu ve kişisel e-posta dizine girmez
 
 def birlestir(m):                                          # PDF'te satır sonunda bölünen cümleler
     m = re.sub(r"\((\d+)\s*\n\s*(\d+)\)", r"(\1\2)", m)
@@ -58,6 +65,46 @@ def kisiler(v, unvan):                                     # kadro sayfalarında
             if ad not in k or puan > k[ad][0]: k[ad] = (puan, [" ".join(((unvan.get(ad) or m[1].strip()) + " " + m[2]).split())] + blok[:5], r["baslik"], r["url"])
     return {a: list(x[1:]) for a, x in sorted(k.items())}
 
+AYLAR = {a: i + 1 for i, a in enumerate("ocak subat mart nisan mayis haziran temmuz agustos eylul ekim kasim aralik".split())}
+GUNAY = re.compile(r"(?<![\d.])(\d{1,2})(?:\s*(?:[-–,]|ve|ile)\s*(\d{1,2}))?\s+(" + "|".join(AYLAR) + r")\b(?:\s+(20\d\d))?|(?<!\d)(\d{1,2})[./](\d{1,2})[./](20\d\d)")
+SAAT = re.compile(r"(?<![\d./])([01]?\d|2[0-3])[.:]([0-5]\d)(?![\d./]|\s*(?:tl|tarih))")
+YER = re.compile(r"^(?:[-*•]\s*)?(?:yer|yeri|mekan|adres|salon|platform)\s*[:;]\s*(.{4,110})$", re.I | re.M)
+SALON = re.compile(r"[^\n.;:]*?((?:Rektörlük|Uzundere|Kemalpaşa|Konak|Üçkuyular|Prof\. Dr\. Fuat Sezgin|Konferans|Mavi|Fuaye|Amfi|Derslik)[^\n;:]{0,70}?(?:Salonu|Alanı|Amfisi|Sahası|Merkezi|Atölyesi|Binası|Derslik[^\n]{0,12}))", re.M)
+ETKIN = re.compile(r"seminer|konferans|soylesi|sergi|konser|panel|calistay|turnuva|senlik|atolye|webinar|sempozyum|kongre|toren|bulusma|bilim kafe|bilim cafe|tanitim gunu|kariyer gun|oryantasyon|gosteri|film|tiyatro|dinleti|bilgilendirme toplanti|etkinli")
+
+def etkinlikler(v, bugun=None):                            # duyurulardaki etkinliklerin günü, saati ve yeri; geçmişler yazılmaz
+    bugun = bugun or datetime.date.today(); l, gor = [], set()
+    for r in v.execute("SELECT url,baslik,tarih,metin FROM sayfa WHERE tur='duyuru' AND url LIKE '%idu.edu.tr%' AND tarih>? ORDER BY tarih DESC, url DESC", ((bugun - datetime.timedelta(120)).isoformat(),)):
+        b = " ".join(r["baslik"].split()); kb = ortak.katla(b); ana = re.search(r"//www\.idu.*type=2(&|$)", r["url"])
+        if len(b) < 10 or kb == "izmir demokrasi universitesi" or re.search(r"[?&]type=1(&|$)|detailType=news", r["url"]) or not (ana or ETKIN.search(kb)): continue
+        if re.search(r"gerceklestirildi|duzenlendi|yapildi|sonuc|kabul|basladi|iptal|ertelen|alim|ilan|sinav|ders program|burs|teslim|kayit", kb): continue
+        ilan = datetime.date.fromisoformat(r["tarih"][:10]); m = YAYIN.sub("", r["metin"], count=1)[:3000]; km = ortak.katla(m); g = []
+        for x in GUNAY.finditer(km):
+            if re.search(r"(son|basvuru|kayit)[^\n]{0,40}$", km[max(0, x.start() - 45):x.start()]) or re.match(r"[^\n]{0,25}(kadar|son)", km[x.end():]): continue
+            try:
+                y = int(x[4] or x[7] or 0); a = AYLAR.get(x[3]) or int(x[6]); d1 = int(x[1] or x[5]); d2 = int(x[2] or d1)
+                if not y: y = ilan.year + (datetime.date(ilan.year, a, d1) < ilan - datetime.timedelta(20))
+                bas, son = datetime.date(y, a, d1), datetime.date(y, a, d2)
+            except (ValueError, TypeError): continue
+            if ilan - datetime.timedelta(3) <= bas <= ilan + datetime.timedelta(150) and son >= bas:
+                once, son2 = km[max(0, x.start() - 25):x.start()], km[x.end():x.end() + 45]
+                p = 3 * bool(re.search(r"tarih\w*\s*[:;]?\s*$", once)) + 1.5 * bool(re.match(r"\W*(pazartesi|sali|carsamba|persembe|cuma|cumartesi|pazar)", son2)) + bool(SAAT.search(son2)) - 2 * (x[0] in kb)
+                g.append((bas, son, x.end(), p))
+        if not g: continue
+        sec = max(range(len(g)), key=lambda n: (g[n][3], -n)); bas, son, i, _ = g[sec]
+        for z in g[sec + 1:sec + 3]:                                   # "20 Nisan – 15 Mayıs"
+            if re.fullmatch(r"\s*(20\d\d)?\s*[-–]\s*\d{1,2}\s+\w+(\s+20\d\d)?", km[i:z[2]]) and z[0] > son: son = z[0]
+        if son < bugun or bas > bugun + datetime.timedelta(90): continue
+        st = SAAT.search(km, i) or SAAT.search(km); yr = YER.search(m); yr = yr[1] if yr else (SALON.search(m) or ["", ""])[1]
+        an = re.sub(r"\b(duzenlen\w+|gerceklestiril\w+|baslikli|davetlisiniz|konferansi\w*)\b|[^a-z0-9 ]", "", kb).strip()
+        if an in gor: continue
+        gor.add(an); l.append([bas.isoformat(), b[:150], r["url"], son.isoformat() if son > bas else "", f"{int(st[1]):02d}.{st[2]}" if st else "", " ".join((yr or "").split()).strip(" .,")[:110]])
+    l.sort(key=lambda x: (x[0], x[4], "//www." not in x[2])); tek = []
+    for x in l:                                            # aynı etkinliği hem ana site hem fakülte duyurur
+        k = {w[:6] for w in ortak.katla(x[1]).split() if len(w) > 4}
+        if not any(y[0] == x[0] and (y[4] == x[4] or not x[4]) and len(k & {w[:6] for w in ortak.katla(y[1]).split() if len(w) > 4}) >= 3 for y in tek): tek.append(x)
+    return tek[:40]
+
 def sonlar(v, kosul):                                      # her gece yenilenen "son duyurular" ve "etkinlikler"
     gor, l = set(), []
     for r in v.execute("SELECT url,baslik,tarih FROM sayfa WHERE tur='duyuru' AND tarih<=? AND tarih>'2000' ORDER BY tarih DESC, url DESC", (time.strftime("%Y-%m-%d"),)):
@@ -70,6 +117,8 @@ def calis(cikis, v=None):
     v = v or baglan(); cikis = pathlib.Path(cikis); surum = time.strftime("%y%m%d%H%M%S"); d = cikis / surum; d.mkdir(parents=True)
     sayfa = {r["url"]: r for r in v.execute("SELECT url,baslik,tarih,tur FROM sayfa WHERE tur NOT IN ('sss','liste')")}
     satir = [{"url": r["url"], "metin": YAYIN.sub("", birlestir(r["metin"]) if sayfa[r["url"]]["tur"] == "belge" else r["metin"]).strip()} for r in v.execute("SELECT url,metin FROM parca ORDER BY url,id") if r["url"] in sayfa]
+    listeler = {r["url"] for r in v.execute("SELECT url,metin FROM sayfa WHERE url LIKE '%idu.edu.tr%'") if liste_mi(r["metin"])}; print("öğrenci listesi olduğu için alınmayan:", len(listeler))
+    sayfa = {u: r for u, r in sayfa.items() if u not in listeler}; satir = [{"url": r["url"], "metin": gizle(r["metin"]) if "idu.edu.tr" in r["url"] else r["metin"]} for r in satir if r["url"] not in listeler]
     satir = [r for r in satir if len(r["metin"]) > 25]
     agir, boy, dag = [], [], collections.Counter()
     for r in satir:                                        # başlık ve madde adı metinden ağır basar
@@ -105,9 +154,9 @@ def calis(cikis, v=None):
         m = re.match(r"https?://([^./]+)\.idu\.edu\.tr", u)
         if m and sayfa[u]["tur"] == "sayfa" and "contb.aspx" not in u: evler[m[1]].append([sayfa[u]["baslik"], u, i])
     yaz("sayfalar", evler); yaz("kisiler", kisiler(v, unvanlar(v)))
-    ust = {"surum": surum, "tarih": time.strftime("%Y-%m-%dT%H:%M"), "sayfa": len(sayfa), "parca": N, "grup": G, "unvan": unvanlar(v), "duyurular": sonlar(v, r"//www\.idu.*type=0(&|$)|//(oidb|sksdb)\..*detailType=announcement"), "etkinlikler": sonlar(v, r"//www\.idu.*type=2(&|$)"), "kova": adlar, "azami": round(math.log(1 + N + .5), 2)}
+    ust = {"surum": surum, "tarih": time.strftime("%Y-%m-%dT%H:%M"), "sayfa": len(sayfa), "parca": N, "grup": G, "unvan": unvanlar(v), "duyurular": sonlar(v, r"//www\.idu.*type=0(&|$)|//(oidb|sksdb)\..*detailType=announcement"), "etkinlikler": sonlar(v, r"//www\.idu.*type=2(&|$)"), "yaklasan": etkinlikler(v), "kova": adlar, "azami": round(math.log(1 + N + .5), 2)}
     (cikis / "dizin.yeni").write_text(json.dumps(ust, separators=(",", ":")), encoding="utf-8"); (cikis / "dizin.yeni").replace(cikis / "dizin.json")
     for e in sorted(x for x in cikis.iterdir() if x.is_dir() and re.fullmatch(r"\d{12}", x.name))[:-2]: shutil.rmtree(e)   # açık sayfalar için bir önceki sürüm kalır
-    print("unvan farkı:", len(ust["unvan"])); [print("  ", *x) for x in ust["duyurular"] + ["-"] + ust["etkinlikler"]]; print(f"dizin: {len(sayfa)} sayfa, {N} parça, {len(ters)} kök, {sum(f.stat().st_size for f in d.iterdir()) / 1e6:.1f} MB")
+    print("unvan farkı:", len(ust["unvan"])); [print("  ", *x) for x in ust["duyurular"] + ["-"] + ust["yaklasan"]]; print(f"dizin: {len(sayfa)} sayfa, {N} parça, {len(ters)} kök, {sum(f.stat().st_size for f in d.iterdir()) / 1e6:.1f} MB")
 
 if __name__ == "__main__": calis(sys.argv[1] if len(sys.argv) > 1 else ortak.BURASI.parent / "yayin/bellek")

@@ -2108,19 +2108,30 @@
   },
   {
    "id": "etkinlik",
-   "b": "Hangi etkinlikler var?",
+   "b": "Bu hafta hangi etkinlikler var?",
    "s": [
     "bu hafta hangi etkinlikler var",
     "bugün etkinlik var mı",
     "yaklaşan etkinlikler",
     "bu ay hangi etkinlikler var",
     "etkinlik takvimi",
-    "etkinlikler neler"
+    "etkinlikler neler",
+    "haftanın etkinlikleri",
+    "bu haftanın etkinlikleri neler",
+    "bugün üniversitede ne var",
+    "bugün okulda ne var",
+    "yarın etkinlik var mı",
+    "hafta sonu etkinlik var mı",
+    "bu hafta konser var mı",
+    "bu hafta konferans var mı",
+    "yaklaşan söyleşiler",
+    "kampüste neler oluyor",
+    "etkinliklere nasıl katılırım"
    ],
    "k": [
     "etkinlik takvimi"
    ],
-   "y": "Üniversitenin sitesindeki son etkinlik duyuruları:",
+   "y": "Üniversitenin duyurularından derledim:",
    "duyuru": "etkinlik",
    "l": [
     [

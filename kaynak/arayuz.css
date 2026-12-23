@@ -45,6 +45,7 @@
 .tar li{display:grid;grid-template-columns:118px 1fr;gap:0 12px;padding:9px 13px;background:var(--kopuk);border-radius:12px 3px 12px 3px}
 .tar b{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tar i{grid-column:2;font-style:normal;font-size:14px;color:var(--soluk)}
+.etk a{color:inherit}.tar.etk li{grid-template-columns:auto 1fr}.etk b{min-width:62px}.c h3{margin:14px 0 0;font-size:16px}.etk .simdi a{font-weight:700}
 .tar .yakin{box-shadow:inset 0 0 0 2px var(--tur)}.tar .yakin i{color:var(--yazi);font-weight:700}
 .tar .simdi{background:var(--simdi);box-shadow:inset 0 0 0 2px var(--tur)}.tar .simdi i{color:var(--yazi);font-weight:700}
 .tar .gecti{background:none;box-shadow:inset 0 0 0 1px var(--cizgi);color:var(--soluk)}.tar .gecti b{font-weight:550}

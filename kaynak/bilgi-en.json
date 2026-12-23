@@ -1244,12 +1244,16 @@
     "events this week",
     "upcoming events",
     "events today",
-    "university events"
+    "university events",
+    "this week's events",
+    "what is happening this week",
+    "what is on this week",
+    "events on campus"
    ],
    "c": [
     "event"
    ],
-   "y": "The latest event announcements on the university website (in Turkish):",
+   "y": "From the announcements on the university website (in Turkish):",
    "duyuru": "etkinlik",
    "l": [
     [

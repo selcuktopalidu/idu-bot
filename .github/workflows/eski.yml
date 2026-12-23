@@ -1,0 +1,7 @@
+name: Eski site yoklama
+on: workflow_dispatch
+jobs:
+  y:
+    runs-on: ubuntu-latest
+    steps:
+      - run: for u in http://eski.idu.edu.tr/ https://eski.idu.edu.tr/; do curl -sSko /tmp/s -m 25 -w "$u %{http_code} %{size_download} %{redirect_url}\n" $u || true; done; getent hosts eski.idu.edu.tr || true
