@@ -1,0 +1,69 @@
+{
+  "gomme_modeli": "",
+  "veritabani": "bellek.db",
+  "alan": "idu.edu.tr",
+  "baslangic": [
+    "https://www.idu.edu.tr/",
+    "https://www.idu.edu.tr/tum-haber-duyuru.aspx?type=0&page=1",
+    "https://www.idu.edu.tr/tum-haber-duyuru.aspx?type=1&page=1",
+    "https://www.idu.edu.tr/tum-haber-duyuru.aspx?type=2&page=1",
+    "https://www.idu.edu.tr/?page=1203",
+    "https://oidb.idu.edu.tr/?department=1021&page=1341",
+    "https://oidb.idu.edu.tr/?department=1021&page=1342",
+    "https://oidb.idu.edu.tr/?department=1021&page=1343",
+    "https://oidb.idu.edu.tr/",
+    "https://sksdb.idu.edu.tr/",
+    "https://kutuphane.idu.edu.tr/",
+    "https://bidb.idu.edu.tr/",
+    "https://international.idu.edu.tr/",
+    "https://lisansustu.idu.edu.tr/",
+    "https://ydyo.idu.edu.tr/",
+    "https://myo.idu.edu.tr/",
+    "https://shmyo.idu.edu.tr/",
+    "https://dis.idu.edu.tr/",
+    "https://egitim.idu.edu.tr/",
+    "https://fef.idu.edu.tr/",
+    "https://gsf.idu.edu.tr/",
+    "https://hukuk.idu.edu.tr/",
+    "https://iibf.idu.edu.tr/",
+    "https://mimarlik.idu.edu.tr/",
+    "https://muhendislik.idu.edu.tr/",
+    "https://sbf.idu.edu.tr/",
+    "https://tip.idu.edu.tr/",
+    "https://pdb.idu.edu.tr/",
+    "https://uzem.idu.edu.tr/",
+    "https://idusem.idu.edu.tr/",
+    "https://engelsiz.idu.edu.tr/",
+    "https://mezun.idu.edu.tr/",
+    "https://adayogrenci.idu.edu.tr/",
+    "https://eduroam.idu.edu.tr/"
+  ],
+  "dis_mevzuat": [
+    "www.resmigazete.gov.tr",
+    "www.mevzuat.gov.tr"
+  ],
+  "gecersiz_belgeler": [
+    "idu-lisansustu-yonetmelik.pdf"
+  ],
+  "haric_adresler": [
+    "mail.",
+    "ebys.",
+    "obs.",
+    "ubys.",
+    "katalog.",
+    "eski.",
+    "rehber.",
+    "oyun.",
+    "kariyer.",
+    "autodiscover.",
+    "vpn."
+  ],
+  "haric_yollar": [
+    "/osym/",
+    "/admin",
+    "/login"
+  ],
+  "en_cok_sayfa": 40000,
+  "istek_arasi_saniye": 0.4,
+  "liste_sayfa_siniri": 400
+}

@@ -1,0 +1,1293 @@
+{
+ "ad_anlam": "I take my name from the Turkish initials of our university.",
+ "takvim_kaynak": [
+  "Academic calendar 2026-2027",
+  "https://www.idu.edu.tr/?page=1204"
+ ],
+ "takvim_not": "This calendar covers associate, bachelor's and graduate programmes. The Faculty of Medicine, the Faculty of Dentistry and the School of Foreign Languages follow their own calendars.",
+ "takvim": {
+  "g-kayit": "Fall course registration",
+  "g-bas": "Fall classes begin",
+  "g-ekle": "Fall add/drop",
+  "g-vize": "Fall midterm exams",
+  "g-bit": "Fall classes end",
+  "g-final": "Fall final exams",
+  "g-but": "Fall resit exams",
+  "b-ucret": "Spring student contribution fee payment",
+  "b-kayit": "Spring course registration",
+  "b-yatay": "Transfer applications (associate degree)",
+  "b-bas": "Spring classes begin",
+  "g-tek": "Fall single-course exam",
+  "b-yatays": "Transfer results announced",
+  "b-yatayk": "Transfer registration, first list",
+  "b-ekle": "Spring add/drop",
+  "b-yatayy": "Transfer registration, waiting list",
+  "b-mazeret": "Late registration with a valid excuse, spring",
+  "b-vize": "Spring midterm exams",
+  "b-bit": "Spring classes end",
+  "b-final": "Spring final exams",
+  "b-but": "Spring resit exams",
+  "b-tek": "Spring single-course exam"
+ },
+ "oneriler": [
+  "final",
+  "derskayit",
+  "yos",
+  "erasmus",
+  "saglik",
+  "iletisim"
+ ],
+ "maddeler": [
+  {
+   "id": "derskayit",
+   "b": "How do I register for courses?",
+   "s": [
+    "when is course registration",
+    "course registration dates",
+    "how to register for classes",
+    "enrolment dates",
+    "spring registration",
+    "course selection"
+   ],
+   "c": [
+    "registration",
+    "enrol"
+   ],
+   "y": "You register in the Student Information System during the registration week in the academic calendar:\n1. Pay your term or annual fee first, if your programme has one.\n2. Choose your courses in the system and confirm them.\n3. Your registration is complete once your advisor approves it.\nFirst-year students placed through YKS are registered automatically.",
+   "t": [
+    "g-kayit",
+    "b-kayit"
+   ],
+   "l": [
+    [
+     "Student Information System",
+     "https://ubys.idu.edu.tr/"
+    ]
+   ],
+   "n": [
+    "Student Affairs, FAQ (Turkish)",
+    "https://oidb.idu.edu.tr/?department=1021&page=1348&menu=1525"
+   ],
+   "i": [
+    "eklesil",
+    "ucret"
+   ]
+  },
+  {
+   "id": "eklesil",
+   "b": "When is the add/drop period?",
+   "s": [
+    "add drop",
+    "add or drop a course",
+    "how can i drop a course",
+    "change my courses"
+   ],
+   "c": [
+    "drop"
+   ],
+   "y": "Add/drop lasts two days, shortly after classes begin.",
+   "t": [
+    "g-ekle",
+    "b-ekle"
+   ],
+   "i": [
+    "derskayit"
+   ]
+  },
+  {
+   "id": "final",
+   "b": "When are the final exams?",
+   "s": [
+    "final exam dates",
+    "when do finals start",
+    "exam dates",
+    "exam schedule",
+    "exam period",
+    "when are the exams"
+   ],
+   "c": [
+    "final"
+   ],
+   "y": "The final exam periods are below. Your department announces the day and time of each exam.\nTo review topics in a fun way, you can also try **KuARK**, our free science games platform.",
+   "t": [
+    "g-final",
+    "b-final"
+   ],
+   "l": [
+    [
+     "Study with KuARK",
+     "https://oyun.idu.edu.tr"
+    ]
+   ],
+   "i": [
+    "but",
+    "vize",
+    "calisma"
+   ]
+  },
+  {
+   "id": "vize",
+   "b": "When are the midterm exams?",
+   "s": [
+    "midterm dates",
+    "midterms",
+    "midterm week"
+   ],
+   "c": [
+    "midterm"
+   ],
+   "y": "The midterm periods are below. Your department announces the day and time of each exam.",
+   "t": [
+    "g-vize",
+    "b-vize"
+   ],
+   "i": [
+    "final"
+   ]
+  },
+  {
+   "id": "but",
+   "b": "When are the resit exams?",
+   "s": [
+    "make-up exam dates",
+    "resit exam",
+    "retake exam",
+    "second chance exam"
+   ],
+   "c": [
+    "resit",
+    "retake"
+   ],
+   "y": "Resit exams take place the week after finals end.",
+   "t": [
+    "g-but",
+    "b-but"
+   ],
+   "i": [
+    "final"
+   ]
+  },
+  {
+   "id": "donem",
+   "b": "When does the semester start and end?",
+   "s": [
+    "when do classes start",
+    "when does spring semester begin",
+    "semester dates",
+    "semester break",
+    "winter break",
+    "when is the holiday"
+   ],
+   "c": [
+    "semester"
+   ],
+   "y": "Classes start and end on these dates.",
+   "t": [
+    "g-bas",
+    "g-bit",
+    "b-bas",
+    "b-bit"
+   ],
+   "i": [
+    "takvim"
+   ]
+  },
+  {
+   "id": "takvim",
+   "b": "Where is the academic calendar?",
+   "s": [
+    "academic calendar",
+    "important dates",
+    "calendar"
+   ],
+   "c": [
+    "calendar"
+   ],
+   "y": "The full calendar is on the university website. Coming up next:",
+   "t": [
+    "*"
+   ],
+   "l": [
+    [
+     "Download the calendar (PDF, Turkish)",
+     "https://www.idu.edu.tr/web/upload/sayfa/1204/akademik_takvim_26_27.pdf"
+    ]
+   ],
+   "i": [
+    "final",
+    "derskayit"
+   ]
+  },
+  {
+   "id": "kampus",
+   "b": "Which campus is my faculty on?",
+   "s": [
+    "where is my faculty",
+    "campus locations",
+    "how many campuses",
+    "where is the preparatory school",
+    "where is the campus",
+    "which campus"
+   ],
+   "c": [
+    "campus"
+   ],
+   "y": "- **Üçkuyular main campus:** all faculties except those below\n- **Uzundere campus:** Economics and Administrative Sciences\n- **Uzundere new campus:** Medicine, Dentistry and Health Sciences\n- **Kemalpaşa campus:** language preparatory education",
+   "n": [
+    "Student Affairs, FAQ (Turkish)",
+    "https://oidb.idu.edu.tr/?department=1021&page=1348&menu=1525"
+   ],
+   "i": [
+    "ulasim",
+    "iletisim"
+   ]
+  },
+  {
+   "id": "ulasim",
+   "b": "Which bus goes to the university?",
+   "s": [
+    "how do i get to campus",
+    "bus line",
+    "public transport",
+    "how to get to the university"
+   ],
+   "c": [
+    "bus",
+    "transport"
+   ],
+   "y": "Since 11 November 2026, ESHOT bus **974** has run between İzmir Demokrasi University and Şirinyer Transfer Centre. Check ESHOT for current departure times.",
+   "l": [
+    [
+     "ESHOT",
+     "https://www.eshot.gov.tr"
+    ]
+   ],
+   "n": [
+    "Student Affairs announcements, 11 Nov 2026",
+    "https://oidb.idu.edu.tr/"
+   ],
+   "i": [
+    "kampus"
+   ]
+  },
+  {
+   "id": "kart",
+   "b": "I lost my student ID card. What should I do?",
+   "s": [
+    "lost student card",
+    "broken student id",
+    "replace my id card",
+    "new student card"
+   ],
+   "c": [
+    "lost",
+    "broken"
+   ],
+   "y": "The process is the same for lost and broken cards:\n1. Pay the 25 TL replacement fee to the account in the guide and keep the receipt.\n2. Fill in and sign the petition for a lost or broken card.\n3. Email the petition and the receipt to oidb@idu.edu.tr.\nYou will be told when the card is ready, and you collect it from your faculty. Your old card stops working even if you find it.",
+   "l": [
+    [
+     "Guide and petition (Turkish)",
+     "https://oidb.idu.edu.tr/?department=1021&page=1347&menu=1524"
+    ]
+   ],
+   "n": [
+    "Student Affairs, lost card guide (Turkish)",
+    "https://oidb.idu.edu.tr/?department=1021&page=1347&menu=1524"
+   ]
+  },
+  {
+   "id": "devam",
+   "b": "Is attendance compulsory?",
+   "s": [
+    "how many classes can i miss",
+    "attendance requirement",
+    "absence limit",
+    "do i have to attend classes"
+   ],
+   "c": [
+    "attendance",
+    "absen"
+   ],
+   "y": "Yes. All faculties require **70% attendance** in each term.",
+   "n": [
+    "Student Affairs, FAQ (Turkish)",
+    "https://oidb.idu.edu.tr/?department=1021&page=1348&menu=1525"
+   ],
+   "i": [
+    "yonetmelik"
+   ]
+  },
+  {
+   "id": "dondurma",
+   "b": "Can I freeze my studies?",
+   "s": [
+    "freeze my registration",
+    "suspend my studies",
+    "take a semester off",
+    "leave of absence"
+   ],
+   "c": [
+    "freez",
+    "suspend"
+   ],
+   "y": "Yes, for at most two terms at a time. The overall limits are:\n- **Preparatory class:** two terms\n- **Associate degree:** two terms\n- **Bachelor's degree:** four terms\nFrozen terms do not count towards your maximum period of study.",
+   "l": [
+    [
+     "ogrenci.isleri@idu.edu.tr",
+     "mailto:ogrenci.isleri@idu.edu.tr"
+    ]
+   ],
+   "n": [
+    "Student Affairs, FAQ (Turkish)",
+    "https://oidb.idu.edu.tr/?department=1021&page=1348&menu=1525"
+   ]
+  },
+  {
+   "id": "yazokulu",
+   "b": "Is there a summer school?",
+   "s": [
+    "summer school",
+    "summer courses",
+    "take summer courses at another university"
+   ],
+   "c": [
+    "summer"
+   ],
+   "y": "İzmir Demokrasi University does not run a summer school. You can take summer courses at another university if:\n- that programme's ÖSYM base score is higher than your programme's,\n- your faculty board approves the course equivalence in advance,\n- the course has at least as many ECTS credits as the one it replaces,\n- you take no more than 20 ECTS, that is three courses, in total.",
+   "n": [
+    "Student Affairs, FAQ (Turkish)",
+    "https://oidb.idu.edu.tr/?department=1021&page=1348&menu=1525"
+   ]
+  },
+  {
+   "id": "obs",
+   "b": "How do I log in to the Student Information System?",
+   "s": [
+    "student information system",
+    "where can i see my grades",
+    "obs login",
+    "ubys",
+    "check my grades",
+    "transcript of grades online"
+   ],
+   "c": [
+    "obs",
+    "ubys",
+    "grade"
+   ],
+   "y": "The system was renewed in November 2026. Log in at **ubys.idu.edu.tr** with your student number as the user name.",
+   "l": [
+    [
+     "Open the system",
+     "https://ubys.idu.edu.tr/"
+    ],
+    [
+     "Login steps (Turkish)",
+     "https://bidb.idu.edu.tr/?department=1&detailType=announcement&detail=4279"
+    ]
+   ],
+   "n": [
+    "Student Information System renewed, 17 Nov 2026",
+    "https://www.idu.edu.tr/duyuru-haber.aspx?type=0&id=4280"
+   ],
+   "i": [
+    "sifre"
+   ]
+  },
+  {
+   "id": "sifre",
+   "b": "I forgot my password",
+   "s": [
+    "reset my password",
+    "forgot password",
+    "cannot log in",
+    "change my password"
+   ],
+   "c": [
+    "password"
+   ],
+   "y": "The IT guide for students explains how to set or change your password. If that does not work, call IT on 0232 299 00 38.\nPlease never share your password with me or anyone else.",
+   "l": [
+    [
+     "IT guide for students (PDF, Turkish)",
+     "https://bidb.idu.edu.tr/upload/sayfa/3191/ogrenci_bilgi_islem_rehberi_.pdf"
+    ],
+    [
+     "bidb@idu.edu.tr",
+     "mailto:bidb@idu.edu.tr"
+    ]
+   ],
+   "n": [
+    "IT Department (Turkish)",
+    "https://bidb.idu.edu.tr/?department=1&page=3192&menu=3834"
+   ]
+  },
+  {
+   "id": "wifi",
+   "b": "How do I connect to the campus Wi-Fi?",
+   "s": [
+    "eduroam",
+    "wifi",
+    "internet on campus",
+    "wireless network"
+   ],
+   "c": [
+    "eduroam",
+    "wifi",
+    "internet",
+    "wireless"
+   ],
+   "y": "Campus Wi-Fi runs on eduroam. Choose the steps for your device. The same account works at other eduroam universities.",
+   "l": [
+    [
+     "Android",
+     "https://eduroam.idu.edu.tr/eduroam-agina-nasil-baglanilir/android-2/"
+    ],
+    [
+     "iPhone and Mac",
+     "https://eduroam.idu.edu.tr/eduroam-agina-nasil-baglanilir/mac-os-x-ve-ios/"
+    ],
+    [
+     "Windows",
+     "https://eduroam.idu.edu.tr/eduroam-agina-nasil-baglanilir/windows/"
+    ]
+   ],
+   "n": [
+    "eduroam at İDÜ (Turkish)",
+    "https://eduroam.idu.edu.tr/"
+   ]
+  },
+  {
+   "id": "eposta",
+   "b": "How do I open my student email?",
+   "s": [
+    "student email",
+    "university mail",
+    "office 365",
+    "microsoft teams"
+   ],
+   "c": [
+    "email",
+    "mail",
+    "office"
+   ],
+   "y": "Sign in to your student email through Microsoft.",
+   "l": [
+    [
+     "Email login",
+     "https://portal.office.com/"
+    ]
+   ],
+   "n": [
+    "IT Department (Turkish)",
+    "https://bidb.idu.edu.tr/?department=1&page=3192&menu=3834"
+   ],
+   "i": [
+    "sifre"
+   ]
+  },
+  {
+   "id": "kutuphane",
+   "b": "When is the library open?",
+   "s": [
+    "library hours",
+    "library opening hours",
+    "where is the library",
+    "borrow books",
+    "is the library open at weekends"
+   ],
+   "c": [
+    "library",
+    "book"
+   ],
+   "y": "The library is open on **weekdays, 09.00-17.00**. Extra study rooms may open during exam weeks; check the library announcements.",
+   "l": [
+    [
+     "Search the catalogue",
+     "https://katalog.idu.edu.tr/yordam/"
+    ],
+    [
+     "kutuphane@idu.edu.tr",
+     "mailto:kutuphane@idu.edu.tr"
+    ]
+   ],
+   "n": [
+    "Library, opening hours (Turkish)",
+    "https://kutuphane.idu.edu.tr/?department=1020&page=1333&menu=1500"
+   ],
+   "i": [
+    "veritabani"
+   ]
+  },
+  {
+   "id": "veritabani",
+   "b": "How do I access databases from home?",
+   "s": [
+    "off campus access",
+    "access journals from home",
+    "vetis",
+    "databases",
+    "research articles"
+   ],
+   "c": [
+    "database",
+    "journal",
+    "vetis"
+   ],
+   "y": "Use VETİS. You do not need a VPN or any extra settings.\n1. Open VETİS and choose **Sisteme Giriş Yap** (Log in).\n2. Students enter their student number and student system password. Staff enter their staff number and email password.\n3. Once your name appears at the top right, you can use the databases.",
+   "l": [
+    [
+     "Open VETİS",
+     "https://katalog.idu.edu.tr/vetisbt/?p=1&dil=tr"
+    ]
+   ],
+   "n": [
+    "Library, VETİS (Turkish)",
+    "https://kutuphane.idu.edu.tr/?department=1020&page=1321&menu=1481"
+   ]
+  },
+  {
+   "id": "yemek",
+   "b": "What is on the cafeteria menu?",
+   "s": [
+    "cafeteria",
+    "lunch menu",
+    "food on campus",
+    "dining hall",
+    "where can i eat"
+   ],
+   "c": [
+    "cafeteria",
+    "menu",
+    "lunch",
+    "food",
+    "dining"
+   ],
+   "y": "The monthly menu is published in the Health, Culture and Sports announcements. Cafeteria transactions use a separate system.",
+   "l": [
+    [
+     "Menu announcements (Turkish)",
+     "https://sksdb.idu.edu.tr/"
+    ],
+    [
+     "Cafeteria system",
+     "https://rezervasyon.al/"
+    ]
+   ],
+   "n": [
+    "Health, Culture and Sports (Turkish)",
+    "https://sksdb.idu.edu.tr/"
+   ]
+  },
+  {
+   "id": "burs",
+   "b": "Are there any scholarships?",
+   "s": [
+    "scholarship",
+    "financial support",
+    "free meals",
+    "student jobs",
+    "part time work"
+   ],
+   "c": [
+    "scholarship",
+    "financial"
+   ],
+   "y": "- **Free meal grant:** applications closed on 14 December 2026. The announcement says foreign students are not eligible.\n- **Türkiye Scholarships:** this national programme for international students is run by the government, not by the university.\nNew calls appear in the Health, Culture and Sports announcements.",
+   "l": [
+    [
+     "Announcements (Turkish)",
+     "https://sksdb.idu.edu.tr/"
+    ],
+    [
+     "Türkiye Scholarships",
+     "https://www.turkiyeburslari.gov.tr"
+    ]
+   ],
+   "n": [
+    "Free meal grant announcement (Turkish)",
+    "https://sksdb.idu.edu.tr/?department=1023&detailType=announcement&detail=4348"
+   ]
+  },
+  {
+   "id": "saglik",
+   "b": "How does health insurance work for international students?",
+   "s": [
+    "health insurance",
+    "insurance for foreign students",
+    "sgk",
+    "medical insurance",
+    "general health insurance",
+    "hospital"
+   ],
+   "c": [
+    "insurance",
+    "sgk",
+    "health"
+   ],
+   "y": "- **International students:** you can join general health insurance (GSS) if you apply within three months of the start of the academic year. The premium for 2026 is 1,321.20 TL per month.\n- **Türkiye Scholarships holders:** your premium is paid for you.\n- Treatment of chronic illnesses you had before joining is not covered.\n- **Countries with a social security agreement:** you may be able to use a health entitlement document from your home country.\nPlease confirm your own case with your local Social Security Centre (SGK).",
+   "n": [
+    "Health, Culture and Sports, health rights (Turkish)",
+    "https://sksdb.idu.edu.tr/?department=1023&page=1395&menu=1583"
+   ],
+   "i": [
+    "yos"
+   ]
+  },
+  {
+   "id": "erasmus",
+   "b": "How do I apply for Erasmus?",
+   "s": [
+    "erasmus application",
+    "exchange programme",
+    "study abroad",
+    "erasmus internship",
+    "partner universities"
+   ],
+   "c": [
+    "erasmus",
+    "exchange",
+    "abroad"
+   ],
+   "y": "With Erasmus+ you can study for one or two terms at a partner university in Europe, or do an internship abroad. Recent graduates can also apply for internships.\nThe International Relations Office announces each application period.",
+   "l": [
+    [
+     "Erasmus announcements",
+     "https://international.idu.edu.tr/?department=1100&page=4220&menu=3737"
+    ],
+    [
+     "Partner universities",
+     "https://international.idu.edu.tr/?department=1100&page=6322&menu=7078"
+    ],
+    [
+     "international@idu.edu.tr",
+     "mailto:international@idu.edu.tr"
+    ]
+   ],
+   "n": [
+    "International Relations Office",
+    "https://international.idu.edu.tr/?department=1100&page=3128&menu=3761"
+   ]
+  },
+  {
+   "id": "yos",
+   "b": "How do international students apply?",
+   "s": [
+    "how can i apply",
+    "admission for international students",
+    "apply to the university",
+    "yos exam",
+    "foreign student application",
+    "admission requirements",
+    "application deadline"
+   ],
+   "c": [
+    "apply",
+    "admission",
+    "yos",
+    "foreign"
+   ],
+   "y": "Student Affairs and the International Relations Office handle international admissions. The second placement results for 2026-2027 were announced on 30 October 2026. Follow the admission calendar for the next intake.",
+   "l": [
+    [
+     "Admission calendar (Turkish)",
+     "https://oidb.idu.edu.tr/?department=1021&page=1344&menu=1518"
+    ],
+    [
+     "Application page",
+     "https://www.idu.edu.tr/?page=1207"
+    ],
+    [
+     "international@idu.edu.tr",
+     "mailto:international@idu.edu.tr"
+    ]
+   ],
+   "n": [
+    "Student Affairs announcements (Turkish)",
+    "https://oidb.idu.edu.tr/"
+   ],
+   "i": [
+    "saglik",
+    "ucret"
+   ]
+  },
+  {
+   "id": "lisansustu",
+   "b": "How do I apply for a master's or PhD?",
+   "s": [
+    "master degree application",
+    "phd application",
+    "graduate school",
+    "postgraduate",
+    "doctorate"
+   ],
+   "c": [
+    "master",
+    "phd",
+    "graduate school",
+    "postgraduate",
+    "doctora"
+   ],
+   "y": "The Graduate Education Institute published its call for spring 2026-2027 on 22 December 2026. Programmes, dates and requirements are in the call.",
+   "l": [
+    [
+     "Spring call (Turkish)",
+     "https://lisansustu.idu.edu.tr/?department=1097&detailType=announcement&detail=4413"
+    ],
+    [
+     "Graduate Education Institute",
+     "https://lisansustu.idu.edu.tr/"
+    ]
+   ],
+   "n": [
+    "Spring call, 22 Dec 2026 (Turkish)",
+    "https://www.idu.edu.tr/duyuru-haber.aspx?type=0&id=4438"
+   ],
+   "i": [
+    "lisansustukural"
+   ]
+  },
+  {
+   "id": "ucret",
+   "b": "How much are the tuition fees?",
+   "s": [
+    "tuition fee",
+    "how much does it cost",
+    "fees",
+    "payment",
+    "tuition for international students"
+   ],
+   "c": [
+    "tuition",
+    "fee",
+    "cost"
+   ],
+   "y": "Fees depend on your programme and student status, so I do not quote a figure here. The fall fees were announced on 28 August 2026. For spring, pay in the week below, before you register for courses.",
+   "t": [
+    "b-ucret"
+   ],
+   "l": [
+    [
+     "Student Affairs announcements (Turkish)",
+     "https://oidb.idu.edu.tr/"
+    ],
+    [
+     "ogrenci.isleri@idu.edu.tr",
+     "mailto:ogrenci.isleri@idu.edu.tr"
+    ]
+   ],
+   "i": [
+    "derskayit"
+   ]
+  },
+  {
+   "id": "belge",
+   "b": "How do I get a student certificate or transcript?",
+   "s": [
+    "student certificate",
+    "proof of enrolment",
+    "transcript",
+    "official document"
+   ],
+   "c": [
+    "certificate",
+    "transcript",
+    "proof"
+   ],
+   "y": "You can download a barcoded student certificate from e-Devlet, the government portal. For a transcript or a signed document, write to Student Affairs.",
+   "l": [
+    [
+     "e-Devlet",
+     "https://www.turkiye.gov.tr"
+    ],
+    [
+     "ogrenci.isleri@idu.edu.tr",
+     "mailto:ogrenci.isleri@idu.edu.tr"
+    ]
+   ],
+   "n": [
+    "Student Affairs (Turkish)",
+    "https://oidb.idu.edu.tr/"
+   ]
+  },
+  {
+   "id": "yonetmelik",
+   "b": "Where are the regulations?",
+   "s": [
+    "regulations",
+    "exam regulation",
+    "rules",
+    "directives",
+    "legislation",
+    "course exemption"
+   ],
+   "c": [
+    "regulation",
+    "rule",
+    "directive",
+    "legislation",
+    "exempt"
+   ],
+   "y": "The regulations and directives are published in Turkish. You can ask for one by name, for example \"summer school directive\", and I will find the link.",
+   "l": [
+    [
+     "Regulations and directives (Turkish)",
+     "https://www.idu.edu.tr/?page=1203"
+    ]
+   ],
+   "n": [
+    "İzmir Demokrasi University, legislation (Turkish)",
+    "https://www.idu.edu.tr/?page=1203"
+   ],
+   "i": [
+    "harfnotu",
+    "cap",
+    "lisansustukural"
+   ]
+  },
+  {
+   "id": "yurt",
+   "b": "Is there student accommodation?",
+   "s": [
+    "dormitory",
+    "accommodation",
+    "housing",
+    "where can i stay",
+    "dorm"
+   ],
+   "c": [
+    "dorm",
+    "accommodation",
+    "housing"
+   ],
+   "y": "I have no verified information about university dormitories, so I will not guess. The International Relations Office can advise international students.",
+   "l": [
+    [
+     "international@idu.edu.tr",
+     "mailto:international@idu.edu.tr"
+    ],
+    [
+     "sks@idu.edu.tr",
+     "mailto:sks@idu.edu.tr"
+    ]
+   ]
+  },
+  {
+   "id": "fakulteler",
+   "b": "Which faculties are there?",
+   "s": [
+    "faculties",
+    "departments",
+    "what can i study",
+    "list of faculties",
+    "programmes",
+    "what faculties do you have"
+   ],
+   "c": [
+    "faculties",
+    "department",
+    "programme"
+   ],
+   "y": "There are ten faculties: Dentistry, Education, Arts and Sciences, Fine Arts, Law, Economics and Administrative Sciences, Architecture, Engineering, Health Sciences and Medicine.\nThere are also the Graduate Education Institute, the School of Foreign Languages and two vocational schools.",
+   "n": [
+    "İzmir Demokrasi University",
+    "https://www.idu.edu.tr/"
+   ],
+   "i": [
+    "kampus",
+    "yos"
+   ]
+  },
+  {
+   "id": "rektor",
+   "b": "Who is the rector?",
+   "s": [
+    "name of the rector",
+    "president of the university",
+    "head of the university"
+   ],
+   "c": [
+    "rector"
+   ],
+   "y": "The rector is **Prof. Dr. Selim Karahasanoğlu**, appointed on 6 September 2025.",
+   "n": [
+    "İzmir Demokrasi University",
+    "https://www.idu.edu.tr/"
+   ]
+  },
+  {
+   "id": "tarihce",
+   "b": "When was the university founded?",
+   "s": [
+    "history of the university",
+    "founded",
+    "is it a public university",
+    "state university"
+   ],
+   "c": [
+    "founded",
+    "history"
+   ],
+   "y": "İzmir Demokrasi University is a state university, established on 20 August 2016.",
+   "n": [
+    "İzmir Demokrasi University",
+    "https://www.idu.edu.tr/"
+   ]
+  },
+  {
+   "id": "calisma",
+   "b": "How can I study for my exams?",
+   "s": [
+    "study tips",
+    "how to prepare for exams",
+    "how to study for finals",
+    "exam preparation",
+    "help me study"
+   ],
+   "y": "- **KuARK:** our free science games platform has more than 150 games for reviewing topics. You can collect certificates and share them on LinkedIn.\n- **Library:** open on weekdays, 09.00-17.00.\n- **Course content:** the Information Package lists the topics of each course.\nSplit topics into small parts, take short breaks and test yourself often. Good luck!",
+   "l": [
+    [
+     "Open KuARK",
+     "https://oyun.idu.edu.tr"
+    ],
+    [
+     "Information Package",
+     "https://obs.idu.edu.tr/oibs/bologna/index.aspx"
+    ]
+   ],
+   "n": [
+    "KuARK",
+    "https://oyun.idu.edu.tr"
+   ],
+   "i": [
+    "final",
+    "kutuphane"
+   ]
+  },
+  {
+   "id": "kuark",
+   "b": "What is KuARK?",
+   "s": [
+    "science games",
+    "kuark",
+    "certificates for linkedin",
+    "games platform",
+    "free certificates",
+    "collect certificates",
+    "certificate for my cv"
+   ],
+   "c": [
+    "kuark",
+    "game",
+    "linkedin"
+   ],
+   "y": "KuARK is the university's free science games platform, with more than 150 games from primary school to university level. You can collect certificates and share them on LinkedIn.",
+   "l": [
+    [
+     "Play KuARK",
+     "https://oyun.idu.edu.tr"
+    ]
+   ],
+   "n": [
+    "KuARK",
+    "https://oyun.idu.edu.tr"
+   ]
+  },
+  {
+   "id": "iletisim",
+   "b": "How do I contact the university?",
+   "s": [
+    "phone number",
+    "contact",
+    "address",
+    "where is the university",
+    "email address of the university"
+   ],
+   "c": [
+    "contact",
+    "phone",
+    "address"
+   ],
+   "y": "- **Phone:** +90 232 299 00 00\n- **Email:** iletisim@idu.edu.tr\n- **International Relations Office:** international@idu.edu.tr\n- **Main campus:** Üçkuyular Mah., Gürsel Aksel Bulvarı No:12-14, 35140 Karabağlar, İzmir",
+   "l": [
+    [
+     "Call +90 232 299 00 00",
+     "tel:+902322990000"
+    ],
+    [
+     "Email the International Office",
+     "mailto:international@idu.edu.tr"
+    ]
+   ],
+   "n": [
+    "İzmir Demokrasi University, contact (Turkish)",
+    "https://www.idu.edu.tr/?page=1208"
+   ],
+   "i": [
+    "kampus"
+   ]
+  },
+  {
+   "id": "uluslararasi",
+   "b": "Where is the International Office?",
+   "s": [
+    "international office",
+    "international relations office",
+    "international student office",
+    "who helps international students"
+   ],
+   "c": [
+    "international office"
+   ],
+   "y": "The International Relations Office is on the main campus: Üçkuyular Mah., Gürsel Aksel Bulvarı No:14, 35140 Karabağlar, İzmir.\n- **Phone:** +90 232 299 00 00\n- **Email:** international@idu.edu.tr",
+   "l": [
+    [
+     "Email the office",
+     "mailto:international@idu.edu.tr"
+    ],
+    [
+     "Office website",
+     "https://international.idu.edu.tr/"
+    ]
+   ],
+   "n": [
+    "International Relations Office",
+    "https://international.idu.edu.tr/"
+   ],
+   "i": [
+    "yos",
+    "erasmus"
+   ]
+  },
+  {
+   "id": "oidb",
+   "b": "Where is the Student Affairs Office?",
+   "s": [
+    "student affairs",
+    "registrar",
+    "registrar's office",
+    "student office",
+    "student affairs email"
+   ],
+   "c": [
+    "registrar"
+   ],
+   "y": "The Student Affairs Office (Öğrenci İşleri) is on the main campus: Üçkuyular Mah., Gürsel Aksel Bulvarı No:12-14, Karabağlar.\n- **Phone:** +90 232 299 00 00\n- **Email:** ogrenci.isleri@idu.edu.tr",
+   "l": [
+    [
+     "Email the office",
+     "mailto:ogrenci.isleri@idu.edu.tr"
+    ]
+   ],
+   "n": [
+    "Student Affairs (Turkish)",
+    "https://oidb.idu.edu.tr/"
+   ]
+  },
+  {
+   "id": "cap",
+   "b": "What are the requirements for a double major?",
+   "s": [
+    "double major gpa",
+    "apply for double major",
+    "second major",
+    "dual degree"
+   ],
+   "c": [
+    "double",
+    "dual"
+   ],
+   "y": "The main conditions for bachelor's students are:\n- a GPA of at least **3.25** and a place in the top **20%** of your class. If you are outside the top 20%, you can still apply if your entry score is not below that year's base score for the second programme (article 7/3),\n- all your courses so far taken and passed (article 7/3),\n- an application no earlier than the start of the 3rd semester and, in four-year programmes, no later than the start of the 5th (article 7/2).\nTo graduate you need at least 2.75 in your main programme and 2.00 in the second (article 14).",
+   "n": [
+    "Double Major Directive (Turkish)",
+    "https://idu.edu.tr/web/upload/sayfa/1203/cift-ana-dal-yonergesi.pdf"
+   ],
+   "i": [
+    "harfnotu"
+   ]
+  },
+  {
+   "id": "harfnotu",
+   "b": "How does the grading system work?",
+   "s": [
+    "grading system",
+    "letter grades",
+    "passing grade",
+    "minimum final exam score",
+    "what grade do i need to pass",
+    "curve grading",
+    "relative grading",
+    "pass a course"
+   ],
+   "c": [
+    "grading",
+    "letter",
+    "passing"
+   ],
+   "y": "To pass a course you need both:\n- at least **50** in the final exam (article 4/h),\n- a raw course score of at least **45** (article 4/ğ).\nYour letter grade then depends on class size (article 6). With 10 students or fewer, fixed ranges apply: AA from 90, BA 85, BB 80, CB 70, CC 60, DC 55 and DD 45. With 11 to 29 students the class average is used, and with 30 or more the T-score. DC and DD are conditional passes.\nMedicine and Dentistry have their own directives.",
+   "n": [
+    "Relative Grading Directive (Turkish)",
+    "https://idu.edu.tr/web/upload/sayfa/1203/bagil-degerlendirme_son.pdf"
+   ],
+   "i": [
+    "but"
+   ]
+  },
+  {
+   "id": "ozelogrenci",
+   "b": "Can I take courses as a special student?",
+   "s": [
+    "special student",
+    "visiting student",
+    "take courses at another university for a semester"
+   ],
+   "c": [
+    "special",
+    "visiting"
+   ],
+   "y": "Yes, for up to two semesters. If your GPA is 3.50 or higher, this can be extended by two more (article 8/1).\n- **Our bachelor's students going elsewhere:** GPA of at least 2.00.\n- **Bachelor's students coming to us:** GPA of at least 2.50.\nYou must have no disciplinary penalty, and preparatory classes do not accept special students (article 4/4). Apply by the deadline in the academic calendar.",
+   "n": [
+    "Special Student Directive (Turkish)",
+    "https://idu.edu.tr/web/upload/sayfa/1203/ozel-ogrenci-yonergesi.pdf"
+   ],
+   "i": [
+    "erasmus"
+   ]
+  },
+  {
+   "id": "lisansustukural",
+   "b": "What are the rules for master's and PhD programmes?",
+   "s": [
+    "how long is a master's degree",
+    "maximum duration of phd",
+    "ales score",
+    "phd requirements",
+    "master requirements",
+    "turkish requirement for graduate students",
+    "language requirement for phd",
+    "graduate regulation"
+   ],
+   "c": [
+    "ales",
+    "duration"
+   ],
+   "y": "A new graduate regulation took effect on 31 August 2026:\n- **Master's with thesis:** ALES score of at least 55 (article 5). It lasts four semesters, six at most (article 29).\n- **PhD, with a master's degree:** ALES at least 70 and a foreign language score of at least 55 (articles 5 and 6). It lasts eight semesters, twelve at most (article 39).\n- **Master's without thesis:** no ALES or language score (article 5).\n- **Attendance:** 70% is compulsory (article 19).\n- **International applicants with a bachelor's degree from abroad:** C1 Turkish, except for programmes taught in a foreign language (article 10).\nProgrammes may ask for higher scores, so check the call before you apply.",
+   "n": [
+    "Graduate Education Regulation, Official Gazette, 31 Aug 2026 (Turkish)",
+    "https://www.resmigazete.gov.tr/eskiler/2026/08/20260831-15.htm"
+   ],
+   "i": [
+    "lisansustu"
+   ]
+  },
+  {
+   "id": "duyuru",
+   "b": "What are the latest announcements?",
+   "s": [
+    "announcements",
+    "news",
+    "latest news"
+   ],
+   "c": [
+    "announcement",
+    "news"
+   ],
+   "duyuru": true,
+   "y": "The latest announcements are below. The university publishes them in Turkish.",
+   "l": [
+    [
+     "All announcements",
+     "https://www.idu.edu.tr/tum-haber-duyuru.aspx?type=0"
+    ]
+   ]
+  }
+ ],
+ "birimler": {
+  "Diş Hekimliği Fakültesi": [
+   "Faculty of Dentistry",
+   "dentistry dental",
+   "Uzundere new campus"
+  ],
+  "Eğitim Fakültesi": [
+   "Faculty of Education",
+   "education",
+   "Üçkuyular main campus"
+  ],
+  "Fen-Edebiyat Fakültesi": [
+   "Faculty of Arts and Sciences",
+   "arts sciences science literature",
+   "Üçkuyular main campus"
+  ],
+  "Güzel Sanatlar Fakültesi": [
+   "Faculty of Fine Arts",
+   "fine art",
+   "Üçkuyular main campus"
+  ],
+  "Hukuk Fakültesi": [
+   "Faculty of Law",
+   "law",
+   "Üçkuyular main campus"
+  ],
+  "İktisadi ve İdari Bilimler Fakültesi": [
+   "Faculty of Economics and Administrative Sciences",
+   "economics administrative business",
+   "Uzundere campus"
+  ],
+  "Mimarlık Fakültesi": [
+   "Faculty of Architecture",
+   "architecture",
+   "Üçkuyular main campus"
+  ],
+  "Mühendislik Fakültesi": [
+   "Faculty of Engineering",
+   "engineering",
+   "Üçkuyular main campus"
+  ],
+  "Sağlık Bilimleri Fakültesi": [
+   "Faculty of Health Sciences",
+   "health sciences nursing",
+   "Uzundere new campus"
+  ],
+  "Tıp Fakültesi": [
+   "Faculty of Medicine",
+   "medicine medical",
+   "Uzundere new campus"
+  ],
+  "Yabancı Diller Yüksekokulu": [
+   "School of Foreign Languages",
+   "foreign languages preparatory",
+   "Kemalpaşa campus (preparatory education)"
+  ]
+ },
+ "mevzuat": [
+  "Graduate Education Regulation",
+  "Associate and Bachelor's Education and Examination Regulation",
+  "Continuing Education Centre Regulation",
+  "Children's University Regulation",
+  "Foreign Language Teaching Regulation",
+  "Relative Grading Directive",
+  "Dentistry Education and Examination Directive",
+  "Medicine Education and Examination Directive",
+  "Course Exemption and Adjustment Directive",
+  "Non-thesis Master's Directive",
+  "Specialisation Course Directive",
+  "Student Council Directive",
+  "Summer School Directive",
+  "Diploma and Diploma Supplement Directive",
+  "International Student Admission Directive",
+  "Transfer Directive",
+  "Double Major Directive",
+  "Special Student Directive",
+  "Nutrition and Dietetics Practice Directive",
+  "Nursing Practice Directive",
+  "Nursing Uniform Directive",
+  "Physiotherapy Clinical Practice Directive",
+  "Physiotherapy Summer Internship Rules",
+  "Elective Courses Directive",
+  "Architectural Design Courses Directive",
+  "School of Foreign Languages Implementation Rules",
+  "Landscape Plants Internship Directive",
+  "Higher Education Law No. 2547",
+  "Right to Information Law No. 4982"
+ ]
+}
