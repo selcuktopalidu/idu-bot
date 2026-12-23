@@ -32,6 +32,7 @@ def calis(cikis, v=None):
             for w in kelimeler(x):
                 if w not in DUR and (len(w) > 1 or w.isdigit()): c[govde(w)] += k
         boy.append(sum(c.values())); c["zz" + (re.match(r"https?://([^./]+)", r["url"]) or ["", ""])[1]] = 1      # hangi birimin sitesi
+        if sayfa[r["url"]]["tur"] == "sayfa": c["zysayfa"] = 1
         agir.append(c); dag.update(c.keys())
     N, ort = len(satir), sum(boy) / max(1, len(boy)); ters = collections.defaultdict(list); one = {u: oncelik(u, r) for u, r in sayfa.items()}
     for i, c in enumerate(agir):
@@ -39,7 +40,7 @@ def calis(cikis, v=None):
     kova = collections.defaultdict(dict)
     for t, l in ters.items():
         l.sort(key=lambda x: -x[1]); duz = []
-        for i, s in l[:2500]: duz += [i, round(s * 100)]
+        for i, s in l[:None if t[:2] in ("zz", "zy") else 2500]: duz += [i, round(s * 100)]
         kova[t[:2]][t] = [round(math.log(1 + (N - dag[t] + .5) / (dag[t] + .5)), 2)] + duz
     yaz = lambda ad, x: (d / f"{ad}.json").write_text(json.dumps(x, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     adlar = []
