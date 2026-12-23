@@ -64,6 +64,6 @@ Arka plandaki İzmir Körfezi günün saatine göre gündüz, akşam veya gece o
 
 Ekran okuyucular (NVDA, JAWS, VoiceOver, TalkBack) ve yalnız klavye kullanımı gözetilerek hazırlandı. Üstteki insan simgeli düğmede yanıtları sesli okuma, büyük yazı, yüksek karşıtlık, hareketleri durdurma ve açık görünüm ayarları bulunur; seçimler cihazda saklanır. Cihazın kendi hareket ve karşıtlık tercihlerine de uyar.
 
-## Üniversite amblemi
+## Göğüsteki yazı
 
-Robotun göğsündeki yuvada varsayılan olarak "İDÜ" yazar. Resmî amblemi göstermek için kare, tercihen saydam zeminli dosyayı `kaynak/amblem.png` adıyla koyup `python3 araclar/derle.py` çalıştırın. Hazır yayında dosyayı `asistan.js` dosyasının yanına `amblem.png` adıyla eklemek yeterlidir. Amblem değiştirilmeden, daire içinde gösterilir.
+Robotun göğsünde "İzmir'in Kalbinde" yazar. Çizimi `kaynak/slogan.svg` dosyasındadır ve `kaynak/maskot.js` içine gömülüdür.

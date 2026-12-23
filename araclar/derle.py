@@ -24,7 +24,7 @@ yazi = ""
 for ad, ar in (("temel", "U+0000-00FF,U+2000-206F"), ("ek", "U+0100-024F")):
     b = base64.b64encode((k / f"yazi-{ad}.woff2").read_bytes()).decode()
     yazi += f'@font-face{{font-family:"Mona IDU";font-weight:200 900;font-stretch:75% 125%;font-display:swap;unicode-range:{ar};src:url(data:font/woff2;base64,{b}) format("woff2")}}'
-js = oku("arayuz.js").replace("/*BILGI*/null", json.dumps(bilgi, ensure_ascii=False, separators=(",", ":"))).replace("/*YAZI*/''", json.dumps(yazi, ensure_ascii=False)).replace("/*SLOGAN*/''", json.dumps(oku("slogan.svg").replace("<svg ", '<svg aria-hidden="true" '), ensure_ascii=False)).replace("/*CSS*/''", json.dumps(oku("arayuz.css"), ensure_ascii=False))
+js = oku("arayuz.js").replace("/*BILGI*/null", json.dumps(bilgi, ensure_ascii=False, separators=(",", ":"))).replace("/*YAZI*/''", json.dumps(yazi, ensure_ascii=False)).replace("/*CSS*/''", json.dumps(oku("arayuz.css"), ensure_ascii=False))
 import re, ast
 soz = ast.literal_eval(re.search(r"^SOZLUK = (\{.*\})$", (K / "yapay-zeka/ortak.py").read_text(encoding="utf-8"), re.M)[1])
 ars = oku("arsiv.js").replace("/*SOZLUK*/{}", json.dumps(soz, ensure_ascii=False, separators=(",", ":")))
@@ -36,9 +36,5 @@ simge = K / "logo/idu-bot-logo.svg"
 if simge.exists(): (y / "logo.svg").write_text(simge.read_text(encoding="utf-8"), encoding="utf-8")
 BAS = '<!doctype html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>İDÜ öğrenci asistanı</title>\n<meta name="description" content="İzmir Demokrasi Üniversitesi öğrenci asistanı">\n<link rel="icon" type="image/svg+xml" href="logo.svg">\n<meta name="theme-color" content="#0c1246">\n<style>html,body{margin:0;height:100%;background:#0c1246}</style>\n</head>\n<body>\n'
 (y / "index.html").write_text(BAS + '<script src="asistan.js" data-mod="sayfa" data-arsiv="bellek/"></script>\n</body>\n</html>\n', encoding="utf-8")
-amb = K / "kaynak/amblem.png"; gomulu = ""
-if amb.exists():
-    import base64
-    (y / "amblem.png").write_bytes(amb.read_bytes()); gomulu = ' data-amblem="data:image/png;base64,' + base64.b64encode(amb.read_bytes()).decode() + '"'
-(K / "onizleme.html").write_text(BAS + '<script data-mod="sayfa"' + gomulu + '>' + cikti.replace("</script", "<\\/script") + "</script>\n</body>\n</html>\n", encoding="utf-8")
+(K / "onizleme.html").write_text(BAS + '<script data-mod="sayfa">' + cikti.replace("</script", "<\\/script") + "</script>\n</body>\n</html>\n", encoding="utf-8")
 print("tamam:", len(idler), "Türkçe,", len(en["maddeler"]), "İngilizce konu,", (y / "asistan.js").stat().st_size // 1024, "KB")
