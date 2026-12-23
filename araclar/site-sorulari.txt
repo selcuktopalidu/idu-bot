@@ -1,87 +1,58 @@
-farabi değişim programı var mı
-mevlana programına başvurabilir miyim
-sağlık bilimleri fakültesi ders programı
-hemşirelik ders programı
+!sağlık bilimleri fakültesi ders programı
 ftr haftalık ders programı
-mühendislik fakültesi ders programları
-bilgisayar mühendisliği var mı
-eğitim fakültesi ders programı
-tıp fakültesi akademik takvim
-tıp dönem 3 sınav takvimi
-mühendislik akademik takvim
-iduyos başvuru kılavuzu
-uluslararası öğrenci başvurusu nasıl yapılır
+!diş hastanesi doktorları
+!diş hastanesi yönetimi
+diş hastanesi başhekimi kim
+diş hastanesi randevu nasıl alınır
 stratejik plan
-stratejik planda neler var
 lisansüstü eğitim yönetmeliği
-yüksek lisans süresi kaç yıl
-doktora yeterlik sınavı kaç kez girilir
-rektör kim
-rektörümüz kimdir
-eski rektör kim
-üniversitenin adresi ne
-rektörlük nerede
-hukuk müşavirliği adresi
-!diş hastanesi randevu nasıl alınır
-diş hastanesi doktorları
-diş hastanesi yönetimi
 banu alan sümer kim
-kemal uğur tüfekçi kim
-erim konakçı
-funda çoban unvanı
-serdar yay hangi bölümde
 hakan gülmez kimdir
+maliye bölüm başkanı kim
 shmyo müdürü kim
-fen edebiyat dekanı kim
-matematik bölüm başkanı
-matematik bölümü hocaları
-felsefe bölüm başkanı kim
-uzem iletişim
-ortak dersler ne zaman
-ortak ders mazeret sınavı ne zaman
-yaz stajı ne zaman
-yaz okulu var mı
-mazeret sınavı başvurusu
-final sınavları ne zaman
-bütünleme ne zaman
-bahar dönemi ders kaydı ne zaman
-güz dönemi ne zaman bitiyor
-yarıyıl tatili ne zaman
-yemekhane bugün ne var
-etkinlikler neler
-yemek ücreti ne kadar
-öğrenci kulüpleri neler
-uluslararası ilişkiler topluluğu
-engelli öğrenci birimi iletişim
-psikolojik danışmanlık var mı
-kütüphane çalışma saatleri
-kütüphane gecikme cezası
-wifi nasıl bağlanırım
-eduroam windows
-öğrenci şifremi unuttum
-obs girişi
-ubys nedir
-öğrenci belgesi nasıl alırım
-transkript almak istiyorum
-kayıt dondurma
-yatay geçiş şartları
-çap başvurusu
-not ortalaması kaç olmalı çap için
-burs imkanı var mı
-kısmi zamanlı öğrenci çalıştırma
-personel alımı var mı
-son duyurular
-bu hafta hangi etkinlikler var
-logo yarışması
-psikolog var mı
-üniversite kalite komisyonu üyeleri kimler
+!psikolog var mı
+!psikolojik danışmanlık var mı
 kalite komisyonu kimlerden oluşuyor
-bap proje başvurusu
-etik kurul başvurusu
-formasyon var mı
-ingilizce hazırlık muafiyet
-EN who is the rector
-EN is there a farabi program
+üniversite kalite komisyonu üyeleri kimler
+uzem iletişim
+!yemek ücreti ne kadar
+beslenme ders programı
+endüstri mühendisliği ders programı
+psikoloji ders programı
+iibf ders programı
+hukuk ders programı
+gsf müzik ders programı
+2020 yılı ders programı hemşirelik
+tıp final sınavı ne zaman
+tıp dönem 1 ne zaman başlıyor
+bap komisyonu üyeleri
+erasmus anlaşmalı üniversiteler
+erasmus hibesi ne kadar
+çift anadal kontenjanları
+dikey geçiş intibak
+mezuniyet töreni ne zaman
+diploma ne zaman verilecek
+spor salonu var mı
+otopark var mı
+kreş var mı
+mescit var mı
+kantin nerede
+fotokopi nerede çekilir
+kütüphanede kaç kitap var
+3d yazıcı var mı
+laboratuvar güvenliği
+staj sigortası nasıl yapılır
+staj defteri
+pasaport harç muafiyeti yazısı
+askerlik tecil
+af kapsamında dönen öğrenciler ne yapacak
+af öğrencileri ingilizce sınavı
+işkur gençlik programı sonuçları
+ünides başvurusu
+öğretim üyesi alım ilanı
+araştırma görevlisi alımı
 EN how do i apply as an international student
-EN when are the final exams
-EN dentistry hospital appointment
+EN dentist appointment
+EN what events are there this week
+EN who is the dean of engineering
+EN erasmus partner universities

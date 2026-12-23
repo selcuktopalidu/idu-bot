@@ -634,6 +634,38 @@
    ]
   },
   {
+   "id": "disrandevu",
+   "b": "How do I book an appointment at the dental hospital?",
+   "s": [
+    "dental hospital appointment",
+    "dentistry hospital appointment",
+    "dentist appointment",
+    "see a dentist"
+   ],
+   "c": [
+    "dental",
+    "dentist"
+   ],
+   "y": "Appointments are made on the website of the hospital (in Turkish). The system is open every day from **12:00 to 23:59**.\n- On your first visit choose **İlk Muayene (Yetişkin)** if you are 12 or older, or **İlk Muayene (Çocuk)** for children under 12.\n- Arrive 15 minutes early. If you are 15 minutes late, the appointment is cancelled.\n- Patients under 18 must come with a parent.\n- There are no appointments at weekends or on public holidays.",
+   "l": [
+    [
+     "Book online (Turkish)",
+     "https://agizdis.idu.edu.tr/e-randevu/"
+    ],
+    [
+     "agizdis@idu.edu.tr",
+     "mailto:agizdis@idu.edu.tr"
+    ]
+   ],
+   "n": [
+    "Dental Hospital, online appointments (Turkish)",
+    "https://agizdis.idu.edu.tr/e-randevu/"
+   ],
+   "i": [
+    "saglik"
+   ]
+  },
+  {
    "id": "erasmus",
    "b": "How do I apply for Erasmus?",
    "s": [
@@ -680,7 +712,9 @@
     "yos exam",
     "foreign student application",
     "admission requirements",
-    "application deadline"
+    "application deadline",
+    "how do i apply as an international student",
+    "application for international students"
    ],
    "c": [
     "apply",

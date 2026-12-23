@@ -1014,16 +1014,26 @@
     "uzem giriş",
     "online ders",
     "uzaktan eğitim",
-    "canlı ders"
+    "canlı ders",
+    "uzem iletişim",
+    "uzem mail adresi"
    ],
    "k": [
     "uzem"
    ],
-   "y": "Uzaktan eğitim sistemine uzem.idu.edu.tr adresinden girilir.",
+   "y": "Uzaktan eğitim merkezinin sayfası uzem.idu.edu.tr, ders içeriklerinin olduğu sistem eders.idu.edu.tr. Sorularınız için uzem@idu.edu.tr adresine yazabilirsiniz.",
    "l": [
+    [
+     "eDers",
+     "https://eders.idu.edu.tr/"
+    ],
     [
      "Uzaktan Eğitim Merkezi",
      "https://uzem.idu.edu.tr/"
+    ],
+    [
+     "uzem@idu.edu.tr",
+     "mailto:uzem@idu.edu.tr"
     ]
    ],
    "n": [
@@ -1213,6 +1223,39 @@
     "sigorta",
     "gss",
     "sgk"
+   ]
+  },
+  {
+   "id": "disrandevu",
+   "b": "Diş hastanesinden nasıl randevu alırım?",
+   "s": [
+    "diş randevusu",
+    "diş hastanesi randevu",
+    "diş hekimliği randevu alma",
+    "ağız ve diş sağlığı hastanesi randevu",
+    "dişçi randevusu",
+    "diş hastanesi saat kaçta randevu açılıyor"
+   ],
+   "k": [
+    "diş randevu"
+   ],
+   "y": "Randevu hastanenin web sayfasından alınır. Sistem her gün **12.00-23.59** arasında açık.\n- İlk kez geliyorsanız 12 yaş ve üstü için **İlk Muayene (Yetişkin)**, 12 yaş altı için **İlk Muayene (Çocuk)** kliniğini seçin.\n- Randevudan 15 dakika önce hastanede olun; 15 dakika geç kalınırsa randevu iptal ediliyor.\n- 18 yaşından küçükler ebeveyniyle gelmeli.\n- Hafta sonu ve resmî tatillerde randevu yok.",
+   "l": [
+    [
+     "E-Randevu",
+     "https://agizdis.idu.edu.tr/e-randevu/"
+    ],
+    [
+     "agizdis@idu.edu.tr",
+     "mailto:agizdis@idu.edu.tr"
+    ]
+   ],
+   "n": [
+    "Ağız ve Diş Sağlığı Hastanesi, E-Randevu",
+    "https://agizdis.idu.edu.tr/e-randevu/"
+   ],
+   "i": [
+    "saglik"
    ]
   },
   {

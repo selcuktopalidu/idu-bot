@@ -39,7 +39,7 @@ def sonlar(v, kosul):                                      # her gece yenilenen 
     gor, l = set(), []
     for r in v.execute("SELECT url,baslik,tarih FROM sayfa WHERE tur='duyuru' AND tarih<=? AND tarih>'2000' ORDER BY tarih DESC, url DESC", (time.strftime("%Y-%m-%d"),)):
         b = " ".join(r["baslik"].split()); k = ortak.katla(b)
-        if re.search(kosul, r["url"]) and len(b) > 9 and k not in gor: gor.add(k); l.append([r["tarih"], b[:140], r["url"]])
+        if re.search(kosul, r["url"]) and len(b) > 9 and k != "izmir demokrasi universitesi" and k not in gor: gor.add(k); l.append([r["tarih"], b[:140], r["url"]])
         if len(l) == 8: break
     return l
 

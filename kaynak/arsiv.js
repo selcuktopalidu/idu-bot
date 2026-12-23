@@ -29,7 +29,7 @@
     ['yer', /\b(nerede|nereye|nerde|neresi|adres\w*|hangi (kampus|salon|derslik|amfi|bina|kat)\w*|where|address)\b/, /\b(yerleşke|kampüs|kat\b|blok|cad\.|cadde|bulvar|mah\.|mahalle|sokak|bina|oda|salon|No:|amfi|[A-Z]-\d{3})/i]];
 
   // soruda geçen birim ve sitesi; soru o birimin sayfalarında öncelikle aranır
-  var BIRIM = [['agizdis', '(agiz (ve )?)?dis( sagligi| hekimligi)? hastane(si\\w*)?|(dental|dentistry) (hospital|clinic)'], ['dis', 'dis hekimligi( fakultesi)?'], ['egitim', 'egitim fakultesi'], ['fef', 'fen ?(ve )?edebiyat( fakultesi)?|fef'], ['gsf', 'guzel sanatlar( fakultesi)?|gsf'], ['hukuk', 'hukuk fakultesi'], ['iibf', 'iktisadi ve idari bilimler( fakultesi)?|iibf'], ['mimarlik', 'mimarlik fakultesi'], ['muhendislik', 'muhendislik fakultesi'], ['sbf', 'saglik bilimleri fakultesi|sbf'], ['tip', 'tip( fakultesi)?(?= (donem|akademik|fakulte|final|vize|butunleme|takvim|ders|sinav|dekan))|tip fakultesi'],
+  var BIRIM = [['agizdis', '(agiz (ve )?)?dis( sagligi| hekimligi)? hastane(si\\w*)?|(dental|dentistry) (hospital|clinic)'], ['dis', 'dis hekimligi( fakultesi)?'], ['egitim', 'egitim fakultesi'], ['fef', 'fen ?(ve )?edebiyat( fakultesi)?|fef'], ['gsf', 'guzel sanatlar( fakultesi)?|gsf'], ['hukuk', 'hukuk fakultesi'], ['iibf', 'iktisadi ve idari bilimler( fakultesi)?|iibf'], ['mimarlik', 'mimarlik fakultesi'], ['muhendislik', 'muhendislik fakultesi'], ['sbf', 'saglik bilimleri fakultesi|sbf'], ['ftr', 'ftr|fizyoterapi( ve rehabilitasyon)?( bolumu)?'], ['tip', 'tip( fakultesi)?(?= (donem|akademik|fakulte|final|vize|butunleme|takvim|ders|sinav|dekan))|tip fakultesi'],
     ['lisansustu', '(lisansustu( egitim)?|fen bilimleri|sosyal bilimler|saglik bilimleri) enstitu(su)?|enstitu(su)?'], ['ydyo', 'yabanci diller( yuksekokulu)?|ydyo'], ['shmyo', 'saglik hizmetleri( meslek)?( yuksekokulu)?|shmyo'], ['myo', 'meslek yuksekokulu|myo'], ['bidb', 'bilgi islem( daire(si)?)?( baskanligi)?|bidb'], ['pdb', 'personel daire(si)?( baskanligi)?|pdb'], ['oidb', 'ogrenci isleri( daire(si)?)?( baskanligi)?|oidb'], ['sksdb', 'saglik kultur( ve)? spor( daire(si)?)?( baskanligi)?|sks'], ['kutuphane', 'kutuphane\\w*( daire(si)?)?( baskanligi)?|library'], ['international', 'uluslararasi( iliskiler)? ofis\\w*|erasmus|international office'], ['bap', 'bap|bilimsel arastirma projeleri'], ['kalite', 'kalite koordinatorlugu|kalite'], ['idusem', 'surekli egitim( merkezi)?|idusem'], ['engelsiz', 'engelsiz( universite| kampus)?|engelli (ogrenci )?birimi'], ['yapiisleri', 'yapi isleri'], ['imid', 'idari ve mali isler'], ['strateji', 'strateji gelistirme'],
     ['muhendislik', 'faculty of engineering|engineering faculty'], ['hukuk', 'faculty of law|law faculty'], ['tip', 'faculty of medicine'], ['fef', 'faculty of (arts|science)\\w*'], ['dis', 'faculty of dentistry'], ['mimarlik', 'faculty of architecture'], ['egitim', 'faculty of education'], ['oidb', 'student affairs']];
   BIRIM.forEach(function (b) { b[1] = new RegExp(' (' + b[1] + ')(?= )'); });
@@ -78,11 +78,11 @@
     else if (/ (universite(miz|nin|si)?\w*|university) /.test(h)) bir = { ev: 'www', soz: '' };
     if (!bir && / uyeleri /.test(h) && !/ (fakulte|bolum|enstitu|yuksekokul|merkez)/.test(h)) bir = { ev: 'www', soz: '' };
     var onc = h.match(/ (\S+) universitesi/); // başka bir üniversitenin kişileri
-    return { q: q, tur: t, h: h, en: dil === 'en', birim: bir, rol: rol, yard: / yardimci| vice /.test(h), cok: / kimler |lari |leri |hocalar/.test(h), hoca: / (hoca|hekimler|doktorlar\w* |dis hekimleri|ogretim (uye|eleman)|akademik (kadro|personel)|academic staff|professors)/.test(h), uye: / uyeleri | members | kimlerden olus/.test(h), dis: / en (iyi|kotu|kolay|zor|guzel|yakisikli|sevilen) .*(hoca|ogretmen|dekan|akademisyen)/.test(h) || onc && t.some(function (x) { return x[0] === 'kisi'; }) && !/^(demokrasi|idu|izmir|engelsiz|cocuk|bizim|hangi)$/.test(onc[1]) };
+    return { q: q, tur: t, h: h, en: dil === 'en', birim: bir, rol: rol, yard: / yardimci| vice /.test(h), cok: / kimler |kimlerden |lari |leri |hocalar/.test(h), hoca: / (hoca|hekimler|doktorlar\w* |dis hekimleri|ogretim (uye|eleman)|akademik (kadro|personel)|academic staff|professors)/.test(h), uye: / uyeleri | members | kimlerden olus/.test(h), dis: / en (iyi|kotu|kolay|zor|guzel|yakisikli|sevilen) .*(hoca|ogretmen|dekan|akademisyen)/.test(h) || onc && t.some(function (x) { return x[0] === 'kisi'; }) && !/^(demokrasi|idu|izmir|engelsiz|cocuk|bizim|hangi)$/.test(onc[1]) };
   }
 
   // aynı kişi bir sayfada eski unvanıyla kalmış olabilir: kadro sayfalarındaki en yüksek unvan yazılır
-  var UNV = /((?:(?:Prof|Doç|Dr|Öğr|Arş|Gör|Üyesi)\b[. ]*)+)((?:[A-ZÇĞİÖŞÜ][a-zçğıöşüA-ZÇĞİÖŞÜ]+[ \t]+){1,4}[A-ZÇĞİÖŞÜ][a-zçğıöşüA-ZÇĞİÖŞÜ]+)/g;
+  var UNV = /((?:(?:Prof|Doç|Dr|Öğr|Arş|Gör|Üyesi)(?![a-zçğıöşüA-ZÇĞİÖŞÜ])[. ]*)+)((?:[A-ZÇĞİÖŞÜ][a-zçğıöşüA-ZÇĞİÖŞÜ]+[ \t]+){1,4}[A-ZÇĞİÖŞÜ][a-zçğıöşüA-ZÇĞİÖŞÜ]+)/g;
   Arsiv.unvanla = function (t, tab) { return tab ? t.replace(UNV, function (h, u, a) { var w = a.split(/\s+/), k = w.map(katla); for (var n = w.length; n > 1; n--) { var y = tab[k.slice(0, n).join(' ')]; if (y) return y + ' ' + a; } return h; }) : t; };
   Arsiv.prototype.ara = function (soru, dil, onceki) {
     var s = this; return this.ara0(soru, dil, onceki).then(function (y) { if (y && s.ust && s.ust.unvan) y.satir = y.satir.map(function (t) { return Arsiv.unvanla(t, s.ust.unvan); }); return y; });
@@ -128,7 +128,7 @@
   };
 
   // metindeki en yeni öğretim yılı (2024-2025 gibi) veya dönem (2021-2025 planı); yoksa 0
-  function ogrYili(t) { var en = null; String(t).replace(/\b(20[12]\d)\s?[-–\/]\s?(20[12]\d)\b/g, function (h, a, b) { a = +a; b = +b; if (b > a && b - a < 6 && (!en || b > en.son)) en = { son: b, ad: a + '-' + b }; }); return en; }
+  function ogrYili(t) { var en = null; String(t).replace(/(?:^|[^\d.])(20[12]\d)\s?[-–\/]\s?(20[12]\d)(?!\d)/g, function (h, a, b) { a = +a; b = +b; if (b > a && b - a < 6 && (!en || b > en.son)) en = { son: b - a > 1 ? b + 1 : b, ad: a + '-' + b }; }); return en; }
   function buYil() { var d = new Date(); return d.getFullYear() + (d.getMonth() >= 8 ? 1 : 0); }
   function gecen(satir, q) { var g = kelimeler(satir).map(govde), v = {}; q.forEach(function (o, n) { g.forEach(function (k) { if (o.kabul[k]) v[n] = Math.max(v[n] || 0, o.kabul[k]); }); }); return v; }
   function cumleler(m) {
@@ -171,7 +171,7 @@
     l.forEach(function (x) {
       var bs = gecen(x.s[1], c.q), bp = 0, tp = 0; c.q.forEach(function (o, n) { tp += o.idf; bp += o.idf * Math.max(bs[n] || 0, x.ev && o.b ? 1 : 0); }); x.bas = bp / tp; x.p *= 1 + .8 * x.bas; if (c.tur.some(function (t) { return /tel|posta|yer/.test(t[0]); }) && /iletisim|contact/.test(katla(x.s[1])) && (!c.birim || x.ev)) { x.p *= 2; x.ilet = 1; }
       if (x.s[2]) { var g = (bugun - Date.parse(x.s[2])) / 864e5; x.gun = g; if (!eskiSoru) x.p *= g < 60 ? 1.15 : g < 330 ? 1 : g < 700 ? .72 : .5; }
-      var oy = ogrYili(x.s[1]) || ogrYili(x.m); if (oy && !eskiSoru) x.p *= [1, .8, .62, .5][Math.max(0, Math.min(3, buYil() - oy.son))]; if (/ (bugun|yarin|bu hafta|bu ay|yaklasan|today|this week) /.test(c.h) && !(x.gun < 21)) x.p *= .3;
+      if (x.bas > .98 && c.q.length > 1) x.p *= 1.35; var oy = ogrYili(x.s[1]) || ogrYili(x.m) || ogrYili(x.s[0].split('/').pop()); if (oy && !eskiSoru) x.p *= [1, .8, .62, .5][Math.max(0, Math.min(3, buYil() - oy.son))]; if (/ (bugun|yarin|bu hafta|bu ay|yaklasan|today|this week) /.test(c.h) && !(x.gun < 21)) x.p *= .3;
       var bt = katla(x.s[1] + ' ' + x.s[0].split('/').pop());
       if (x.s[3] === 'belge') { x.p *= .85; x.rapor = /rapor|bidr|gorev tanim|_gt_|is akis|faaliyet/.test(bt) && !/ (rapor|gorev|is akis|faaliyet|degerlendirme)/.test(c.h);
         if (x.rapor) x.p *= .75; else if (/form|dilekce|tutanak|beyan|ek-\d/.test(bt) && !/ (form|dilekce|belge|tutanak|beyan)/.test(c.h)) x.p *= .7; else if (/ kanun/.test(' ' + bt) && !/ (kanun|madde|mevzuat)/.test(c.h)) x.p *= .7;
@@ -223,7 +223,7 @@
     var gv = b.kap * (cift ? yk2 / cift >= .5 ? 1 : yk2 ? .85 : .6 : 1); if (oz.length === 1 && c.q.length > 1 && !(b.bas > 0) && !(b.ev && c.tur.length)) gv *= .7; if (b.ilet && e.t) gv = Math.max(gv, .85);
     if (/ (bolum\w*|fakulte\w*|muhendisligi|program\w*) var mi /.test(c.h) && b.bas < .7) { var nq = c.q.filter(function (o) { return !o.az; }); if (!b.S.some(function (t) { if (t.length > 90) return false; var v = gecen(t, c.q); return nq.every(function (o) { return v[c.q.indexOf(o)]; }); })) gv *= .6; }
     if (b.rapor) gv *= .85;
-    var ey = !eskiSoru && c.tur.every(function (t) { return t[0] !== 'kurulus'; }) && ogrYili(parca.join(' ')) || !eskiSoru && ogrYili(b.s[1]) || null; if (ey && ey.son >= buYil()) ey = null; var tamMi = gv >= (c.en ? .6 : .7); if (ey) gv = Math.min(gv, .59);
+    var ey = !eskiSoru && c.tur.every(function (t) { return t[0] !== 'kurulus'; }) && ogrYili(parca.join(' ')) || !eskiSoru && (ogrYili(b.s[1]) || ogrYili(b.s[0].split('/').pop())) || null; if (ey && ey.son >= buYil()) ey = null; var tamMi = gv >= (c.en ? .6 : .7); if (ey) gv = Math.min(gv, .59);
     return { eskiYil: ey ? ey.ad : '', guven: gv, tam: tamMi && (b.ilet || e.kv >= (c.en ? .6 : .69)) && (!c.tur.length || e.t) && kacUygun, bas: b.s[1], url: b.s[0], tarih: b.s[2], gun: b.gun, etiket: etiket, satir: parca, tur: c.tur.map(function (t) { return t[0]; }), bic: bic, diger: diger, eksik: c.q.filter(function (o) { return !Object.keys(o.kabul).length && !o.ek; }).length };
   }
   // hazır yanıt varken siteye bakılsın mı: bakılmayacaksa null, bakılacaksa sitedeki yanıtın aşması gereken güven
