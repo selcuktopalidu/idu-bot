@@ -108,6 +108,8 @@
     });
     return en && en.b;
   };
+  // konularda geçen bütün sözler; yazım düzeltmede "bilinen söz" sayılır
+  Motor.prototype.sozler = function () { if (this._soz) return this._soz; var v = this._soz = {}; this.kayit.forEach(function (r) { r.ham.concat(r.m.k || []).forEach(function (h) { parcala(h).forEach(function (w) { v[w] = 1; }); }); }); this.birim.forEach(function (b) { parcala(b.b[0] + ' ' + b.b[3]).forEach(function (w) { v[w] = 1; }); }); Object.keys(DUR).forEach(function (w) { v[w] = 1; }); return v; };
   Motor.prototype.ara = function (id) { for (var i = 0; i < this.kayit.length; i++) if (this.kayit[i].m.id === id) return this.kayit[i].m; };
   Motor.prototype.oner = function (parca, n) {
     if (katla(parca).trim().length < 2) return [];
@@ -134,6 +136,12 @@
     [/(adin(iz)? ne|ismin(iz)? ne|sen kimsin|siz kimsiniz|kimsin|AD ne demek|neden AD|AD (nedir|kim|kimdir)|AD ne anlama|adinin anlami|adin nereden)/, 'Ben {AD}, İzmir Demokrasi Üniversitesinin akıllı öğrenci asistanıyım. {ANLAM}'],
     [/(insan misin|robot musun|bot musun|yapay zeka misin|gercek misin|chatgpt)/, 'İnsan değilim; Türkçe soruları anlayan bir dijital asistanım. ChatGPT gibi metin üretmem: yanıtlarımı üniversitenin resmî sayfalarından derlenmiş bilgilerden seçer, kaynağını gösteririm.'],
     [/((yapan|gelistiren|tasarlayan|kodlayan|ureten)(in|iniz)? kim|kimin (eseri|projesi|urunu|yapimi)|(seni|sizi) (yapan|gelistiren|yaratan|tasarlayan|hangi hoca)|kimin projesi\w*|(kim|kimler) (yapmis|yapti)( bu botu| bunu)?$|(seni|sizi|AD|bu botu|bu asistani|bunu) kim(ler)? (yapti|yapmis|yazdi|gelistirdi|gelistirmis|uretti|kodladi|tasarladi|programladi|olusturdu|yaratti|hazirladi|kurdu)|kim(ler)? (tarafindan )?(seni |sizi |AD )?(yapildin|gelistirildin|yapti|yapmis|yazdi|gelistirdi|gelistirmis|uretti|kodladi|tasarladi|programladi|olusturdu|yaratti|hazirladi|kurdu)( seni| sizi| AD)?$|(gelistiricin|yapimcin|yaraticin|sahibin|mucidin|programcin|yazarin)(iz)?( kim)?|who (made|created|built|developed) you)/, 'Beni **Prof. Dr. Selçuk Topal** geliştirdi.\nİzmir Demokrasi Üniversitesi, Matematik Bölümü.', [['Prof. Dr. Selçuk Topal', 'https://www.linkedin.com/in/selcuktopal80']], 1],
+    [/(siir (yaz|oku)|sarki (soyle|yaz)|fikra anlat|masal anlat|hikaye yaz|tarif ver|odevimi? (yap|yaz)|(tezimi?|makalemi?|projemi?) yaz|kod yaz|film oner|dizi oner)/, 'Bunu yapamam. Ben yalnızca üniversiteyle ilgili soruları resmî kaynaklardan yanıtlıyorum: ders kaydı, sınav tarihleri, birimler, burslar gibi.', null, 1],
+    [/^(dekan|bolum baskani|dekanimiz|bolum baskanimiz|dekan yardimcisi|bolum baskan yardimcisi|fakulte sekreteri)( kim(dir)?)?$/, 'Hangi birimi soruyorsunuz? Adıyla birlikte yazarsanız söyleyeyim. Örneğin “Tıp Fakültesi dekanı kim” ya da “Matematik bölüm başkanı kim”.', null, 1],
+    [/^(ders|haftalik ders|sinav|vize|final|ara sinav) program(i|lari)( (nerede|ne|nasil))?$/, 'Hangi bölümün programını soruyorsunuz? Bölümün adıyla birlikte yazarsanız sayfasını bulurum. Örneğin “Psikoloji ders programı” ya da “Mimarlık sınav programı”.', null, 1],
+    [/^(danismanim|danisman hocam|benim danismanim|danismanimi|danisman hocami)( kim(dir)?| (nasil|nereden) (ogrenirim|ogrenebilirim|bulurum))?$/, 'Danışmanınızın kim olduğunu ben göremiyorum. Bölüm sekreterliğiniz söyleyebilir. Bölümünüzün adını yazarsanız iletişim bilgisini bulayım.', null, 1],
+    [/^staj( (yapmak istiyorum|basvurusu|nasil yapilir|bilgileri))?$/, 'Staj kuralları bölüme göre değişiyor. Bölümünüzün adıyla birlikte yazın, sayfasını bulayım. Örneğin “İnşaat Mühendisliği staj” ya da “Hemşirelik staj”.', null, 1],
+    [/^(kpss|ales|yks|tyt|ayt|dgs|yds|e yds|tus|dus)( (sinavi|sinavlari))?( (ne zaman|basvurusu|basvurulari|sonuclari|tarihi|tarihleri|nedir))*$/, 'Bu sınavı ÖSYM yapıyor. Başvuru, sınav ve sonuç tarihlerini ÖSYM’nin sitesinden öğrenebilirsiniz.', [['ÖSYM', 'https://www.osym.gov.tr']], 1],
     [/(neler? yapabilirsin|ne ise yararsin|nasil yardimci olursun|neler biliyorsun|yardim et$|^yardim$)/, 'Akademik takvim, ders kaydı, kampüsler, kimlik kartı, burs ve yemekhane duyuruları, kütüphane, Erasmus ve birimlerin iletişim bilgilerini sorabilirsiniz.']
   ];
   if (EN) SOHBET = [

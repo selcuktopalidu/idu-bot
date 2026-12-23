@@ -602,7 +602,9 @@
     "devamsızlık sınırı",
     "yüzde kaç devam",
     "derse gitmek zorunlu mu",
-    "devamsızlıktan kaldım"
+    "devamsızlıktan kaldım",
+    "kaç gün devamsızlık hakkım var",
+    "devamsızlık sınırı kaç"
    ],
    "k": [
     "devamsızlık"
@@ -1155,7 +1157,6 @@
     "yemek listesi",
     "yemekhane",
     "yemek rezervasyonu",
-    "yemek ücreti",
     "yemekhane kaçta"
    ],
    "k": [
@@ -1448,7 +1449,8 @@
     "iduyös",
     "yabancı öğrenci başvurusu",
     "uluslararası öğrenci kabulü",
-    "ikamet izni"
+    "ikamet izni",
+    "yabancı öğrenci kabulü"
    ],
    "k": [
     "yös",
@@ -1485,16 +1487,19 @@
   },
   {
    "id": "hazirlik",
-   "b": "İsteğe bağlı hazırlık sınıfı var mı?",
+   "b": "Hazırlık sınıfı zorunlu mu?",
    "s": [
     "hazırlık okumak istiyorum",
     "isteğe bağlı hazırlık",
-    "ingilizce hazırlık"
+    "ingilizce hazırlık",
+    "hazırlık zorunlu mu",
+    "hazırlık var mı",
+    "isteğe bağlı hazırlık sınıfı var mı"
    ],
    "k": [
     "hazırlık"
    ],
-   "y": "Hayır, isteğe bağlı hazırlık eğitimi yok. Zorunlu hazırlık eğitimi Kemalpaşa yerleşkesinde.",
+   "y": "Öğretim dili tamamen ya da kısmen yabancı dil olan programlarda **zorunlu**. İsteğe bağlı hazırlık eğitimi yok. Zorunlu hazırlık eğitimi Kemalpaşa yerleşkesinde.",
    "l": [
     [
      "Yabancı Diller Yüksekokulu",
@@ -1672,7 +1677,9 @@
     "bölümler neler",
     "hangi bölümler var",
     "yök atlas",
-    "kontenjan"
+    "kontenjan",
+    "hangi bölümler ingilizce",
+    "ingilizce bölümler hangileri"
    ],
    "k": [
     "tercih",
@@ -1792,7 +1799,11 @@
    "b": "Rektör kim?",
    "s": [
     "rektörün adı ne",
-    "üniversitenin rektörü"
+    "üniversitenin rektörü",
+    "rektör kimdir",
+    "idü rektörü kimdir",
+    "şu anki rektör kim",
+    "yeni rektör kim"
    ],
    "k": [
     "rektör"
@@ -1873,7 +1884,9 @@
    "s": [
     "kuruluş tarihi",
     "kaç yılında kuruldu",
-    "üniversitenin tarihçesi"
+    "üniversitenin tarihçesi",
+    "üniversite özel mi devlet mi",
+    "idü devlet üniversitesi mi"
    ],
    "k": [
     "kuruluş"
@@ -2158,7 +2171,9 @@
     "ff kaç",
     "cc kaç puan",
     "ortalamam kaç olmalı geçmek için",
-    "not sistemi"
+    "not sistemi",
+    "kaçla geçiliyor",
+    "kaç alırsam geçerim"
    ],
    "k": [
     "harf notu"
@@ -2338,6 +2353,58 @@
    "n": [
     "BAP Koordinatörlüğü, 2026/2 çağrı metni",
     "https://bap.idu.edu.tr/upload/duyuru/4226/bap_2026-2_cagri_metni_v2.pdf"
+   ]
+  },
+  {
+   "id": "onur",
+   "b": "Onur ve yüksek onur için ortalama kaç olmalı?",
+   "s": [
+    "ortalama kaç olursa yüksek onur",
+    "onur öğrencisi nasıl olunur",
+    "onur belgesi",
+    "yüksek onur şartı"
+   ],
+   "k": [
+    "yüksek onur",
+    "onur öğrencisi"
+   ],
+   "y": "Normal öğrenim süresi içinde mezun olanlardan:\n- **Yüksek onur:** genel ortalaması 3,50 ve üzeri.\n- **Onur:** genel ortalaması 3,00 ile 3,49 arası.\nDisiplin cezası alanlar bu unvanları alamaz.",
+   "n": [
+    "Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği",
+    "https://oidb.idu.edu.tr/upload/sayfa/1342/yonetmelik_sinav.docx"
+   ],
+   "i": [
+    "harfnotu",
+    "mezun"
+   ],
+   "c": [
+    "yuksek onur",
+    "onur ogrencisi",
+    "onur belgesi"
+   ]
+  },
+  {
+   "id": "formasyon",
+   "b": "Pedagojik formasyon var mı?",
+   "s": [
+    "formasyon var mı",
+    "formasyon başvurusu",
+    "formasyon alabilir miyim",
+    "öğretmenlik formasyonu"
+   ],
+   "k": [
+    "formasyon"
+   ],
+   "y": "Evet. Pedagojik formasyonu **Eğitim Fakültesi Pedagojik Formasyon Koordinatörlüğü** yürütüyor. Eğitim, lisans öğrencilerine ve gerektiğinde mezunlara veriliyor. Başvuru tarihleri koordinatörlüğün sayfasında ve duyurularda ilan edilir.",
+   "n": [
+    "Pedagojik Formasyon Koordinatörlüğü",
+    "https://egitim.idu.edu.tr/?department=1053&page=1815"
+   ],
+   "i": [
+    "fakulteler"
+   ],
+   "c": [
+    "formasyon"
    ]
   }
  ],

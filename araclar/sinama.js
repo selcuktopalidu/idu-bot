@@ -93,7 +93,7 @@ hava bugün nasıl|yok
 galatasaray maçı kaç kaç|yok
 makarna tarifi ver|yok
 en iyi telefon hangisi|yok
-bana şiir yaz|yok
+bana şiir yaz|sohbet
 asdfgh|yok
 otopark var mı|yok
 psikolojik danışmanlık|yok
@@ -146,7 +146,7 @@ kitap iade süresi|odunc
 obs açılmıyor|obs
 derslerim ne zaman başlıyor|donem
 mezuniyet töreni ne zaman|yok
-dekan kim|yok
+dekan kim|sohbet
 uzundere yerleşkesinde hangi fakülteler var|kampus
 transkriptimi ingilizce alabilir miyim|belge
 bahar ders kaydı|derskayit

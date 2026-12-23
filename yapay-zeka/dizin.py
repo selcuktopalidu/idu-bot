@@ -35,6 +35,29 @@ def unvanlar(v):                                           # unvanı sayfadan sa
             if k and u > kadro.get(a, (0, "")): kadro[a] = u
     return {a: u[1] for a, u in sorted(kadro.items()) if len(hep[a]) > 1}
 
+ADSATIR = re.compile(r"^((?:(?:Prof|Doç|Dr|Öğr|Arş|Gör|Üyesi|Uzm|Av)(?![a-zçğıöşü])\.? ?)*)((?:[A-ZÇĞİÖŞÜ][a-zçğıöşüA-ZÇĞİÖŞÜ.-]+ ){1,3}[A-ZÇĞİÖŞÜ-]{2,})$")
+
+def kisiler(v, unvan):                                     # kadro sayfalarından ad, birim, e-posta ve telefon rehberi
+    k = {}
+    for r in v.execute("SELECT url,baslik,metin FROM sayfa WHERE tur='sayfa' AND url LIKE '%idu.edu.tr%' ORDER BY url"):
+        b = ortak.katla(r["baslik"])
+        if not re.search(r"kadro|personel|yonetim|dekan|baskan|mudur", b) or "english" in b: continue
+        L = [x.strip() for x in r["metin"].split("\n") if x.strip()]
+        for i, x in enumerate(L):
+            m = ADSATIR.match(x)
+            if not m or re.search(r"(ABD|Bölüm|Fakülte|Kurul|Anabilim|Dalı|Üniversite|Daire|Komisyon|Koordinat|Enstitü|Yüksekokul|Merkez|TEKNİKER|SERVİS|AKADEMİK|PERSONEL)", x): continue
+            blok = []
+            for y in L[i + 1:i + 6]:
+                if ADSATIR.match(y): break
+                if not re.match(r"(YÖK|Google|ORCID|Scopus|Web of|-0$|Geri$|İleri$)", y) and len(y) < 110: blok.append(y)
+            mail = any(re.search(r"@", y) for y in blok); ad = " ".join(ortak.katla(m[2]).split())
+            if mail and not any(t[:4] in re.sub(r"[^a-z]", "", " ".join(y.split("@")[0].lower() for y in blok if "@" in y)) for t in ad.split() if len(t) > 1):
+                blok = [y for y in blok if "@" not in y and not re.search(r"\d{3}[ -]?\d\d", y)]; mail = False       # başkasının adresi araya girmiş olabilir
+            puan = (4 if mail else 0) + (1 if re.search("kadro|personel", b) else 0) + len(blok) * .1
+            if not mail and not re.search(r"dekan|mudur|baskan|sekreter|koordinator|memur|sef|bashekim", ortak.katla(" ".join(blok))): continue
+            if ad not in k or puan > k[ad][0]: k[ad] = (puan, [" ".join(((unvan.get(ad) or m[1].strip()) + " " + m[2]).split())] + blok[:5], r["baslik"], r["url"])
+    return {a: list(x[1:]) for a, x in sorted(k.items())}
+
 def sonlar(v, kosul):                                      # her gece yenilenen "son duyurular" ve "etkinlikler"
     gor, l = set(), []
     for r in v.execute("SELECT url,baslik,tarih FROM sayfa WHERE tur='duyuru' AND tarih<=? AND tarih>'2000' ORDER BY tarih DESC, url DESC", (time.strftime("%Y-%m-%d"),)):
@@ -76,6 +99,12 @@ def calis(cikis, v=None):
     for g in range(0, N, G):
         p = satir[g:g + G]; ur = list(dict.fromkeys(r["url"] for r in p))
         yaz(f"p-{g // G}", {"s": [[u, sayfa[u]["baslik"], (sayfa[u]["tarih"] or "") if (sayfa[u]["tarih"] or "") <= time.strftime("%Y-%m-%d") else "", sayfa[u]["tur"]] for u in ur], "p": [[ur.index(r["url"]), r["metin"]] for r in p]})
+    ilk, evler = {}, collections.defaultdict(list)            # birimlerin sayfa listesi: başlık, adres, ilk parça
+    for i, r in enumerate(satir): ilk.setdefault(r["url"], i)
+    for u, i in ilk.items():
+        m = re.match(r"https?://([^./]+)\.idu\.edu\.tr", u)
+        if m and sayfa[u]["tur"] == "sayfa" and "contb.aspx" not in u: evler[m[1]].append([sayfa[u]["baslik"], u, i])
+    yaz("sayfalar", evler); yaz("kisiler", kisiler(v, unvanlar(v)))
     ust = {"surum": surum, "tarih": time.strftime("%Y-%m-%dT%H:%M"), "sayfa": len(sayfa), "parca": N, "grup": G, "unvan": unvanlar(v), "duyurular": sonlar(v, r"//www\.idu.*type=0(&|$)|//(oidb|sksdb)\..*detailType=announcement"), "etkinlikler": sonlar(v, r"//www\.idu.*type=2(&|$)"), "kova": adlar, "azami": round(math.log(1 + N + .5), 2)}
     (cikis / "dizin.yeni").write_text(json.dumps(ust, separators=(",", ":")), encoding="utf-8"); (cikis / "dizin.yeni").replace(cikis / "dizin.json")
     for e in sorted(x for x in cikis.iterdir() if x.is_dir() and re.fullmatch(r"\d{12}", x.name))[:-2]: shutil.rmtree(e)   # açık sayfalar için bir önceki sürüm kalır
