@@ -8,7 +8,7 @@ jobs:
   tara:
     runs-on: ubuntu-latest
     timeout-minutes: 350
-    environment: {name: github-pages, url: "${{ steps.y.outputs.page_url }}"}
+    environment: {name: github-pages, url: "${{ steps.y1.outputs.page_url || steps.y2.outputs.page_url }}"}
     env: {PYTHONUNBUFFERED: "1", IDIL_AYAR: "${{ github.workspace }}/yapay-zeka/ayar-dizin.json"}
     steps:
       - uses: actions/checkout@v4
@@ -30,5 +30,12 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: {path: yayin}
-      - id: y
+      - run: sleep 20                               # GitHub yüklenen dosyayı bazen geç görüyor
+      - id: y1
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.y1.outcome == 'failure'
+        run: sleep 120
+      - id: y2
+        if: steps.y1.outcome == 'failure'
         uses: actions/deploy-pages@v4
