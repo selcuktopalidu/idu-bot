@@ -121,3 +121,13 @@ for ad, a in sorted(c.items()):
     if len(a) > 1:
         for u, l in a.items():
             for p, q, z in dict.fromkeys(l): print("UU\t" + "\t".join((ad, z.replace("\t", " "), u, p, q)))
+
+bas("BOŞ SAYFA KONTROLÜ")
+import httpx
+for r in k:
+    if not re.search("agizdis|eduroam|uzem", r["url"]): continue
+    try:
+        h = httpx.get(r["url"], follow_redirects=True, timeout=40, verify=False).text
+        m = re.search(r"<article.*?</article>", h, re.S); a = m[0] if m else ""
+        print("BB", len(re.findall(r"<(?:img|iframe|embed|object|video)", a)), len(re.findall(r"<a ", a)), len(re.sub(r"<[^>]+>|\\s", "", a)), bool(m), r["url"])
+    except Exception as e: print("BB hata", e, r["url"])
