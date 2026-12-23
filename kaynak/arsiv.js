@@ -18,11 +18,11 @@
   }
   var AYLAR = 'ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık';
   var TUR = [ // soru türü, sorudaki ipucu, yanıtta aranan biçim
-    ['zaman', /\b(ne zaman|kacta|saat kac|hangi gun|hangi tarih|tarih\w*|son gun|son basvuru|kac gibi|when|deadline|what time|dates?)\b/, new RegExp('\\b\\d{1,2}([.]|\\s*[-–]\\s*\\d{1,2})?\\s*(' + AYLAR + ')\\b|\\b\\d{1,2}[./]\\d{1,2}[./]20\\d\\d|\\b\\d{1,2}[.:]\\d{2}\\b|\\b(\\d+|bir|iki|üç|dört|beş|altı|yedi|on|on beş|otuz) (iş )?(gün|hafta|ay|yarıyıl)( |$)|(ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık) ay', 'i')],
+    ['zaman', /\b(ne zaman|kacta|saat kac|hangi gun|hangi tarih|tarih\w*|son gun|son basvuru|kac gibi|when|deadline|what time|dates?)\b/, new RegExp('\\b\\d{1,2}([.]|\\s*[-–]\\s*\\d{1,2})?\\s*(' + AYLAR + ')\\b|\\b\\d{1,2}[./]\\d{1,2}[./]20\\d\\d|\\b\\d{1,2}[.:]\\d{2}\\b|\\b(19|20)\\d\\d yılı|\\b(\\d+|bir|iki|üç|dört|beş|altı|yedi|on|on beş|otuz) (iş )?(gün|hafta|ay|yarıyıl)( |$)|(ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık) ay', 'i')],
     ['kisi', /\b(kim|kimdir|kimler|who|hocasi|hocalari|baskani|dekani|muduru|sekreteri|koordinatoru|danismani|sorumlusu)\b/, /\b(Prof|Doç|Dr|Öğr|Arş|Uzm|Yrd)\.\s?|\b[A-ZÇĞİÖŞÜ][a-zçğıöşü]+ [A-ZÇĞİÖŞÜ]{2,}\b/],
     ['posta', /\b(e ?posta\w*|mail\w*|email)\b/, /[\w.+-]+@[\w-]+\.[\w.]+/],
     ['tel', /\b(telefon\w*|numara\w*|dahili|phone|fax|faks)\b/, /(\(?0?\s?232\)?[\s\d]{7,}|\b299 ?\d\d ?\d\d|dahili|\b\d{3} \d{2} \d{2}\b)/i],
-    ['para', /\b(ucret\w*|kac (tl|lira|para)|fiyat\w*|ne kadar|harc\w*|fee|cost|price)\b/, /\d[\d.,]*\s?(TL|₺|lira|euro|€|\$|USD)/i],
+    ['para', /\b(ucret\w*|kac (tl|lira|para)|fiyat\w*|ne kadar|harc\w*|fee|cost|price)\b/, /\d[\d.,]*\s?(TL|₺|lira|avro|euro|€|\$|USD)/i],
     ['sayi', /\b(kac|kacinci|en az|en fazla|yuzde|how (many|much|long))\b/, /\d|(^|\s)(iki|üç|dört|beş|altı|yedi|sekiz|dokuz|on|yirmi|otuz)\s/i],
     ['yer', /\b(nerede|nereye|nerde|neresi|adres\w*|hangi (kampus|salon|derslik|amfi|bina|kat)\w*|where|address)\b/, /\b(yerleşke|kampüs|kat\b|blok|cad\.|cadde|bulvar|mah\.|mahalle|sokak|bina|oda|salon|No:|amfi|[A-Z]-\d{3})/i]];
 
@@ -52,7 +52,7 @@
     if (dil === 'en') Object.keys(CEVIR).forEach(function (e) { if (e.indexOf(' ') > 0 && h.indexOf(' ' + e) >= 0) { var ks = e.split(' ').map(govde); q.forEach(function (o) { if (ks.indexOf(o.k) >= 0) o.es = kelimeler(CEVIR[e]).map(govde); }); } });
     if (onceki && q.length < 2) kelimeler(onceki).forEach(function (w) { var g = govde(w); if (!DUR[w] && !SORUDA[w] && w.length > 1 && !var_[g]) { var_[g] = 1; q.push({ k: g, es: [], ek: 1 }); } });
     var t = TUR.filter(function (x) { return x[1].test(h); }).slice(0, 2);
-    return { q: q, tur: t, h: h };
+    return { q: q, tur: t, h: h, en: dil === 'en' };
   }
 
   Arsiv.prototype.ara = function (soru, dil, onceki) {
@@ -67,7 +67,7 @@
         function kat(k, agirlik, idf0) { // kökün kendisi, uzantıları; hiçbiri yoksa tek harf hatası
           s.kovalar(k).forEach(function (a) {
             var K = ad[a], bul = []; if (K[k]) bul.push([k, 1]);
-            if (k.length >= 4) for (var t in K) if (t !== k && (t.indexOf(k) === 0 && t.length - k.length < 6 || k.indexOf(t) === 0 && t.length >= 4 && k.length - t.length < 4)) bul.push([t, .75]);
+            if (k.length >= 4) for (var t in K) if (t !== k && (t.indexOf(k) === 0 && t.length - k.length < 6 && !/(^[dt]$|d[iu]|t[iu]|m[iu]s|acak|ecek|m[ae]k|yor)$/.test(t.slice(k.length)) || k.indexOf(t) === 0 && t.length >= 4 && k.length - t.length < 4)) bul.push([t, .75]);
             if (k.length === 3) for (t in K) if (/^(dir|lar|ler|in|un|im|da|de|a|e|i|u)$/.test(t.slice(3)) && t.indexOf(k) === 0) bul.push([t, .8]);
             if (!bul.length && k.length >= 5 && !/\d/.test(k)) for (t in K) if (t.length >= 4 && uzaklik1(k, t)) bul.push([t, .6]);
             bul.sort(function (x, y) { return y[1] - x[1] || K[y[0]].length - K[x[0]].length; }).slice(0, 14).forEach(function (b) {
@@ -100,17 +100,17 @@
     l.forEach(function (x) {
       var bs = gecen(x.s[1], c.q), bp = 0, tp = 0; c.q.forEach(function (o, n) { tp += o.idf; bp += o.idf * (bs[n] || 0); }); x.bas = bp / tp; x.p *= 1 + .5 * x.bas;
       if (x.s[2]) { var g = (bugun - Date.parse(x.s[2])) / 864e5; x.gun = g; if (!eskiSoru) x.p *= g < 60 ? 1.15 : g < 330 ? 1 : g < 700 ? .72 : .5; }
-      if (x.s[3] === 'sayfa') x.p *= 1.12;
+      if (x.s[3] === 'sayfa') x.p *= 1.12; else if (/[?&]type=1(&|$)/.test(x.s[0])) x.p *= .65; // haberler bilgi sayfalarından sonra gelir
       // cümle penceresi
       var S = cumleler(x.m), V = S.map(function (t) { return gecen(t, c.q); }), en = null;
       var T = S.map(function (t) { return c.tur.some(function (u) { return u[2].test(t); }); });
       var kisi = c.tur.length && c.tur[0][0] === 'kisi', adOnce = T[0]; // kadro sayfasında önce ad mı, görev mi yazılıyor
       for (var i = 0; i < S.length; i++) {
-        var v = {}, u = 0, tt = false;
+        var v = {}, u = 0, tt = false, kv = 0;
         for (var j = i; j < S.length && j < i + 5; j++) {
           u += S[j].length; if (u > 620 && j > i) break; for (var n in V[j]) v[n] = Math.max(v[n] || 0, V[j][n]); tt = tt || T[j];
-          var k = 0; c.q.forEach(function (o, n) { k += Math.max(v[n] || 0, (bs[n] || 0) * .96) * yk(o); }); k = k / tk + (c.tur.length ? (tt ? .3 : 0) : 0) - (j - i) * .035 - (u > 380 ? .05 : 0) - (kisi && T[i] !== adOnce && S[i].length < 90 ? .12 : 0);
-          if (!en || k > en.k + 1e-6) en = { k: k, a: i, b: j, t: tt };
+          var k = 0; c.q.forEach(function (o, n) { k += Math.max(v[n] || 0, (bs[n] || 0) * .96) * yk(o); }); kv = k / tk; k = kv + (c.tur.length ? (tt ? .3 : 0) : 0) - (j - i) * .035 - (u > 380 ? .05 : 0) - (kisi && T[i] !== adOnce && S[i].length < 90 ? .12 : 0);
+          if (!en || k > en.k + 1e-6) en = { k: k, a: i, b: j, t: tt, kv: kv };
         }
       }
       x.pen = en; x.son = x.p * (.35 + Math.max(0, en.k)); x.S = S; x.T = T;
@@ -121,9 +121,9 @@
     while (z + 1 < b.S.length && b.S.slice(a, z + 1).join(' ').length < (e.t ? 24 : 110)) z++;
     var parca = b.S.slice(a, z + 1), etiket = /^(EK |GEÇİCİ )?MADDE \d+[^\n]{0,110}$/i.test(b.S[0]) && a > 0 ? b.S[0] : '';
     var gor = {}, diger = []; gor[b.s[0]] = 1; gor[b.s[1]] = 1;
-    l.slice(1).forEach(function (x) { if (diger.length < 3 && !gor[x.s[0]] && !gor[x.s[1]] && x.son > b.son * .3 && x.kap > .4) { gor[x.s[0]] = gor[x.s[1]] = 1; diger.push([x.s[1], x.s[0], x.s[2]]); } });
+    l.slice(1).forEach(function (x) { if (diger.length < 3 && !gor[x.s[0]] && !gor[x.s[1]] && x.son > b.son * .35 && x.kap > .55) { gor[x.s[0]] = gor[x.s[1]] = 1; diger.push([x.s[1], x.s[0], x.s[2]]); } });
     var bic = c.tur.length ? c.tur.map(function (t) { return t[2]; }) : [];
-    return { guven: b.kap, tam: b.kap >= (c.tur.length ? e.t ? .6 : .8 : .66), bas: b.s[1], url: b.s[0], tarih: b.s[2], gun: b.gun, etiket: etiket, satir: parca, tur: c.tur.map(function (t) { return t[0]; }), bic: bic, diger: diger, eksik: c.q.filter(function (o) { return !Object.keys(o.kabul).length && !o.ek; }).length };
+    return { guven: b.kap, tam: b.kap >= (c.tur.length ? .6 : .66) && e.kv >= (c.en ? .6 : .66) && (!c.tur.length || e.t), bas: b.s[1], url: b.s[0], tarih: b.s[2], gun: b.gun, etiket: etiket, satir: parca, tur: c.tur.map(function (t) { return t[0]; }), bic: bic, diger: diger, eksik: c.q.filter(function (o) { return !Object.keys(o.kabul).length && !o.ek; }).length };
   }
   // hazır bir yanıt sorudaki bütün konu sözlerini karşılıyor mu
   Arsiv.kapsar = function (soru, dil, yazi) { var v = {}; kelimeler(yazi).forEach(function (w) { v[govde(w)] = 1; }); v = Object.keys(v); return coz(soru, dil).q.every(function (o) { return o.az || [o.k].concat(o.es).some(function (k) { return v.some(function (t) { return t === k || k.length > 3 && t.indexOf(k) === 0 || t.length > 3 && k.indexOf(t) === 0; }); }); }); };

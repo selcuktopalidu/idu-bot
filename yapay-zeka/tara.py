@@ -290,7 +290,7 @@ def calis(tam, dakika=0):
             while time.time() < bitis:
                 with kilit:
                     if durum["say"] >= sinir: break
-                    r = w.execute("SELECT url FROM kuyruk ORDER BY (url LIKE '%duyuru%' OR url LIKE '%detail%') DESC, eklendi LIMIT 1").fetchone()
+                    r = w.execute(f"SELECT url FROM kuyruk ORDER BY (url LIKE '%duyuru%' OR url LIKE '%detail%') {'ASC' if tam else 'DESC'}, eklendi LIMIT 1").fetchone()   # tam taramada önce bilgi sayfaları
                     if r:
                         w.execute("DELETE FROM kuyruk WHERE url=?", (r["url"],)); w.commit()
                         if r["url"] in gorulen: continue
