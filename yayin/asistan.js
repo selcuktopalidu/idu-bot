@@ -445,6 +445,7 @@ var Arsiv;(function (kok, yap) { if (typeof module === 'object' && module.export
       K.forEach(function (k, i) {
         if (!k) return; var j = I[i] ? i : -1, p = 3; if (j < 0) { p = 2.6; var o = I[i - 1] && S[i - 1].length < 90, n = I[i + 1] && S[i + 1].length < 90; j = o && n ? (adOnce ? i - 1 : i + 1) : o ? i - 1 : n ? i + 1 : adOnce && I[i - 2] ? i - 2 : -1; if (j === i - 2) p = 2.3; }
         if (j < 0) return; var a = Math.min(i, j), b = Math.max(i, j), or = ort(S.slice(a, b + 1).join(' '), x); if (or < .72) return; say++;
+        if (/ mimarlik/.test(c.h) && !/peyzaj/.test(c.h) && /peyzaj/.test(katla(S[i] + ' ' + (/bolum/.test(c.h) && !/mimarlik/.test(katla(S[i])) ? x.s[0] : '')))) return;
         var kt = katla(S[i]), ilkR = kt.match(/(dekan|mudur|baskan|koordinator|sekreter|rektor|bashekim)(?!l[iu][gk])/); if (ilkR && !new RegExp(c.rol).test(ilkR[0])) p -= .9; if (/ bolum/.test(c.h)) p += /anabilim|abd/.test(kt) ? -.6 : /bolum/.test(kt) ? .3 : 0;
         var fz = kelimeler(S[i].replace(I[i] || '~', ' ')).filter(function (w) { return w.length > 3 && !/^(prof|dekan|mudur|baskan|vekil|koordinator|sekreter|rektor|fakulte|bolum|izmir|demokrasi|universite|dogrudan|anabilim|dali)/.test(w); }), gf = gecen(fz.join(' '), c.q); if (nit.length) p -= Math.max(0, fz.length - Object.keys(gf).length) * .22;
         hep.push({ x: x, p: p + ek + or, ad: I[j], satir: S.slice(a, b + 1), or: or });
@@ -574,6 +575,7 @@ var Arsiv;(function (kok, yap) { if (typeof module === 'object' && module.export
       if (es == null && !uz && !bir) return { r: r, x: null, kul: false, soru: S };
       return s.ara(S, dil, onceki).then(function (x) {
         var kul = !!(x && x.tam) && (es != null && x.guven >= es || x.kesin && (!x.kisi || es != null || /@/.test(x.satir.join(' ')) && !r.m) || uz && x.basOran >= .9 && x.gun < 200);
+        if (kul && / (kuruldu|kurulmus)/.test(c.h) && !/\b(19|20)\d\d\b/.test(x.satir.join(' '))) { kul = false; x.tam = false; x.guven = Math.min(x.guven, .4); }
         if (!kul && r.eksik && r.tur === 'madde') r.zayif = true; return { r: r, x: x, kul: kul, soru: S };
       });
     });
