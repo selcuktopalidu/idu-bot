@@ -22,7 +22,7 @@ eski rektör kim
 üniversitenin adresi ne
 rektörlük nerede
 hukuk müşavirliği adresi
-diş hastanesi randevu nasıl alınır
+!diş hastanesi randevu nasıl alınır
 diş hastanesi doktorları
 diş hastanesi yönetimi
 banu alan sümer kim
@@ -48,6 +48,7 @@ bahar dönemi ders kaydı ne zaman
 güz dönemi ne zaman bitiyor
 yarıyıl tatili ne zaman
 yemekhane bugün ne var
+etkinlikler neler
 yemek ücreti ne kadar
 öğrenci kulüpleri neler
 uluslararası ilişkiler topluluğu
@@ -72,6 +73,8 @@ personel alımı var mı
 son duyurular
 bu hafta hangi etkinlikler var
 logo yarışması
+psikolog var mı
+üniversite kalite komisyonu üyeleri kimler
 kalite komisyonu kimlerden oluşuyor
 bap proje başvurusu
 etik kurul başvurusu

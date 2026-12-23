@@ -386,7 +386,10 @@
     "yarıyıl tatili ne zaman",
     "sömestr ne zaman",
     "ikinci dönem ne zaman",
-    "tatil ne zaman"
+    "tatil ne zaman",
+    "güz dönemi ne zaman bitiyor",
+    "dönem ne zaman bitiyor",
+    "bahar dönemi ne zaman bitiyor"
    ],
    "k": [
     "dönem başlangıcı"
@@ -922,7 +925,11 @@
     "kablosuz ağ",
     "wifi şifresi",
     "internet bağlantısı",
-    "eduroama bağlanamıyorum"
+    "eduroama bağlanamıyorum",
+    "eduroam windows",
+    "windows eduroam ayarı",
+    "eduroam ubuntu",
+    "telefonda eduroam"
    ],
    "k": [
     "eduroam",
@@ -1215,8 +1222,7 @@
     "öğrenci kulüpleri",
     "kulüpler",
     "topluluklar",
-    "kulüp kurmak",
-    "etkinlikler"
+    "kulüp kurmak"
    ],
    "k": [
     "kulüp",
@@ -1292,13 +1298,15 @@
    "b": "Farabi ve Mevlana programları var mı?",
    "s": [
     "farabi",
-    "mevlana değişim programı"
+    "mevlana değişim programı",
+    "farabi değişim programı var mı",
+    "mevlana programına nasıl başvururum"
    ],
    "k": [
     "farabi",
     "mevlana"
    ],
-   "y": "İkisinin de sayfası Uluslararası İlişkiler Ofisi'nde. Başvurunun bu dönem açık olup olmadığını ofise sorun.",
+   "y": "Sitede ikisi için de yazan son bilgi, 2023-2024'te yapılmadığı. Bu yıl açık olup olmadığını Uluslararası İlişkiler Ofisi'ne sorun. Yurt dışı değişimi için **Erasmus+** programına da bakabilirsiniz.",
    "l": [
     [
      "Farabi",
@@ -1477,7 +1485,9 @@
     "sınav yönetmeliği",
     "yönerge",
     "mevzuat",
-    "disiplin yönetmeliği"
+    "disiplin yönetmeliği",
+    "lisansüstü eğitim yönetmeliği",
+    "lisansüstü yönetmelik"
    ],
    "k": [
     "yönetmelik",
@@ -1658,8 +1668,8 @@
    "y": "Evet, Engelli Öğrenci Koordinatörlüğü var. İhtiyacınızı ve istediğiniz uyarlamayı doğrudan onlara iletin.",
    "l": [
     [
-     "Engelli Öğrenci Koordinatörlüğü",
-     "https://engelsiz.idu.edu.tr/"
+     "Engelsiz İDÜ Koordinatörlüğü",
+     "https://engelsizidukoordinatorlugu.idu.edu.tr/"
     ]
    ],
    "n": [
@@ -1690,6 +1700,64 @@
    ],
    "c": [
     "rektor"
+   ]
+  },
+  {
+   "id": "rektorluk",
+   "b": "Rektörlük nerede?",
+   "s": [
+    "rektörlük binası nerede",
+    "rektörlük adresi",
+    "konak yerleşkesi nerede",
+    "rektörlüğe nasıl giderim"
+   ],
+   "k": [
+    "rektörlük"
+   ],
+   "y": "Rektörlük Konak Yerleşkesi'nde: **Cumhuriyet Bulvarı No:14, 35110 Konak**. Santral 0232 299 00 00.",
+   "l": [
+    [
+     "Ara: 0232 299 00 00",
+     "tel:+902322990000"
+    ]
+   ],
+   "n": [
+    "İzmir Demokrasi Üniversitesi, iletişim",
+    "https://www.idu.edu.tr/?page=1208"
+   ],
+   "i": [
+    "iletisim",
+    "kampus"
+   ],
+   "c": [
+    "rektorluk"
+   ]
+  },
+  {
+   "id": "eskirektor",
+   "b": "Önceki rektör kimdi?",
+   "s": [
+    "eski rektör kim",
+    "kurucu rektör kim",
+    "ilk rektör kimdi",
+    "bir önceki rektör"
+   ],
+   "k": [
+    "kurucu rektör"
+   ],
+   "y": "Üniversitenin kurucu rektörü **Prof. Dr. Bedriye Tunçsiper**. Görevi 6 Eylül 2025'e kadar sürdü.",
+   "n": [
+    "Otizm Merkezi, üniversitemizin tarihçesi",
+    "https://otizm.idu.edu.tr/?department=1043&page=1661"
+   ],
+   "i": [
+    "rektor",
+    "tarihce"
+   ],
+   "c": [
+    "eski rektor",
+    "kurucu rektor",
+    "onceki rektor"
    ]
   },
   {
@@ -1800,7 +1868,7 @@
     "adres",
     "iletişim"
    ],
-   "y": "- **Santral:** 0232 299 00 00\n- **E-posta:** iletisim@idu.edu.tr\n- **Ana yerleşke:** Üçkuyular Mah., Gürsel Aksel Bulvarı No:12-14, 35140 Karabağlar\n- **Ana sayfadaki adres:** Cumhuriyet Bulvarı No:14, Konak\nBir kişiyi arıyorsanız telefon rehberine bakın.",
+   "y": "- **Santral:** 0232 299 00 00\n- **E-posta:** iletisim@idu.edu.tr\n- **Ana yerleşke:** Üçkuyular Mah., Gürsel Aksel Bulvarı No:12-14, 35140 Karabağlar\n- **Rektörlük (Konak Yerleşkesi):** Cumhuriyet Bulvarı No:14, 35110 Konak\nBir kişiyi arıyorsanız telefon rehberine bakın.",
    "l": [
     [
      "Ara: 0232 299 00 00",
@@ -1912,6 +1980,32 @@
     ]
    ],
    "c": [
+    "duyuru"
+   ]
+  },
+  {
+   "id": "etkinlik",
+   "b": "Hangi etkinlikler var?",
+   "s": [
+    "bu hafta hangi etkinlikler var",
+    "bugün etkinlik var mı",
+    "yaklaşan etkinlikler",
+    "bu ay hangi etkinlikler var",
+    "etkinlik takvimi",
+    "etkinlikler neler"
+   ],
+   "k": [
+    "etkinlik takvimi"
+   ],
+   "y": "Üniversitenin sitesindeki son etkinlik duyuruları:",
+   "duyuru": "etkinlik",
+   "l": [
+    [
+     "Tüm etkinlikler",
+     "https://www.idu.edu.tr/tum-haber-duyuru.aspx?type=2&page=1"
+    ]
+   ],
+   "i": [
     "duyuru"
    ]
   },

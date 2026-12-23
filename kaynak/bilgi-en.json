@@ -641,7 +641,9 @@
     "exchange programme",
     "study abroad",
     "erasmus internship",
-    "partner universities"
+    "partner universities",
+    "is there a farabi program",
+    "mevlana exchange programme"
    ],
    "c": [
     "erasmus",
@@ -1000,14 +1002,15 @@
     "contact",
     "address",
     "where is the university",
-    "email address of the university"
+    "email address of the university",
+    "where is the rectorate"
    ],
    "c": [
     "contact",
     "phone",
     "address"
    ],
-   "y": "- **Phone:** +90 232 299 00 00\n- **Email:** iletisim@idu.edu.tr\n- **International Relations Office:** international@idu.edu.tr\n- **Main campus:** Üçkuyular Mah., Gürsel Aksel Bulvarı No:12-14, 35140 Karabağlar, İzmir",
+   "y": "- **Phone:** +90 232 299 00 00\n- **Email:** iletisim@idu.edu.tr\n- **International Relations Office:** international@idu.edu.tr\n- **Main campus:** Üçkuyular Mah., Gürsel Aksel Bulvarı No:12-14, 35140 Karabağlar, İzmir\n- **Rectorate (Konak Campus):** Cumhuriyet Bulvarı No:14, 35110 Konak, İzmir",
    "l": [
     [
      "Call +90 232 299 00 00",
@@ -1197,6 +1200,27 @@
     [
      "All announcements",
      "https://www.idu.edu.tr/tum-haber-duyuru.aspx?type=0"
+    ]
+   ]
+  },
+  {
+   "id": "etkinlik",
+   "b": "What events are coming up?",
+   "s": [
+    "events this week",
+    "upcoming events",
+    "events today",
+    "university events"
+   ],
+   "c": [
+    "event"
+   ],
+   "y": "The latest event announcements on the university website (in Turkish):",
+   "duyuru": "etkinlik",
+   "l": [
+    [
+     "All events (Turkish)",
+     "https://www.idu.edu.tr/tum-haber-duyuru.aspx?type=2&page=1"
     ]
    ]
   },

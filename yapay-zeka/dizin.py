@@ -21,6 +21,28 @@ def birlestir(m):                                          # PDF'te satır sonun
     m = re.sub(r"\((\d+)\s*\n\s*(\d+)\)", r"(\1\2)", m)
     return re.sub(r"(?<![.:;!?\n])[ \t]*\n[ \t]*(?=[a-zçğıöşü(])(?![a-zçğıöşü0-9]{1,2}[).-])(?!\(\d+\) [A-ZÇĞİÖŞÜ])", " ", m)
 
+UNVAN = {"profdr": (5, "Prof. Dr."), "docdr": (4, "Doç. Dr."), "drogruyesi": (3, "Dr. Öğr. Üyesi"), "ogrgordr": (2, "Öğr. Gör. Dr."), "arsgordr": (2, "Arş. Gör. Dr."), "ogrgor": (1, "Öğr. Gör."), "arsgor": (1, "Arş. Gör.")}
+KISI = re.compile(r"(Prof\.? ?Dr\.?|Doç\.? ?Dr\.?|Dr\.? ?Öğr\.? ?Üyesi|Öğr\.? ?Gör\.? ?Dr\.?|Öğr\.? ?Gör\.?|Arş\.? ?Gör\.? ?Dr\.?|Arş\.? ?Gör\.?)[ \t]+((?:[A-ZÇĞİÖŞÜ][a-zçğıöşü]+|[A-ZÇĞİÖŞÜ]{2,})(?:[ \t]+(?:[A-ZÇĞİÖŞÜ][a-zçğıöşü]+|[A-ZÇĞİÖŞÜ]{2,})){1,3})")
+
+def unvanlar(v):                                           # unvanı sayfadan sayfaya değişen kişiler: kadro sayfasındaki en yüksek unvan geçerlidir
+    kadro, hep = {}, collections.defaultdict(set)
+    for r in v.execute("SELECT baslik,metin FROM sayfa WHERE tur='sayfa' AND url LIKE '%idu.edu.tr%'"):
+        k = re.search(r"kadro|akademik personel", ortak.katla(r["baslik"]))
+        for u, a in KISI.findall(r["metin"]):
+            a = " ".join(ortak.katla(a).split()); u = UNVAN.get(re.sub(r"[ .]", "", ortak.katla(u)))
+            if not u: continue
+            hep[a].add(u[1])
+            if k and u > kadro.get(a, (0, "")): kadro[a] = u
+    return {a: u[1] for a, u in sorted(kadro.items()) if len(hep[a]) > 1}
+
+def sonlar(v, kosul):                                      # her gece yenilenen "son duyurular" ve "etkinlikler"
+    gor, l = set(), []
+    for r in v.execute("SELECT url,baslik,tarih FROM sayfa WHERE tur='duyuru' AND tarih<=? AND tarih>'2000' ORDER BY tarih DESC, url DESC", (time.strftime("%Y-%m-%d"),)):
+        b = " ".join(r["baslik"].split()); k = ortak.katla(b)
+        if re.search(kosul, r["url"]) and len(b) > 9 and k not in gor: gor.add(k); l.append([r["tarih"], b[:140], r["url"]])
+        if len(l) == 8: break
+    return l
+
 def calis(cikis, v=None):
     v = v or baglan(); cikis = pathlib.Path(cikis); surum = time.strftime("%y%m%d%H%M%S"); d = cikis / surum; d.mkdir(parents=True)
     sayfa = {r["url"]: r for r in v.execute("SELECT url,baslik,tarih,tur FROM sayfa WHERE tur NOT IN ('sss','liste')")}
@@ -54,9 +76,9 @@ def calis(cikis, v=None):
     for g in range(0, N, G):
         p = satir[g:g + G]; ur = list(dict.fromkeys(r["url"] for r in p))
         yaz(f"p-{g // G}", {"s": [[u, sayfa[u]["baslik"], sayfa[u]["tarih"] or "", sayfa[u]["tur"]] for u in ur], "p": [[ur.index(r["url"]), r["metin"]] for r in p]})
-    ust = {"surum": surum, "tarih": time.strftime("%Y-%m-%dT%H:%M"), "sayfa": len(sayfa), "parca": N, "grup": G, "kova": adlar, "azami": round(math.log(1 + N + .5), 2)}
+    ust = {"surum": surum, "tarih": time.strftime("%Y-%m-%dT%H:%M"), "sayfa": len(sayfa), "parca": N, "grup": G, "unvan": unvanlar(v), "duyurular": sonlar(v, r"//www\.idu.*type=0(&|$)|//(oidb|sksdb)\..*detailType=announcement"), "etkinlikler": sonlar(v, r"//www\.idu.*type=2(&|$)"), "kova": adlar, "azami": round(math.log(1 + N + .5), 2)}
     (cikis / "dizin.yeni").write_text(json.dumps(ust, separators=(",", ":")), encoding="utf-8"); (cikis / "dizin.yeni").replace(cikis / "dizin.json")
     for e in sorted(x for x in cikis.iterdir() if x.is_dir() and re.fullmatch(r"\d{12}", x.name))[:-2]: shutil.rmtree(e)   # açık sayfalar için bir önceki sürüm kalır
-    print(f"dizin: {len(sayfa)} sayfa, {N} parça, {len(ters)} kök, {sum(f.stat().st_size for f in d.iterdir()) / 1e6:.1f} MB")
+    print("unvan farkı:", len(ust["unvan"])); [print("  ", *x) for x in ust["duyurular"] + ["-"] + ust["etkinlikler"]]; print(f"dizin: {len(sayfa)} sayfa, {N} parça, {len(ters)} kök, {sum(f.stat().st_size for f in d.iterdir()) / 1e6:.1f} MB")
 
 if __name__ == "__main__": calis(sys.argv[1] if len(sys.argv) > 1 else ortak.BURASI.parent / "yayin/bellek")
