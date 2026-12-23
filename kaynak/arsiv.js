@@ -157,14 +157,14 @@
       if (x.s[2]) { var g = (bugun - Date.parse(x.s[2])) / 864e5; x.gun = g; if (!eskiSoru) x.p *= g < 60 ? 1.15 : g < 330 ? 1 : g < 700 ? .72 : .5; }
       var bt = katla(x.s[1] + ' ' + x.s[0].split('/').pop());
       if (x.s[3] === 'belge') { x.p *= .85; x.rapor = /rapor|bidr|gorev tanim|_gt_|is akis|faaliyet/.test(bt) && !/ (rapor|gorev|is akis|faaliyet|degerlendirme)/.test(c.h);
-        if (x.rapor) x.p *= .45; else if (/form|dilekce|tutanak|beyan|ek-\d/.test(bt) && !/ (form|dilekce|belge|tutanak|beyan)/.test(c.h)) x.p *= .45; else if (/ kanun/.test(' ' + bt) && !/ (kanun|madde|mevzuat)/.test(c.h)) x.p *= .5;
+        if (x.rapor) x.p *= .75; else if (/form|dilekce|tutanak|beyan|ek-\d/.test(bt) && !/ (form|dilekce|belge|tutanak|beyan)/.test(c.h)) x.p *= .7; else if (/ kanun/.test(' ' + bt) && !/ (kanun|madde|mevzuat)/.test(c.h)) x.p *= .7;
         var by = bt.match(/20[12]\d/g); if (by && +by[by.length - 1] < yil - 1 && !eskiSoru) x.p *= .7; }
       if (x.s[3] === 'sayfa') x.p *= 1.12; else if (/[?&]type=1(&|$)|detailType=news|bulten\./.test(x.s[0])) x.p *= .65; // haberler bilgi sayfalarından sonra gelir
       if (/kurulu|komisyon|paydas/.test(katla(x.s[1])) && !/ (kurul|komisyon|paydas|uye)/.test(c.h)) x.p *= .55; if (c.en && /signature|name-surname/i.test(x.m)) x.p *= .02; if (/\/\/international\./.test(x.s[0]) && !x.ev) x.p *= .7;
       if (/mevzuat\.gov\.tr/.test(x.s[0]) && !/ (kanun|madde|mevzuat|yonetmelik|law|regulation)/.test(c.h)) x.p *= .5;
       if (c.birim && !x.ev && !/\/\/www\./.test(x.s[0])) x.p *= c.birim.ev === 'www' ? .6 : .75;
       // cümle penceresi
-      var S = cumleler(x.m), V = S.map(function (t) { return gecen(t, c.q); }), en = null;
+      var S = cumleler(x.m); if (!S.length) S = [x.s[1]]; var V = S.map(function (t) { return gecen(t, c.q); }), en = null;
       var T = S.map(function (t) { return c.tur.some(function (u) { return u[2].test(t); }); });
       var kisi = c.tur.length && c.tur[0][0] === 'kisi', adOnce = T[0]; // kadro sayfasında önce ad mı, görev mi yazılıyor
       for (var i = 0; i < S.length; i++) {

@@ -11,6 +11,11 @@ from ortak import baglan, govde, kelimeler, DUR
 # duyurunun yayımlandığı an, içindeki tarihlerle karışmasın
 YAYIN = re.compile(r"^[ \t]*(\d{1,2} (Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık) 20\d\d|\d\d[./]\d\d[./]20\d\d)[ ,|-]*(\d\d[:.]\d\d([:.]\d\d)?)?[ \t]*$\n?", re.M | re.I)
 
+def oncelik(u, r):                                     # eski rapor ve boş formlar güncel sayfaların önüne geçmesin
+    if r["tur"] != "belge": return .75 if re.search(r"[?&]type=1(&|$)|detailType=news|//bulten\.", u) else 1
+    a = ortak.katla(r["baslik"] + " " + u.rsplit("/", 1)[-1])
+    return .5 if re.search(r"rapor|bidr|gorev tanim|_gt_|is akis|faaliyet", a) else .6 if re.search(r"form|dilekce|tutanak|beyan|\bkanun", a) else .85
+
 def birlestir(m):                                          # PDF'te satır sonunda bölünen cümleler
     m = re.sub(r"\((\d+)\s*\n\s*(\d+)\)", r"(\1\2)", m)
     return re.sub(r"(?<![.:;!?\n])[ \t]*\n[ \t]*(?=[a-zçğıöşü(])(?![a-zçğıöşü0-9]{1,2}[).-])(?!\(\d+\) [A-ZÇĞİÖŞÜ])", " ", m)
@@ -28,9 +33,9 @@ def calis(cikis, v=None):
                 if w not in DUR and (len(w) > 1 or w.isdigit()): c[govde(w)] += k
         boy.append(sum(c.values())); c["zz" + (re.match(r"https?://([^./]+)", r["url"]) or ["", ""])[1]] = 1      # hangi birimin sitesi
         agir.append(c); dag.update(c.keys())
-    N, ort = len(satir), sum(boy) / max(1, len(boy)); ters = collections.defaultdict(list)
+    N, ort = len(satir), sum(boy) / max(1, len(boy)); ters = collections.defaultdict(list); one = {u: oncelik(u, r) for u, r in sayfa.items()}
     for i, c in enumerate(agir):
-        for t, f in c.items(): ters[t].append((i, f * 2.2 / (f + 1.2 * (.3 + .7 * boy[i] / ort))))
+        for t, f in c.items(): ters[t].append((i, one[satir[i]["url"]] * f * 2.2 / (f + 1.2 * (.3 + .7 * boy[i] / ort))))
     kova = collections.defaultdict(dict)
     for t, l in ters.items():
         l.sort(key=lambda x: -x[1]); duz = []
