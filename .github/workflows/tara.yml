@@ -1,13 +1,13 @@
 name: Siteyi tara ve yayınla
 on:
-  schedule: [{cron: "17,47 * * * *"}]
-  workflow_dispatch: {inputs: {dakika: {description: "Tarama süresi (dakika)", default: "40"}}}
+  schedule: [{cron: "23 0 * * *"}]   # her gece 03.23 (Türkiye)
+  workflow_dispatch: {inputs: {dakika: {description: "Tarama süresi (dakika)", default: "300"}}}
 permissions: {contents: read, pages: write, id-token: write}
 concurrency: {group: tara, cancel-in-progress: false}
 jobs:
   tara:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 350
     environment: {name: github-pages, url: "${{ steps.y.outputs.page_url }}"}
     env: {PYTHONUNBUFFERED: "1", IDIL_AYAR: "${{ github.workspace }}/yapay-zeka/ayar-dizin.json"}
     steps:
@@ -19,7 +19,7 @@ jobs:
       - run: |
           sudo apt-get update -q && sudo apt-get install -yq tesseract-ocr-tur poppler-utils antiword catdoc
           pip install -q -r yapay-zeka/requirements-tarama.txt && playwright install --with-deps chromium
-      - run: python yapay-zeka/tara.py --oto --dakika ${{ inputs.dakika || 40 }}
+      - run: python yapay-zeka/tara.py --oto --dakika ${{ inputs.dakika || 300 }}
       - run: |
           python yapay-zeka/dizin.py yayin/bellek
           python -c "import sqlite3; sqlite3.connect('yapay-zeka/bellek.db').execute('PRAGMA wal_checkpoint(TRUNCATE)')"
