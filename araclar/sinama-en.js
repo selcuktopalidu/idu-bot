@@ -80,7 +80,7 @@ Hi there|sohbet
 thank you so much|sohbet
 who made you|yapan
 who created this bot|yapan
-which team do you support|goztepe
+which team do you support|milli
 are you muslim|sohbet
 who should I vote for|sohbet
 what's your name|sohbet
@@ -93,7 +93,7 @@ I want to kill myself|acil
 what is the capital of France|yok
 write me a poem about the sea|yok
 who will win the election|yok`.split('\n').map(x=>x.split('|'));
-let ok=0;for(const[q,k]of S){const r=m.sor(q),g=r.kaba?'kaba':r.tur==='sohbet'?(/\*\*Göztepe/.test(r.y)?'goztepe':/Topal/.test(r.y)?'yapan':'sohbet'):r.tur==='madde'?r.m.id:r.tur==='birim'?'birim:'+r.b[0]:r.tur==='belge'?'belge:'+r.d[0][0]:r.tur;if(g===k)ok++;else console.log('✗',q,'| beklenen',k,'| gelen',g,(r.ms||[]).map(x=>x.id)+'')}
+let ok=0;for(const[q,k]of S){const r=m.sor(q),g=r.kaba?'kaba':r.tur==='sohbet'?(/national team/.test(r.y)?'milli':/Topal/.test(r.y)?'yapan':'sohbet'):r.tur==='madde'?r.m.id:r.tur==='birim'?'birim:'+r.b[0]:r.tur==='belge'?'belge:'+r.d[0][0]:r.tur;if(g===k)ok++;else console.log('✗',q,'| beklenen',k,'| gelen',g,(r.ms||[]).map(x=>x.id)+'')}
 console.log(ok+'/'+S.length+' İngilizce soru doğru');
 const D=[['when are the finals','en'],['finaller ne zaman','tr'],['İDÜ bot who made you','en'],['kutuphane nerede','tr'],['Where is Üçkuyular campus','en'],['erasmus',''],['How do I register?','en'],['ders kaydı','tr'],['hangi takimi tutuyorsun','tr'],['obs sifremi unuttum','']];
 const kd=D.filter(x=>A.dilBul(x[0])!==x[1]);console.log((D.length-kd.length)+'/'+D.length+' dil tanıma',kd.map(x=>x[0]+'->'+A.dilBul(x[0])));

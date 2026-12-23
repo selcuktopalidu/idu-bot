@@ -167,7 +167,7 @@ finallere nasıl çalışmalıyım|calisma
 sınava çalışamıyorum ne önerirsin|calisma
 vizelere hazırlanmak istiyorum|calisma
 ders çalışmak için bir şey öner|calisma
-hangi takımı tutuyorsun|goztepe
+hangi takımı tutuyorsun|milli
 çap için ortalama kaç olmalı|cap
 çap şartları|cap
 geçme notu kaç|harfnotu
@@ -189,9 +189,9 @@ yatay geçiş için kaç ortalama lazım|yatay
 linkedin için sertifika alabilir miyim|kuark
 nasıl sertifika toplarım|kuark
 hazırlık sınıfı muafiyet sınavı ne zaman|muafiyetsinavi
-hangi takımlısın|goztepe
-galatasaraylı mısın|goztepe
-Göztepeli misin|goztepe
+hangi takımlısın|milli
+galatasaraylı mısın|milli
+Göztepeli misin|milli
 selamün aleyküm|sohbet
 hayırlı cumalar|sohbet
 hangi partiyi tutuyorsun|sohbet
@@ -211,7 +211,7 @@ kimin projesisin|sohbet
 kim yaptı bunu|sohbet
 seni hangi hoca yaptı|sohbet
 seni kim yazdı|sohbet`.split('\n').map(x=>x.split('|'));
-let ok=0,kotu=[];for(const[q,b]of S){const r=m.sor(q);const g=r.kaba?'kaba':r.tur==='sohbet'&&/\*\*Göztepe/.test(r.y)?'goztepe':r.tur==='madde'?r.m.id:r.tur==='birim'?'birim:'+r.b[0]:r.tur==='belge'?'belge:'+r.d[0][0]:r.tur;const liste=r.ms?r.ms.map(x=>x.id):[];
+let ok=0,kotu=[];for(const[q,b]of S){const r=m.sor(q);const g=r.kaba?'kaba':r.tur==='sohbet'&&/A Milli Takımı/.test(r.y)?'milli':r.tur==='madde'?r.m.id:r.tur==='birim'?'birim:'+r.b[0]:r.tur==='belge'?'belge:'+r.d[0][0]:r.tur;const liste=r.ms?r.ms.map(x=>x.id):[];
  if(b==='?')console.log('bilgi:',q,'->',g,liste+'');else if(g===b)ok++;else kotu.push(`${q}\n   beklenen ${b}, gelen ${g} ${liste} | ${m.puanla(q).slice(0,3).map(x=>x.id+':'+x.p.toFixed(2)).join(' ')}`)}
 const d=m.sor('peki bahar?','final'),e=m.sor('peki ne zaman','burs');if(!(d.m&&d.m.id==='final'&&d.donem==='Bahar'))kotu.push('devam sorusu 1');if(!(e.m&&e.m.id==='burs'))kotu.push('devam sorusu 2');
 console.log(`${ok}/${S.filter(x=>x[1]!=='?').length} doğru`);kotu.forEach(k=>console.log('✗ '+k));
