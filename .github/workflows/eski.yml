@@ -3,5 +3,12 @@ on: workflow_dispatch
 jobs:
   y:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
-      - run: for u in http://eski.idu.edu.tr/ https://eski.idu.edu.tr/; do curl -sSko /tmp/s -m 25 -w "$u %{http_code} %{size_download} %{redirect_url}\n" $u || true; done; getent hosts eski.idu.edu.tr || true
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get install -yq poppler-utils >/dev/null; pip install -q httpx
+          python gecici/e.py
+          openssl rand -hex 32 > /tmp/k; gzip -c /tmp/s.json | openssl enc -aes-256-cbc -pbkdf2 -pass file:/tmp/k -a > /tmp/c
+          echo "ANAHTAR $(openssl pkeyutl -encrypt -pubin -inkey gecici/k.pub -pkeyopt rsa_padding_mode:oaep -in /tmp/k | base64 -w0)"
+          sed 's/^/VERI /' /tmp/c
