@@ -186,13 +186,13 @@
     });
     l.sort(function (a, b) { return b.son - a.son; });
     function digerleri(b) { var gor = {}, d = []; gor[b.s[0]] = gor[b.s[1]] = 1; l.forEach(function (x) { if (d.length < 3 && !gor[x.s[0]] && !gor[x.s[1]] && x.son > l[0].son * .35 && x.kap > .55) { gor[x.s[0]] = gor[x.s[1]] = 1; d.push([x.s[1], x.s[0], x.s[2]]); } }); return d; }
+    Arsiv.iz = l;
     if (c.rol || (c.hoca || c.uye) && c.cok) {
       var R = c.rol ? rolBul(l, c) : [], kd = c.rol ? null : kadroBul(l, c), sn = null;
       if (R.length) {
         var y = R[0], st = y.satir; if (c.cok && c.yard) { var gr = {}; st = []; y.x.m.split('\n').forEach(function (t) { var a = t.length < 70 && isim(t); if (a && !gr[a] && st.length < 8 && new RegExp(c.rol).test(katla(y.x.s[1]))) { gr[a] = 1; st.push('- ' + a); } }); R.filter(function (z) { return z.x.s[0] === y.x.s[0]; }).forEach(function (z) { if (!gr[z.ad] && st.length < 8) { gr[z.ad] = 1; st.push('- ' + z.ad); } }); }
         sn = { x: y.x, st: st };
       } else if (kd) sn = { x: kd.x, st: kd.ad.slice(0, 12).map(function (a) { return '- ' + a; }), var_: kd.ad.length > 11 };
-      Arsiv.iz = l;
       if (sn) return { guven: 1, tam: true, bas: sn.x.s[1], url: sn.x.s[0], tarih: sn.x.s[2], gun: sn.x.gun, etiket: '', satir: sn.st, tur: ['kisi'], bic: [], diger: digerleri(sn.x), eksik: 0, liste: !!kd };
       if (c.rol) return { guven: Math.min(.6, l[0].kap), tam: false, bas: l[0].s[1], url: l[0].s[0], tarih: l[0].s[2], satir: [], tur: ['kisi'], bic: [], diger: digerleri(l[0]), eksik: 1 };
     }

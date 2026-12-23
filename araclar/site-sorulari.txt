@@ -1,7 +1,4 @@
-ödünç verilen bilgi kaynağı sayısı ve süresi
-lisans öğrencileri ödünç kaç adet süre gün
-ödünç alma süresi kaç gün
-ödünç verme yönergesi
-bap proje bütçe üst limiti tl
-bap bağımsız araştırma projesi üst sınır
-tez projesi destek üst limiti
+!kullanıcı kitap ödünç süresi uzatma hakkı lisans öğrencisi akademik personel
+!gecikme cezası günlük bilgi kaynağı tl borç
+!bap 2026/2 çağrı proje türü üst limit tl
+!bap tez projesi 2026 destek miktarı tl yüksek lisans doktora üst limit
