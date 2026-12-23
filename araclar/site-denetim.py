@@ -116,6 +116,8 @@ for r in S:
     b = kucuk(r["baslik"])
     if not SAY.search(b) or "english" in b or re.search(r"rapor|proje|karar|tutanak|yönetmeli|yönerge", b): continue
     for m in UN.finditer(r["metin"]):
-        c[" ".join(katla(m[2]).split())][re.sub(r"[ .]", "", katla(m[1]))].append((ev(r["url"]), r["baslik"][:38], r["url"].split("?")[-1]))
+        c[" ".join(katla(m[2]).split())][re.sub(r"[ .]", "", katla(m[1]))].append((r["baslik"], r["url"], m[2]))
 for ad, a in sorted(c.items()):
-    if len(a) > 1 and not any(ad != x and x.startswith(ad + " ") for x in c): print("-", ad, "|", " || ".join(f"{u}: " + "; ".join(f"{p}/{q}/{s}" for p, q, s in dict.fromkeys(l)) for u, l in a.items())[:900])
+    if len(a) > 1:
+        for u, l in a.items():
+            for p, q, z in dict.fromkeys(l): print("UU\t" + "\t".join((ad, z.replace("\t", " "), u, p, q)))
