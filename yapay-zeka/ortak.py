@@ -56,7 +56,9 @@ def madde_bol(metin, boy=1100):
         bas_y.append((len(o) - len(o[o.rfind("\n") + 1:]), s.rstrip(':')) if 3 < len(s) < 110 and not re.search(r"[.;,]$", s) else (y, ""))
     if bas_y and bas_y[0][0] > 40: par += bol(metin[:bas_y[0][0]], boy)
     for i, (b, ad) in enumerate(bas_y):
-        son = bas_y[i + 1][0] if i + 1 < len(bas_y) else len(metin); g = metin[yer[i]:son].strip(); no = MADDE.match(g)[1]
+        son = bas_y[i + 1][0] if i + 1 < len(bas_y) else len(metin); g = metin[yer[i]:max(son, yer[i] + 1)].strip()
+        no = MADDE.match(metin[yer[i]:]); no = no[1] if no else ""
+        if not g: continue
         et = f"{no}{' – ' + ad if ad else ''}"
         for j, p in enumerate(bol(g, boy)): par.append((et + (" (devamı)" if j else "") + "\n" + p) if ad or j else p)
     return par

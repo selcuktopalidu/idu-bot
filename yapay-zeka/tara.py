@@ -318,7 +318,9 @@ def calis(tam, dakika=0):
     if AYAR.get("gomme_modeli"): g.degisen |= {r["url"] for r in v.execute("SELECT DISTINCT url FROM parca WHERE vektor IS NULL")}
     g.degisen |= {r["url"] for r in v.execute("SELECT url FROM sayfa WHERE url NOT IN (SELECT url FROM parca)")}
     for u in g.degisen:
-        if v.execute("SELECT 1 FROM sayfa WHERE url=?", (u,)).fetchone(): dizinle(v, u)
+        if v.execute("SELECT 1 FROM sayfa WHERE url=?", (u,)).fetchone():
+            try: dizinle(v, u)
+            except Exception as h: v.rollback(); print("  dizinlenemedi:", u, repr(h)[:120])
     v.execute("INSERT OR REPLACE INTO bilgi VALUES('son_tarama',?)", (simdi(),)); v.commit()
     n = v.execute("SELECT count(*) FROM sayfa").fetchone()[0]
     print(f"{simdi()}  {g.say} sayfa gezildi, {len(g.degisen)} yeni veya değişen, bellekte {n} sayfa, sırada {v.execute('SELECT count(*) FROM kuyruk').fetchone()[0]}, hata {dict(g.hatali)}")

@@ -20,10 +20,12 @@ jobs:
           sudo apt-get update -q && sudo apt-get install -yq tesseract-ocr-tur poppler-utils antiword catdoc
           pip install -q -r yapay-zeka/requirements-tarama.txt && playwright install --with-deps chromium
       - run: python yapay-zeka/tara.py --oto --dakika ${{ inputs.dakika || 300 }}
-      - run: |
+      - if: ${{ !cancelled() }}                    # tarama yarıda kalsa da toplananlar saklanır
+        run: |
           python yapay-zeka/dizin.py yayin/bellek
           python -c "import sqlite3; sqlite3.connect('yapay-zeka/bellek.db').execute('PRAGMA wal_checkpoint(TRUNCATE)')"
-      - uses: actions/cache/save@v4
+      - if: ${{ !cancelled() }}
+        uses: actions/cache/save@v4
         with: {path: yapay-zeka/bellek.db, key: "bellek-${{ github.run_id }}"}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
