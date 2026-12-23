@@ -1234,7 +1234,8 @@
     "diş hekimliği randevu alma",
     "ağız ve diş sağlığı hastanesi randevu",
     "dişçi randevusu",
-    "diş hastanesi saat kaçta randevu açılıyor"
+    "diş hastanesi saat kaçta randevu açılıyor",
+    "diş hastanesi doktorları"
    ],
    "k": [
     "diş randevu"
@@ -1244,6 +1245,10 @@
     [
      "E-Randevu",
      "https://agizdis.idu.edu.tr/e-randevu/"
+    ],
+    [
+     "Hekimlerimiz",
+     "https://agizdis.idu.edu.tr/hekimlerimiz/"
     ],
     [
      "agizdis@idu.edu.tr",
