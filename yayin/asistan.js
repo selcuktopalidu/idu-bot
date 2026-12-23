@@ -298,8 +298,10 @@ var Arsiv;(function (kok, yap) { if (typeof module === 'object' && module.export
         function yumusat(k, a, x) { kat(k, a, x); var y = { g: 'k', k: 'g', b: 'p', p: 'b', d: 't', t: 'd' }[k.slice(-1)]; if (y && k.length > 3) kat(k.slice(0, -1) + y, a * .99, x); }
         yumusat(o.k, 1);
         o.es.forEach(function (e) { yumusat(e, o.en ? .95 : .8, !o.en); });
-        o.idf = (en || s.ust.azami * (o.en ? .6 : .8)) * (o.ek ? .4 : o.az && c.q.length > 1 ? .2 : 1); top += o.idf;
+        o.idf = (en || s.ust.azami * (o.en ? .6 : .8)) * (o.ek ? .4 : o.az && c.q.length > 1 ? .2 : 1);
       });
+      // çok geçen bir söz de sorunun parçasıdır; eksikliği güveni düşürmeli
+      var enIdf = Math.max.apply(null, c.q.map(function (o) { return o.idf; })); c.q.forEach(function (o) { if (!o.az && !o.ek) o.idf = Math.max(o.idf, enIdf * .5); top += o.idf; });
       var l = Object.keys(puan).map(function (i) { var p = puan[i], kp = 0; c.q.forEach(function (o, n) { kp += o.idf * (p.v[n] || 0); }); kp = Math.min(1, kp / top); return { i: +i, kap: kp, p: p.t * (.25 + kp * kp) }; }).sort(function (a, b) { return b.p - a.p; }).slice(0, 26);
       if (!l.length) return null;
       return Promise.all(l.map(function (x) { return s.al('p-' + Math.floor(x.i / s.ust.grup)).then(function (g) { var r = g.p[x.i % s.ust.grup]; x.s = g.s[r[0]]; x.m = r[1]; }); })).then(function () { return sec(l, c); });
