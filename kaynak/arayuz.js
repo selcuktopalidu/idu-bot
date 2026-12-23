@@ -207,7 +207,7 @@
     var c = el('div', 'c'); c.lang = dil; c.appendChild(gizli(bilgi.ad + ': ')); c.appendChild(el('p', 'not', a.tarih ? T('arsKay').replace('{T}', tarihYaz(a.tarih)) + ':' : T('arsKaySiz')));
     var h = el('h2', '', a.bas); h.lang = 'tr'; c.appendChild(h);
     var st = (a.etiket ? [a.etiket] : []).concat(a.satir.filter(function (x) { return x !== a.bas; })).map(function (x) { return x.replace(/\*/g, '').replace(/^[-•·]\s*/, '- '); });
-    var kisa = st.length > 2 && st.every(function (x) { return x.length < 90; }), m = metin(st.map(function (x, i) { var v = x; a.bic.forEach(function (b) { if (v === x) v = x.replace(b, function (t) { return a.tur.indexOf('kisi') >= 0 || !t.trim() ? t : '**' + t.trim() + '**' + (/\s$/.test(t) ? ' ' : ''); }); }); return v; }).join('\n'));
+    var kisa = st.length > 2 && st.every(function (x) { return x.length < 90; }), m = metin(st.map(function (x, i) { var v = x; a.bic.forEach(function (b) { if (v === x) v = x.replace(b, function (t) { return /kisi|sayi/.test(a.tur.join()) || !t.trim() ? t : '**' + t.trim() + '**' + (/\s$/.test(t) ? ' ' : ''); }); }); return v; }).join('\n'));
     [].forEach.call(m.children, function (e) { e.lang = 'tr'; if (kisa) e.classList.add('sik'); }); c.appendChild(m);
     if (a.gun > 400) c.appendChild(el('p', 'uyari', T('arsEski'))); if (T('arsDil')) c.appendChild(el('p', 'not', T('arsDil')));
     c.appendChild(kaynak([a.bas, a.url])); if (r.tur === 'birim') c.appendChild(baglar([[T('birimL'), r.b[1]]]));

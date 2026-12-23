@@ -11,10 +11,14 @@ from ortak import baglan, govde, kelimeler, DUR
 # duyurunun yayımlandığı an, içindeki tarihlerle karışmasın
 YAYIN = re.compile(r"^[ \t]*(\d{1,2} (Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık) 20\d\d|\d\d[./]\d\d[./]20\d\d)[ ,|-]*(\d\d[:.]\d\d([:.]\d\d)?)?[ \t]*$\n?", re.M | re.I)
 
+def birlestir(m):                                          # PDF'te satır sonunda bölünen cümleler
+    m = re.sub(r"\((\d+)\s*\n\s*(\d+)\)", r"(\1\2)", m)
+    return re.sub(r"(?<![.:;!?\n])[ \t]*\n[ \t]*(?=[a-zçğıöşü(])(?![a-zçğıöşü0-9]{1,2}[).-])(?!\(\d+\) [A-ZÇĞİÖŞÜ])", " ", m)
+
 def calis(cikis, v=None):
     v = v or baglan(); cikis = pathlib.Path(cikis); surum = time.strftime("%y%m%d%H%M%S"); d = cikis / surum; d.mkdir(parents=True)
     sayfa = {r["url"]: r for r in v.execute("SELECT url,baslik,tarih,tur FROM sayfa WHERE tur NOT IN ('sss','liste')")}
-    satir = [{"url": r["url"], "metin": YAYIN.sub("", r["metin"]).strip()} for r in v.execute("SELECT url,metin FROM parca ORDER BY url,id") if r["url"] in sayfa]
+    satir = [{"url": r["url"], "metin": YAYIN.sub("", birlestir(r["metin"]) if sayfa[r["url"]]["tur"] == "belge" else r["metin"]).strip()} for r in v.execute("SELECT url,metin FROM parca ORDER BY url,id") if r["url"] in sayfa]
     satir = [r for r in satir if len(r["metin"]) > 25]
     agir, boy, dag = [], [], collections.Counter()
     for r in satir:                                        # başlık ve madde adı metinden ağır basar
