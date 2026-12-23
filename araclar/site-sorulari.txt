@@ -1,0 +1,133 @@
+# kişiler
+hukuk fakültesi dekanı kim
+tıp fakültesi dekanı kim
+diş hekimliği fakültesi dekanı kim
+eğitim fakültesi dekanı kim
+fen edebiyat fakültesi dekanı kim
+güzel sanatlar fakültesi dekanı kim
+mimarlık fakültesi dekanı kim
+sağlık bilimleri fakültesi dekanı
+iktisadi ve idari bilimler fakültesi dekanı kim
+rektör yardımcıları kimler
+genel sekreter kim
+bilgisayar mühendisliği bölüm başkanı kim
+elektrik elektronik mühendisliği bölüm başkanı
+psikoloji bölüm başkanı kim
+biyomedikal mühendisliği hocaları kimler
+matematik bölümü hocaları kimler
+öğrenci işleri daire başkanı kim
+bilgi işlem daire başkanı kim
+personel daire başkanı kim
+kütüphane daire başkanı kim
+sosyal bilimler enstitüsü müdürü kim
+fen bilimleri enstitüsü müdürü kim
+yabancı diller yüksekokulu müdürü kim
+erasmus koordinatörü kim
+bap koordinatörü kim
+engelli öğrenci birimi koordinatörü kim
+kalite koordinatörü kim
+mühendislik fakültesi fakülte sekreteri kim
+Selçuk Topal kimdir
+Cihan Özgür hangi bölümde
+Devrim Ünay kimdir
+# iletişim
+mühendislik fakültesi telefon numarası
+hukuk fakültesi telefon
+bilgi işlem mail adresi
+kütüphane telefonu
+fen bilimleri enstitüsü iletişim
+diş hekimliği fakültesi adresi
+diş hastanesi randevu nasıl alınır
+uluslararası ofis mail adresi
+# tarih ve duyuru
+yemek bursu sonuçları ne zaman açıklanacak
+bap proje çağrısı
+son duyurular neler
+mezuniyet töreni ne zaman
+erasmus öğrenim hareketliliği başvuru tarihleri
+güz dönemi yüksek lisans başvuruları ne zaman
+doktora başvurusu ne zaman
+tezsiz yüksek lisans var mı
+özel yetenek sınavı ne zaman
+yatay geçiş sonuçları
+araştırma görevlisi alımı
+öğretim üyesi ilanı
+hazırlık muafiyet sınavı ne zaman
+yaz okulu ne zaman
+formasyon başvurusu
+kariyer günü ne zaman
+TEKNOFEST
+satranç turnuvası
+futbol takımı sonucu
+# kural ve mevzuat
+zorunlu staj kaç iş günü
+mühendislik fakültesi stajı kaç gün
+tıp fakültesi sınıf geçme notu kaç
+diş hekimliği staj geçme notu
+hazırlığı geçmek için kaç almak gerekir
+çift anadal için ortalama kaç olmalı
+yandal şartları nelerdir
+devamsızlık hakkı yüzde kaç
+yüksek lisans tez savunma süresi
+doktora yeterlik sınavına ne zaman girilir
+etik kurul başvurusu nasıl yapılır
+bap destek limiti ne kadar
+kütüphaneden kaç kitap ödünç alabilirim
+geciken kitap cezası ne kadar
+tez yazım kılavuzu
+intihal oranı yüzde kaç olmalı
+akademik teşvik başvurusu
+yükseltilme ve atanma kriterleri
+öğrenci topluluğu nasıl kurulur
+öğrenci konseyi başkanı kim
+disiplin cezaları nelerdir
+kısmi zamanlı öğrenci nasıl olunur
+kaç ders tekrar alınabilir
+bütünleme sınavına kimler girebilir
+senato kararları
+stratejik plan
+faaliyet raporu
+kurum içi değerlendirme raporu
+kvkk aydınlatma metni
+# bölümler ve birimler
+hangi fakülteler var
+mühendislik fakültesinde hangi bölümler var
+hukuk fakültesi ne zaman kuruldu
+üniversite ne zaman kuruldu
+üniversitenin misyonu nedir
+kaç öğrenci var
+sağlık kültür spor hangi hizmetleri veriyor
+spor salonu ücreti ne kadar
+psikolojik danışmanlık randevusu
+yurt var mı
+kampüste kreş var mı
+kampüste otopark var mı
+araştırma merkezleri neler
+yapay zeka merkezi var mı
+teknoloji transfer ofisi
+sürekli eğitim merkezi kursları
+yabancı öğrenci başvurusu nasıl yapılır
+türkçe öğretim merkezi
+sıfır atık
+gastronomi bölümü var mı
+veterinerlik fakültesi var mı
+wifi şifresi nasıl alınır
+eduroam bağlantısı
+vpn nasıl kurulur
+öğrenci mail adresi nasıl alınır
+# yanıtı olmaması gerekenler
+rektörün maaşı ne kadar
+dolar kaç lira
+istanbul üniversitesi rektörü kim
+gastronomi fakültesi dekanı kim
+kampüste kuaför var mı
+bugün hava nasıl
+en iyi hoca kim
+# İngilizce
+EN who is the dean of the faculty of engineering
+EN how to apply for Erasmus
+EN phone number of the library
+EN graduate application dates
+EN how many days is the compulsory internship
+EN list of student clubs
+EN who is the head of the mathematics department
