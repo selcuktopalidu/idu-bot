@@ -1,7 +1,11 @@
 // node araclar/sinama.js  -> motoru gerçek öğrenci sorularıyla sınar
 const fs=require('fs'),path=require('path'),M=require('../kaynak/motor.js');
 const m=new M(JSON.parse(fs.readFileSync(path.join(__dirname,'../kaynak/bilgi.json'))));
-const S=`hazırlık muafiyet sınavı ne zaman|muafiyetsinavi
+const S=`kütüphaneden kaç kitap ödünç alabilirim|odunc
+geciken kitap cezası ne kadar|odunc
+bap destek limiti ne kadar|baplimit
+kütüphane kaça kadar açık|kutuphane
+hazırlık muafiyet sınavı ne zaman|muafiyetsinavi
 proficiency ne zaman|muafiyetsinavi
 finaller ne zaman|final
 finaler nezaman basliyo|final
@@ -138,7 +142,7 @@ doktora yapmak istiyorum|lisansustu
 kampüste spor salonu var mı|yok
 çift anadal başvurusu|cap
 psikolog var mı|yok
-kitap iade süresi|kutuphane
+kitap iade süresi|odunc
 obs açılmıyor|obs
 derslerim ne zaman başlıyor|donem
 mezuniyet töreni ne zaman|yok
@@ -203,7 +207,7 @@ amk final ne zaman|final
 sıkıntı yaşıyorum şifremi unuttum|sifre
 sikinti var obs acilmiyor|obs
 amcam diplomamı alabilir mi|diploma
-kitap götürmek istiyorum kütüphaneden|kutuphane
+kitap götürmek istiyorum kütüphaneden|odunc
 kendimi aptal gibi hissediyorum|yok
 hangi takımda staj yapabilirim|?
 seni yapan kişi kim|sohbet

@@ -1,4 +1,243 @@
-!kullanıcı kitap ödünç süresi uzatma hakkı lisans öğrencisi akademik personel
-!gecikme cezası günlük bilgi kaynağı tl borç
-!bap 2026/2 çağrı proje türü üst limit tl
-!bap tez projesi 2026 destek miktarı tl yüksek lisans doktora üst limit
+# kişiler
+mühendislik fakültesi dekanı kim
+hukuk fakültesi dekanı kim
+tıp fakültesi dekanı kim
+diş hekimliği fakültesi dekanı kim
+eğitim fakültesi dekanı kim
+fen edebiyat fakültesi dekanı kim
+güzel sanatlar fakültesi dekanı kim
+mimarlık fakültesi dekanı kim
+sağlık bilimleri fakültesi dekanı
+iktisadi ve idari bilimler fakültesi dekanı kim
+rektör yardımcıları kimler
+genel sekreter kim
+bilgisayar mühendisliği bölüm başkanı kim
+elektrik elektronik mühendisliği bölüm başkanı
+psikoloji bölüm başkanı kim
+biyomedikal mühendisliği hocaları kimler
+matematik bölümü hocaları kimler
+öğrenci işleri daire başkanı kim
+bilgi işlem daire başkanı kim
+personel daire başkanı kim
+kütüphane daire başkanı kim
+sosyal bilimler enstitüsü müdürü kim
+fen bilimleri enstitüsü müdürü kim
+yabancı diller yüksekokulu müdürü kim
+erasmus koordinatörü kim
+bap koordinatörü kim
+engelli öğrenci birimi koordinatörü kim
+kalite koordinatörü kim
+mühendislik fakültesi fakülte sekreteri kim
+Selçuk Topal kimdir
+Cihan Özgür hangi bölümde
+Devrim Ünay kimdir
+# iletişim
+mühendislik fakültesi telefon numarası
+hukuk fakültesi telefon
+bilgi işlem mail adresi
+kütüphane telefonu
+fen bilimleri enstitüsü iletişim
+diş hekimliği fakültesi adresi
+diş hastanesi randevu nasıl alınır
+uluslararası ofis mail adresi
+# tarih ve duyuru
+yemek bursu sonuçları ne zaman açıklanacak
+bap proje çağrısı
+son duyurular neler
+mezuniyet töreni ne zaman
+erasmus öğrenim hareketliliği başvuru tarihleri
+güz dönemi yüksek lisans başvuruları ne zaman
+doktora başvurusu ne zaman
+tezsiz yüksek lisans var mı
+özel yetenek sınavı ne zaman
+yatay geçiş sonuçları
+araştırma görevlisi alımı
+öğretim üyesi ilanı
+hazırlık muafiyet sınavı ne zaman
+yaz okulu ne zaman
+formasyon başvurusu
+kariyer günü ne zaman
+TEKNOFEST
+satranç turnuvası
+futbol takımı sonucu
+# kural ve mevzuat
+zorunlu staj kaç iş günü
+mühendislik fakültesi stajı kaç gün
+tıp fakültesi sınıf geçme notu kaç
+diş hekimliği staj geçme notu
+hazırlığı geçmek için kaç almak gerekir
+çift anadal için ortalama kaç olmalı
+yandal şartları nelerdir
+devamsızlık hakkı yüzde kaç
+yüksek lisans tez savunma süresi
+doktora yeterlik sınavına ne zaman girilir
+etik kurul başvurusu nasıl yapılır
+bap destek limiti ne kadar
+kütüphaneden kaç kitap ödünç alabilirim
+geciken kitap cezası ne kadar
+tez yazım kılavuzu
+intihal oranı yüzde kaç olmalı
+akademik teşvik başvurusu
+yükseltilme ve atanma kriterleri
+öğrenci topluluğu nasıl kurulur
+öğrenci konseyi başkanı kim
+disiplin cezaları nelerdir
+kısmi zamanlı öğrenci nasıl olunur
+kaç ders tekrar alınabilir
+bütünleme sınavına kimler girebilir
+senato kararları
+stratejik plan
+faaliyet raporu
+kurum içi değerlendirme raporu
+kvkk aydınlatma metni
+# bölümler ve birimler
+hangi fakülteler var
+mühendislik fakültesinde hangi bölümler var
+hukuk fakültesi ne zaman kuruldu
+üniversite ne zaman kuruldu
+üniversitenin misyonu nedir
+kaç öğrenci var
+sağlık kültür spor hangi hizmetleri veriyor
+spor salonu ücreti ne kadar
+psikolojik danışmanlık randevusu
+yurt var mı
+kampüste kreş var mı
+kampüste otopark var mı
+araştırma merkezleri neler
+yapay zeka merkezi var mı
+teknoloji transfer ofisi
+sürekli eğitim merkezi kursları
+yabancı öğrenci başvurusu nasıl yapılır
+türkçe öğretim merkezi
+sıfır atık
+gastronomi bölümü var mı
+veterinerlik fakültesi var mı
+wifi şifresi nasıl alınır
+eduroam bağlantısı
+vpn nasıl kurulur
+öğrenci mail adresi nasıl alınır
+# yanıtı olmaması gerekenler
+rektörün maaşı ne kadar
+dolar kaç lira
+istanbul üniversitesi rektörü kim
+gastronomi fakültesi dekanı kim
+kampüste kuaför var mı
+bugün hava nasıl
+en iyi hoca kim
+# İngilizce
+EN who is the dean of the faculty of engineering
+EN how to apply for Erasmus
+EN phone number of the library
+EN graduate application dates
+EN how many days is the compulsory internship
+EN list of student clubs
+EN who is the head of the mathematics department
+# ikinci tur
+mimarlık bölüm başkanı kim
+hemşirelik bölüm başkanı kim
+sosyoloji bölümü hocaları kimler
+tıp fakültesi dekan yardımcıları kimler
+fen edebiyat fakültesi dekan yardımcıları
+meslek yüksekokulu müdürü kim
+sağlık hizmetleri meslek yüksekokulu müdürü kim
+Seda Postalcıoğlu mail adresi
+Eyüp Altunsöğüt telefonu
+Meltem Çarlı kim
+fen edebiyat fakültesi telefonu
+erasmus ofisi telefonu
+tıp fakültesi kaç yıl
+hukuk fakültesinde hangi dersler var
+psikoloji bölümü hakkında bilgi
+biyomedikal mühendisliği eğitim dili ne
+peyzaj mimarlığı ingilizce mi
+turnitin nasıl kullanılır
+e-posta şifremi unuttum
+microsoft office lisansı var mı
+yemekhane saatleri
+yemekhane ücreti ne kadar
+satranç topluluğu var mı
+sosyal topluluklar hangileri
+ders programı
+haftalık ders programı matematik
+akademik takvim tıp fakültesi
+staj formları
+muafiyet dilekçesi
+kayıt silme dilekçesi
+mezuniyet için kaç akts gerekir
+tek ders sınavı şartları
+lisansüstü yatay geçiş
+doktora bilim sınavı tarihi
+bahar yarıyılı lisansüstü öğrenci alımı
+tezsiz yüksek lisans ücreti ne kadar
+öğretim görevlisi alım ilanı ne zaman
+sözleşmeli personel alımı
+avukat alım ilanı
+sempozyum ne zaman
+çocuk hakları sempozyumu
+COP31
+üniversite sanayi iş birliği
+aday öğrenci
+tercih edilecek bölümler
+kontenjanlar
+klinik araştırmalar etik kurulu üyeleri
+akreditasyon
+kütüphane kuralları
+kütüphanede kaç kitap var
+cep kütüphanem uygulaması
+tez kontrol formu
+yök atlas
+farabi programı
+uzaktan eğitim sistemi
+organizasyon şeması
+yönetim kurulu üyeleri kimler
+senato üyeleri kimler
+EN tuition fees for international students
+EN is there a preparatory class
+EN who is the rector
+EN mission of the university
+# üçüncü tur
+bap başvuru formu
+bap proje türleri
+endüstri mühendisliği bölüm başkanı kim
+fizyoterapi bölüm başkanı kim
+ebelik bölümü var mı
+beslenme ve diyetetik hocaları kimler
+kamu yönetimi bölümü hocaları kimler
+işletme bölüm başkanı kim
+iktisat bölümü başkanı
+müzik bölümü var mı
+grafik tasarım bölümü
+çocuk gelişimi programı
+yazılım mühendisliği var mı
+yapay zeka mühendisliği var mı
+tıp fakültesi öğrenci sayısı
+kampüsler nerede
+konak yerleşkesi adresi
+kütüphane veri tabanları
+açık erişim arşivi
+yayın teşvik ödülü
+patent başvurusu
+tübitak destekleri
+yaz stajı ne zaman başlıyor
+staj sigortası nasıl yapılıyor
+diploma ne zaman verilir
+diploma fotokopisi
+engelli öğrenci desteği
+engelsiz kampüs
+psikolog var mı
+öğrenci yemek ücreti
+kart kaybettim
+harç iadesi
+kayıt donduran öğrenci ders alabilir mi
+üç ders sınavı
+mazeret sınavı başvurusu
+not itirazı kaç gün içinde yapılır
+azami öğrenim süresi
+yatay geçiş taban puan
+ikinci öğretim var mı
+rektör yardımcısı Ecehan Yeşilova kimdir
+kütüphane çalışma saatleri hafta sonu
+EN how can I contact the international office
+EN Erasmus coordinator
+EN where is the campus
+üniversite yönetim kurulu üyeleri kimler

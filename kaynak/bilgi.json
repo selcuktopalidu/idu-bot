@@ -1036,7 +1036,6 @@
     "kütüphane çalışma saatleri",
     "kütüphane nerede",
     "kütüphane hafta sonu açık mı",
-    "kitap ödünç alma",
     "kitap arama",
     "katalog tarama",
     "kütüphane kaçta kapanıyor"
@@ -2066,6 +2065,79 @@
    ],
    "i": [
     "hazirlik"
+   ]
+  },
+  {
+   "id": "odunc",
+   "b": "Kütüphaneden kaç kitap ödünç alabilirim?",
+   "s": [
+    "kütüphaneden kaç kitap ödünç alabilirim",
+    "kitap ödünç alma süresi",
+    "ödünç kitap kaç gün",
+    "kitap ödünç süresini uzatma",
+    "geciken kitap cezası ne kadar",
+    "kitap gecikme cezası",
+    "aynı anda kaç kitap alabilirim",
+    "ödünç alma kuralları"
+   ],
+   "k": [
+    "ödünç",
+    "gecikme cezası",
+    "kitap iade"
+   ],
+   "c": [
+    "ödünç"
+   ],
+   "y": "- **Lisans ve ön lisans öğrencileri:** 5 kitap, 20 gün.\n- **Yüksek lisans ve doktora öğrencileri, personel:** 10 kitap, 30 gün.\n\nSüre, kitabı başkası ayırtmadıysa iki kez uzatılabilir. Kitap alırken üniversite kimlik kartı gösterilir.\n\n**Geciken kitap cezası:** Yönergedeki 2019 kararında kitap başına ilk 20 gün için günde 0,50, 21. günden sonra 1 TL yazıyor. Tutar değişmiş olabilir, kütüphaneye sorun.",
+   "l": [
+    [
+     "Kütüphane yönergesi",
+     "https://kutuphane.idu.edu.tr/upload/sayfa/1320/kutuphane_yonergesi.pdf"
+    ],
+    [
+     "kutuphane@idu.edu.tr",
+     "mailto:kutuphane@idu.edu.tr"
+    ]
+   ],
+   "n": [
+    "Kütüphane yönergesi, madde 23 ve 31",
+    "https://kutuphane.idu.edu.tr/upload/sayfa/1320/kutuphane_yonergesi.pdf"
+   ],
+   "i": [
+    "kutuphane"
+   ]
+  },
+  {
+   "id": "baplimit",
+   "b": "BAP proje destek limitleri ne kadar?",
+   "s": [
+    "bap destek limiti ne kadar",
+    "bap proje bütçesi",
+    "bap üst limit",
+    "bap hızlı destek projesi limiti",
+    "güdümlü araştırma projesi bütçesi",
+    "bap kaç tl destek veriyor"
+   ],
+   "k": [
+    "bap limit",
+    "bap bütçe",
+    "hızlı destek projesi"
+   ],
+   "c": [],
+   "y": "2026 yılı 2. dönem çağrısında:\n- **Güdümlü Araştırma Projesi (GAP):** en çok 150.000 TL, en çok 24 ay.\n- **Hızlı Destek Projesi (HızDeP):** 50.000 TL.\n\nTez projelerinin koşulları çağrı metninde. Bu dönemin başvuruları 30 Kasım 2026'da bitti; yeni dönemde tutarlar değişebilir.",
+   "l": [
+    [
+     "Çağrı metni",
+     "https://bap.idu.edu.tr/upload/duyuru/4226/bap_2026-2_cagri_metni_v2.pdf"
+    ],
+    [
+     "Çağrı duyurusu",
+     "https://bap.idu.edu.tr/?department=1033&detailType=announcement&detail=4226"
+    ]
+   ],
+   "n": [
+    "BAP Koordinatörlüğü, 2026/2 çağrı metni",
+    "https://bap.idu.edu.tr/upload/duyuru/4226/bap_2026-2_cagri_metni_v2.pdf"
    ]
   }
  ],

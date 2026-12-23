@@ -493,7 +493,6 @@
     "library hours",
     "library opening hours",
     "where is the library",
-    "borrow books",
     "is the library open at weekends"
    ],
    "c": [
@@ -1223,6 +1222,37 @@
    "n": [
     "School of Foreign Languages, proficiency exam announcement",
     "https://ydyo.idu.edu.tr/?department=1093&detailType=announcement&detail=4426"
+   ]
+  },
+  {
+   "id": "odunc",
+   "b": "How many books can I borrow from the library?",
+   "s": [
+    "how many books can i borrow",
+    "library loan period",
+    "borrow books",
+    "late return fee library",
+    "overdue book fine",
+    "renew a library book"
+   ],
+   "c": [
+    "borrow",
+    "overdue"
+   ],
+   "y": "- **Undergraduate and associate degree students:** 5 books for 20 days.\n- **Graduate students and staff:** 10 books for 30 days.\n\nYou can renew twice unless someone else has reserved the book. Bring your university ID card.\n\n**Late fees:** a 2019 decision in the library directive sets 0.50 per day per book for the first 20 days and 1 TL per day after that. The amount may have changed, so please check with the library.",
+   "l": [
+    [
+     "Library directive (Turkish)",
+     "https://kutuphane.idu.edu.tr/upload/sayfa/1320/kutuphane_yonergesi.pdf"
+    ],
+    [
+     "kutuphane@idu.edu.tr",
+     "mailto:kutuphane@idu.edu.tr"
+    ]
+   ],
+   "n": [
+    "Library directive, articles 23 and 31",
+    "https://kutuphane.idu.edu.tr/upload/sayfa/1320/kutuphane_yonergesi.pdf"
    ]
   }
  ],
