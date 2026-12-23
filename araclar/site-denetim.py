@@ -92,3 +92,18 @@ bas("BAŞLIKTA AYNI SAYFADA FARKLI YIL")
 for r in D:
     b = set(re.findall(r"20\d\d-20\d\d", r["baslik"].replace("–", "-"))); m = set(re.findall(r"20\d\d-20\d\d", r["metin"].replace("–", "-")))
     if b and m and not b & m and (r["tarih"] or "") > "2026-06": print("-", b, m, r["tarih"], r["baslik"][:80], r["url"])
+
+# araclar/denetim-bak.txt: "adres parçası | aranacak ifade" satırları için çevresindeki metni yazar
+f = pathlib.Path(__file__).with_name("denetim-bak.txt")
+if f.exists():
+    bas("BAKILACAK YERLER")
+    for l in f.read_text(encoding="utf-8").splitlines():
+        if "|" not in l: continue
+        a, p = (x.strip() for x in l.split("|", 1)); R = [r for r in H if a == "*" or r["url"].endswith(a) or (a[-1] == "*" and a[:-1] in r["url"])]
+        print(f"\n[{a} | {p}] {len(R)}"); n = 0
+        for r in R:
+            if p.isdigit(): print(r["baslik"], "|", r["tarih"], "|", r["url"], "\n", r["metin"][:int(p)].replace("\n", " / ")); continue
+            for m in re.finditer(r"[^\n]{0,90}(?:" + p + r")[^\n]{0,110}", r["baslik"] + "\n" + r["metin"], re.I):
+                n += 1; print("  >", m[0].strip(), "|", r["url"] if a == "*" or a[-1] == "*" else "")
+                break
+            if n > 14: break

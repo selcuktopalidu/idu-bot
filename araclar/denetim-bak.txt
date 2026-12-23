@@ -1,0 +1,64 @@
+department=1092&page=2846 | 420
+department=1092&page=2847 | 420
+department=1093&page=2900 | 420
+department=1081&page=2562 | 420
+department=1081&page=2565 | 420
+department=1053&page=1819 | 420
+department=1089&page=2785 | 420
+department=1087&page=2730 | 420
+department=1090&page=2812 | 420
+department=1100&page=3119 | 420
+department=1100&page=3120 | 420
+department=1024&page=1418 | 420
+department=1052&page=1794 | 420
+department=1025&page=1440 | 420
+department=1095&page=2963 | 420
+department=1095&page=2964 | 420
+department=1021&page=1341 | 420
+department=1021&page=1342 | 420
+department=1021&page=1343 | 420
+department=1052&page=1763 | 420
+department=1086&page=2711 | 420
+department=1084&page=2641 | 420
+department=1058&page=1975 | 420
+department=1082&page=2596 | 420
+department=1061&page=3072 | 420
+department=1053&page=1815 | 420
+department=1020&page=1333 | 420
+department=1021&page=1350 | 420
+department=1086&page=2712 | 420
+department=1094&page=2958 | 420
+department=1097&page=3035 | 420
+department=1024&page=1417 | 420
+department=1030&page=1531 | 420
+www.idu.edu.tr/?page=1207 | 420
+www.idu.edu.tr/?page=1212 | 420
+www.idu.edu.tr/?page=1214 | 420
+id=57&type=2 | 5 Mart
+id=38* | pazar
+department=1021&page=1348 | obs\.idu|öğrenci bilgi sistemi|OBS
+department=1028&page=1493 | Rektör|Karahasano
+department=1043&page=1661 | Rektör
+kurumsal/universitemiz-tarihcesi/ | Rektör
+department=1030&page=1523 | Rektör
+page=1202 | 300
+department=1062&detail=296* | 250
+* | Gürsel Aksel Bul[^\n]{0,12}No ?: ?(?!12)
+* | Uçkuyular|Üçkuyular Mah[^\n]*No ?: ?1[^2]
+department=1066&detail=4197* | izleri
+* | öğlenci|iğrenci\b
+* | üniverstesi|üniveritesi|demokiasi|fakltesi|fakütesi|ensitüsü|mühendsili|henşirelik
+* | tıklayanız|ulaşabilrsiniz|iligili|spsyal|porjesi|züerine|lisnsüstü|ingizlice|inglizce
+* | araştrıma|araştrma|sestek|dentek|ugulama|mevduat|tarafndan|ilişikler|uluslarası|Faliyet Rap|labaratuvar|orjinal
+* | \bdöküman
+* | Ağustor|hazıran|uzündere|karıyer
+* | (?:Sayın )?Rektörümüz[^\n]{0,20}Tunçsiper
+* | Rektör Yardımcı\w* Prof\. Dr\. Berna
+* | ALES[^\n]{0,40}(?:2017|2018|2019|2020)
+* | yönetmeliği?[^\n]{0,60}(?:2017 tarih|30\.?11\.?2017)
+department=1100&page=3110 | 300
+department=1092&page=5264 | 300
+department=1092&page=2834 | Türkçe
+department=1052&page=1741 | %|İngilizce
+* | 299 ?00 ?0[1-9]
+* | covid|pandemi süre|HES kodu
