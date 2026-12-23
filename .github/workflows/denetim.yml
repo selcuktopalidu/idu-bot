@@ -1,0 +1,15 @@
+name: Siteyi denetle
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  denetim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/cache/restore@v4
+        with: {path: yapay-zeka/bellek.db, key: yok, restore-keys: bellek-}
+      - run: pip install -q httpx numpy
+      - run: IDIL_AYAR=$PWD/yapay-zeka/ayar-dizin.json python araclar/site-denetim.py
