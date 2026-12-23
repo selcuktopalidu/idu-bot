@@ -1337,6 +1337,37 @@
    ]
   },
   {
+   "id": "erasmusanlasma",
+   "b": "Erasmus'ta hangi üniversitelerle anlaşma var?",
+   "s": [
+    "erasmus anlaşmalı üniversiteler",
+    "erasmus anlaşmaları",
+    "hangi ülkelere erasmusa gidebilirim",
+    "bölümümün erasmus anlaşması var mı"
+   ],
+   "k": [
+    "anlaşmalı üniversite"
+   ],
+   "y": "Anlaşmalı üniversiteler bölüm bölüm Uluslararası İlişkiler Ofisi'nin sayfasında listeleniyor. Bölümünüz için geçerli anlaşmayı oradan bulabilir, emin olmak için ofise yazabilirsiniz.",
+   "l": [
+    [
+     "Anlaşma listesi",
+     "https://international.idu.edu.tr/?department=1100&page=3122"
+    ],
+    [
+     "erasmus@idu.edu.tr",
+     "mailto:erasmus@idu.edu.tr"
+    ]
+   ],
+   "n": [
+    "Uluslararası İlişkiler Ofisi",
+    "https://international.idu.edu.tr/?department=1100&page=3122"
+   ],
+   "i": [
+    "erasmus"
+   ]
+  },
+  {
    "id": "farabi",
    "b": "Farabi ve Mevlana programları var mı?",
    "s": [

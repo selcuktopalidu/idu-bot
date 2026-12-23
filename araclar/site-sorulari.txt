@@ -1,7 +1,7 @@
-!sağlık bilimleri fakültesi ders programı
+sağlık bilimleri fakültesi ders programı
 ftr haftalık ders programı
-!diş hastanesi doktorları
-!diş hastanesi yönetimi
+diş hastanesi doktorları
+diş hastanesi yönetimi
 diş hastanesi başhekimi kim
 diş hastanesi randevu nasıl alınır
 stratejik plan
@@ -10,12 +10,16 @@ banu alan sümer kim
 hakan gülmez kimdir
 maliye bölüm başkanı kim
 shmyo müdürü kim
-!psikolog var mı
-!psikolojik danışmanlık var mı
+psikolog var mı
+psikolojik danışmanlık var mı
 kalite komisyonu kimlerden oluşuyor
 üniversite kalite komisyonu üyeleri kimler
-uzem iletişim
-!yemek ücreti ne kadar
+bilgisayar mühendisliği bölümü var mı
+formasyon var mı
+matematik bölüm başkanı kim
+tıp fakültesi dekanı kim
+erasmus koordinatörü kim
+yemek ücreti ne kadar
 beslenme ders programı
 endüstri mühendisliği ders programı
 psikoloji ders programı
