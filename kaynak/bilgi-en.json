@@ -1200,6 +1200,30 @@
      "https://www.idu.edu.tr/tum-haber-duyuru.aspx?type=0"
     ]
    ]
+  },
+  {
+   "id": "muafiyetsinavi",
+   "b": "When is the preparatory class proficiency exam?",
+   "s": [
+    "proficiency exam date",
+    "preparatory class exemption exam",
+    "english proficiency exam",
+    "toefl exemption"
+   ],
+   "c": [
+    "proficiency"
+   ],
+   "y": "The School of Foreign Languages holds the exam on **12-13 January 2027**.\n- **Survey:** every preparatory student must fill in the participation survey by 31 December 2026, 23.59.\n- **Equivalent scores (YDS, TOEFL and others):** to start your department in spring without the exam, hand in your score report with a petition at office A107 by 12 January 2027, 17.00.",
+   "l": [
+    [
+     "Announcement and survey",
+     "https://ydyo.idu.edu.tr/?department=1093&detailType=announcement&detail=4426"
+    ]
+   ],
+   "n": [
+    "School of Foreign Languages, proficiency exam announcement",
+    "https://ydyo.idu.edu.tr/?department=1093&detailType=announcement&detail=4426"
+   ]
   }
  ],
  "birimler": {

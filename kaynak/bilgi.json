@@ -1223,6 +1223,10 @@
    "y": "Topluluklar Sağlık, Kültür ve Spor Daire Başkanlığına bağlı. Sayfadaki **Öğrenci Toplulukları** menüsünden listeye bakabilir, katılım için birime yazabilirsiniz.",
    "l": [
     [
+     "Toplulukların listesi",
+     "https://sksdb.idu.edu.tr/?department=1023&page=1396"
+    ],
+    [
      "Sağlık, Kültür ve Spor",
      "https://sksdb.idu.edu.tr/"
     ],
@@ -1368,13 +1372,12 @@
    "s": [
     "hazırlık okumak istiyorum",
     "isteğe bağlı hazırlık",
-    "ingilizce hazırlık",
-    "hazırlık muafiyet sınavı"
+    "ingilizce hazırlık"
    ],
    "k": [
     "hazırlık"
    ],
-   "y": "Hayır, isteğe bağlı hazırlık eğitimi yok. Zorunlu hazırlık eğitimi Kemalpaşa yerleşkesinde. 2026-2027 hazırlık muafiyet sınavı 7-8 Eylül 2026'da yapıldı.",
+   "y": "Hayır, isteğe bağlı hazırlık eğitimi yok. Zorunlu hazırlık eğitimi Kemalpaşa yerleşkesinde.",
    "l": [
     [
      "Yabancı Diller Yüksekokulu",
@@ -1386,6 +1389,7 @@
     "https://oidb.idu.edu.tr/?department=1021&page=1348&menu=1525"
    ],
    "i": [
+    "muafiyetsinavi",
     "kampus"
    ],
    "c": [
@@ -2026,6 +2030,39 @@
    "c": [
     "ales",
     "~doktora"
+   ]
+  },
+  {
+   "id": "muafiyetsinavi",
+   "b": "Hazırlık muafiyet sınavı ne zaman?",
+   "s": [
+    "hazırlık muafiyet sınavı",
+    "hazırlık atlama sınavı ne zaman",
+    "proficiency sınavı",
+    "hazırlık yeterlik sınavı",
+    "toefl ile hazırlık muafiyeti",
+    "yds ile hazırlıktan muaf olmak"
+   ],
+   "k": [
+    "proficiency",
+    "hazırlık muafiyet"
+   ],
+   "c": [
+    "proficiency"
+   ],
+   "y": "Yabancı Diller Yüksekokulu sınavı **12-13 Ocak 2027** tarihlerinde yapıyor.\n- **Anket:** Hazırlık öğrencilerinin tamamı, katılım anketini 31 Aralık 2026 saat 23.59'a kadar doldurmalı.\n- **YDS, TOEFL gibi eşdeğer puanı olanlar:** Bahar döneminde bölümüne başlamak isteyenler, sonuç belgesini dilekçeyle 12 Ocak 2027 saat 17.00'ye kadar A107 numaralı ofise teslim etmeli.",
+   "l": [
+    [
+     "Duyuru ve anket",
+     "https://ydyo.idu.edu.tr/?department=1093&detailType=announcement&detail=4426"
+    ]
+   ],
+   "n": [
+    "Yabancı Diller Yüksekokulu, muafiyet sınavı duyurusu",
+    "https://ydyo.idu.edu.tr/?department=1093&detailType=announcement&detail=4426"
+   ],
+   "i": [
+    "hazirlik"
    ]
   }
  ],

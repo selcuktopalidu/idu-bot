@@ -5,12 +5,12 @@
   function katla(s) { return String(s).replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase().replace(/[çğıöşüâîû]/g, function (h) { return HARF[h]; }); }
   var DUR = {}; 'bir bu su o ve ile de da ki mi mu misin musun icin gibi ben sen biz siz bana beni benim var yok ne nasil nedir neler nelerdir nerede nereden nereye hangi kim kac acaba lutfen peki ya ama cok daha en her olarak olan olur zaman istiyorum lazim gerek hakkinda bilgi universite universitesi izmir demokrasi idu hocam merhaba'.split(' ').forEach(function (k) { DUR[k] = 1; });
   // yalnız soruda anlam taşımayan sözler
-  var SORUDA = {}; 'kimdir kimler nereye nerde neresi kacta kacinci midir mudur mum miyim musunuz misiniz oluyor olacak olabilir olmali yapilir yapiliyor yapmali yapabilirim alabilirim edebilirim bulabilirim ogrenebilirim ogrenmek soyler soyle anlat goster ver verir istiyoruz gerekiyor gerekli bizim sizin bunun bununla ilgili dair kadar sonra once simdi artik tane adi adresi ismi universitenin universitemiz okul okulun okulda a an the is are am was were do does did can could will would should i me my you your we our it its this that what when where which who whom how why much many of to for in on at by from with about and or if have has get need want please tell know any some there universitys university'.split(' ').forEach(function (k) { SORUDA[k] = 1; });
+  var SORUDA = {}; 'kimdir kimler nereye nerde neresi kacta kacinci midir mudur mum miyim musunuz misiniz oluyor olacak olabilir olmali yapilir yapiliyor yapmali yapabilirim alabilirim edebilirim bulabilirim ogrenebilirim ogrenmek soyler soyle anlat hangileri hangisi liste listesi listele list goster ver verir istiyoruz gerekiyor gerekli bizim sizin bunun bununla ilgili dair kadar sonra once simdi artik tane adi adresi ismi universitenin universitemiz okul okulun okulda a an the is are am was were do does did can could will would should i me my you your we our it its this that what when where which who whom how why much many of to for in on at by from with about and or if have has get need want please tell know any some there universitys university'.split(' ').forEach(function (k) { SORUDA[k] = 1; });
   var EK = 'lerimizin larimizin lerinden larindan lerimiz larimiz lerinin larinin lerine larina lerini larini lerin larin leri lari sinin sinda sinde ndan nden ler lar inin unun inda inde unda ini unu ina ine una dan den tan ten nin nun im um in un si su yi yu ya ye da de ta te i u a e'.split(' ');
   function govde(k) { for (var t = 0; t < 2; t++) for (var i = 0; i < EK.length; i++) { var e = EK[i]; if (k.length - e.length >= 4 && k.slice(-e.length) === e) { k = k.slice(0, -e.length); break; } } return k; }
   function kelimeler(s) { return katla(s).replace(/['’][a-z0-9_]+/g, ' ').match(/[a-z0-9]+/g) || []; }
   // aynı şeyi anlatan sözler; soruda soldaki geçince sağdakiler de aranır
-  var ES = { telefon: 'iletisim dahili santral', mail: 'eposta posta', eposta: 'mail', iletisim: 'telefon eposta', ucret: 'harc katki', harc: 'ucret katki', hoca: 'prof ogretim akademik', hocalar: 'akademik prof ogretim kadro', kadro: 'personel akademik', vize: 'ara', but: 'butunleme', yemek: 'yemekhane menu', yemekhane: 'yemek', kulup: 'topluluk', topluluk: 'kulup', psikolog: 'psikolojik danismanlik', psikologla: 'psikolojik danismanlik', spor: 'fitness tesis', part: 'kismi', yari: 'kismi', salonda: 'derslik salon', hibesi: 'hibe', doktor: 'saglik', kurucu: 'kurmak', kulubu: 'topluluk', servis: 'ring otobus ulasim', ring: 'servis otobus', yurt: 'barinma', kontenjan: 'sayisi', staj: 'uygulama', mezuniyet: 'mezun diploma', diploma: 'mezuniyet', kampus: 'yerleske', yerleske: 'kampus', bina: 'yerleske blok', sekreter: 'sekreterlik', dilekce: 'form basvuru', form: 'dilekce belge', etkinlik: 'seminer konferans', seminer: 'konferans etkinlik', burs: 'destek', engelli: 'engelsiz', kayit: 'kaydi', proje: 'arastirma', dekan: 'dekanlik', kuruldu: 'kurulus tarihce', kurulus: 'tarihce kuruldu', saat: 'saatleri', sinav: 'sinavlar', muafiyet: 'intibak', izni: 'izin', cap: 'cift anadal', bologna: 'paketi' };
+  var ES = { telefon: 'iletisim dahili santral', mail: 'eposta posta', eposta: 'mail', iletisim: 'telefon eposta', ucret: 'harc katki', harc: 'ucret katki', hoca: 'prof ogretim akademik', hocalar: 'akademik prof ogretim kadro', kadro: 'personel akademik', vize: 'ara', but: 'butunleme', yemek: 'yemekhane menu', yemekhane: 'yemek', kulup: 'topluluk', topluluk: 'kulup', psikolog: 'psikolojik danismanlik', psikologla: 'psikolojik danismanlik', spor: 'fitness tesis', part: 'kismi', yari: 'kismi', salonda: 'derslik salon', hibesi: 'hibe', kurucu: 'kurmak', kulubu: 'topluluk', servis: 'ring otobus ulasim', ring: 'servis otobus', yurt: 'barinma', kontenjan: 'sayisi', staj: 'uygulama', mezuniyet: 'mezun diploma', diploma: 'mezuniyet', kampus: 'yerleske', yerleske: 'kampus', bina: 'yerleske blok', sekreter: 'sekreterlik', dilekce: 'form basvuru', form: 'dilekce belge', etkinlik: 'seminer konferans', seminer: 'konferans etkinlik', burs: 'destek', engelli: 'engelsiz', kayit: 'kaydi', proje: 'arastirma', dekan: 'dekanlik', kuruldu: 'kurulus tarihce', kurulus: 'tarihce kuruldu', saat: 'saatleri', sinav: 'sinavlar', muafiyet: 'intibak', izni: 'izin', cap: 'cift anadal', bologna: 'paketi' };
   var CEVIR = /*SOZLUK*/{};
   function uzaklik1(a, b) { // tek harf hatası
     if (Math.abs(a.length - b.length) > 1 || a[0] !== b[0]) return false; var i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++;
@@ -18,7 +18,8 @@
   }
   var AYLAR = 'ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık';
   var TUR = [ // soru türü, sorudaki ipucu, yanıtta aranan biçim
-    ['zaman', /\b(ne zaman|kacta|saat kac|hangi gun|hangi tarih|tarih\w*|son gun|son basvuru|kac gibi|when|deadline|what time|dates?)\b/, new RegExp('\\b\\d{1,2}([.]|\\s*[-–]\\s*\\d{1,2})?\\s*(' + AYLAR + ')\\b|\\b\\d{1,2}[./]\\d{1,2}[./]20\\d\\d|\\b\\d{1,2}[.:]\\d{2}\\b|\\b(19|20)\\d\\d yılı|(\\d+\\)?|iki|üç|dört|beş|altı|yedi|on|on beş|otuz) (iş )?(gün|hafta|ay|yıl) (içinde|sonra|önce)|(ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık) ay', 'i')],
+    ['kurulus', /\b(kuruldu|kurulmus\w*|kurulus (yili|tarihi)|founded|established)\b/, /(19|20)\d\d[^\n]{0,90}(kurul(du|mu|an)|öğrenci al|eğitime başla|founded|established)|(kurul(du|mu|an)|founded|established)[^\n]{0,90}(19|20)\d\d/i],
+    ['zaman', /\b(ne zaman|kacta|saat kac|hangi gun|hangi tarih|tarih\w*|son gun|son basvuru|kac gibi|when|deadline|what time|dates?)\b/, new RegExp('\\b\\d{1,2}([.]|\\s*[-–]\\s*\\d{1,2})?\\s*(' + AYLAR + ')\\b|\\b\\d{1,2}[./]\\d{1,2}[./]20\\d\\d|\\b([01]?\\d|2[0-3])[.:][0-5]\\d\\b|\\b(19|20)\\d\\d yılı|(\\d+\\)?|iki|üç|dört|beş|altı|yedi|on|on beş|otuz) (iş )?(gün|hafta|ay|yıl) (içinde|sonra|önce)|(ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık) ay', 'i')],
     ['sure', /\b(sure\w*|kac (is gunu|gun\w*|hafta|ay|yil|yariyil|donem)|how long|how many (days|weeks|years|semesters))\b/, /(\d+\)?|(^|\s)(bir|iki|üç|dört|beş|altı|yedi|sekiz|dokuz|on|yirmi|otuz)( iki| beş)?)\s?(\(\d+\) )?(iş )?(gün|hafta|ay|yıl|yarıyıl|dönem|days|weeks)/i],
     ['kisi', /\b(kim|kimdir|kimler|who|hocasi|hocalari|baskani|dekani|muduru|sekreteri|koordinatoru|danismani|sorumlusu)\b/, /\b(Prof|Doç|Dr|Öğr|Arş|Uzm|Yrd)\.\s?|\b[A-ZÇĞİÖŞÜ][a-zçğıöşü]+ [A-ZÇĞİÖŞÜ]{2,}\b/],
     ['posta', /\b(e ?posta\w*|mail\w*|email)\b/, /[\w.+-]+@[\w-]+\.[\w.]+/],
@@ -63,7 +64,7 @@
     });
     if (dil === 'en') Object.keys(CEVIR).forEach(function (e) { if (e.indexOf(' ') > 0 && h.indexOf(' ' + e) >= 0) { var ks = e.split(' ').map(govde); q.forEach(function (o) { if (ks.indexOf(o.k) >= 0) o.es = kelimeler(CEVIR[e]).map(govde); }); } });
     if (onceki && q.length < 2) kelimeler(onceki).forEach(function (w) { var g = govde(w); if (!DUR[w] && !SORUDA[w] && w.length > 1 && !var_[g]) { var_[g] = 1; q.push({ k: g, es: [], ek: 1 }); } });
-    var t = TUR.filter(function (x) { return x[1].test(h); }).slice(0, 2);
+    var t = TUR.filter(function (x) { return x[1].test(h); }).slice(0, 2); if (t[0] && t[0][0] === 'kurulus') t = [t[0]];
     var bir = null; BIRIM.forEach(function (b) { var m = h.match(b[1]); if (m && (!bir || m[1].length > bir.soz.length)) bir = { ev: b[0], soz: m[1] }; });
     var yer = -1, rol = null; ROLLER.forEach(function (x) { var m, re = new RegExp(' (' + x[1] + ')(?!l[iu][gk])', 'g'); while ((m = re.exec(h))) if (m.index > yer) { yer = m.index; rol = x[0]; } });
     var kisiMi = t.some(function (x) { return x[0] === 'kisi'; }) || rol && q.length < 7 && !/ (gorev|yetki|secim|atama|nasil|mesaj)/.test(h);
@@ -72,7 +73,7 @@
     if (bir) { var bk = kelimeler(bir.soz).map(govde); q.forEach(function (o) { if (bk.indexOf(o.k) >= 0) o.b = 1; }); }
     else if (/ (universite(miz|nin|si)?\w*|university) /.test(h)) bir = { ev: 'www', soz: '' };
     var onc = h.match(/ (\S+) universitesi/); // başka bir üniversitenin kişileri
-    return { q: q, tur: t, h: h, en: dil === 'en', birim: bir, rol: rol, yard: / yardimci| vice /.test(h), cok: / kimler |lari |leri |hocalar/.test(h), hoca: / (hoca|ogretim (uye|eleman)|akademik (kadro|personel)|academic staff|professors)/.test(h), dis: / en (iyi|kotu|kolay|zor|guzel|yakisikli|sevilen) .*(hoca|ogretmen|dekan|akademisyen)/.test(h) || onc && t.some(function (x) { return x[0] === 'kisi'; }) && !/^(demokrasi|idu|izmir|engelsiz|cocuk|bizim|hangi)$/.test(onc[1]) };
+    return { q: q, tur: t, h: h, en: dil === 'en', birim: bir, rol: rol, yard: / yardimci| vice /.test(h), cok: / kimler |lari |leri |hocalar/.test(h), hoca: / (hoca|ogretim (uye|eleman)|akademik (kadro|personel)|academic staff|professors)/.test(h), uye: / uyeleri | members /.test(h), dis: / en (iyi|kotu|kolay|zor|guzel|yakisikli|sevilen) .*(hoca|ogretmen|dekan|akademisyen)/.test(h) || onc && t.some(function (x) { return x[0] === 'kisi'; }) && !/^(demokrasi|idu|izmir|engelsiz|cocuk|bizim|hangi)$/.test(onc[1]) };
   }
 
   Arsiv.prototype.ara = function (soru, dil, onceki) {
@@ -106,7 +107,7 @@
       // çok geçen bir söz de sorunun parçasıdır; eksikliği güveni düşürmeli
       var enIdf = Math.max.apply(null, c.q.map(function (o) { return o.idf; })); c.q.forEach(function (o) { if (!o.az && !o.ek) o.idf = Math.max(o.idf, enIdf * .5); top += o.idf; });
       if (c.birim) s.kovalar('zz' + c.birim.ev).forEach(function (a) { var l = ad[a]['zz' + c.birim.ev] || []; for (var i = 1; i < l.length; i += 2) if (puan[l[i]]) puan[l[i]].ev = 1; });
-      var l = Object.keys(puan).map(function (i) { var p = puan[i], kp = 0; c.q.forEach(function (o, n) { kp += o.idf * Math.max(p.v[n] || 0, p.ev && o.b ? 1 : 0); }); kp = Math.min(1, kp / top); return { i: +i, kap: kp, ev: p.ev, p: p.t * (.25 + kp * kp) * (p.ev ? 1.7 : 1) }; }).sort(function (a, b) { return b.p - a.p; }).slice(0, c.rol || c.hoca ? 48 : 26);
+      var l = Object.keys(puan).map(function (i) { var p = puan[i], kp = 0; c.q.forEach(function (o, n) { kp += o.idf * Math.max(p.v[n] || 0, p.ev && o.b ? 1 : 0); }); kp = Math.min(1, kp / top); return { i: +i, kap: kp, ev: p.ev, p: p.t * (.25 + kp * kp) * (p.ev ? 1.7 : 1) }; }).sort(function (a, b) { return b.p - a.p; }).slice(0, c.rol || c.hoca || c.uye ? 48 : 26);
       if (!l.length) return null;
       return Promise.all(l.map(function (x) { return s.al('p-' + Math.floor(x.i / s.ust.grup)).then(function (g) { var r = g.p[x.i % s.ust.grup]; x.s = g.s[r[0]]; x.m = r[1]; }); })).then(function () { return sec(l, c); });
     });
@@ -141,8 +142,8 @@
   function kadroBul(l, c) {
     var nit = c.q.filter(function (o) { return !o.az && !/^bolum|^fakul|^hoca|^ogretim|^akadem|^kadro|^person|^uye/.test(o.k); }), en = null;
     l.forEach(function (x) {
-      if (!/akademik (personel|kadro)|ogretim (uye|eleman)|academic/.test(katla(x.s[1]))) return; var S = x.m.split('\n').map(function (t) { return t.trim(); }).filter(Boolean), ad = [];
-      S.forEach(function (t, i) { var a = t.length < 90 && isim(t); if (!a) return; var j = i + 1; while (j < S.length && j < i + 4 && !isim(S[j])) j++; var v = gecen(S.slice(i, j).join(' '), c.q), b = gecen(x.s[1], c.q); if (nit.every(function (o) { var n = c.q.indexOf(o); return v[n] || b[n] || x.ev && o.b; }) && ad.indexOf(a) < 0) ad.push(a); });
+      var ktb = katla(x.s[1]); if (c.uye) { var bg = gecen(x.s[1], c.q); if (!nit.length || !nit.every(function (o) { return bg[c.q.indexOf(o)] || x.ev && o.b; }) || !c.birim && !/\/\/www\./.test(x.s[0]) && !/fakul|enstitu|yuksekokul/.test(c.h) && en) return; } else if (!/akademik (personel|kadro)|ogretim (uye|eleman)|academic/.test(ktb)) return; var S = x.m.split('\n').map(function (t) { return t.trim(); }).filter(Boolean), ad = [];
+      S.forEach(function (t, i) { var a = t.length < 90 && isim(t); if (!a) return; var j = i + 1; while (j < S.length && j < i + 4 && !isim(S[j])) j++; var v = gecen(S.slice(i, j).join(' '), c.q), b = gecen(x.s[1], c.q); if (nit.every(function (o) { var n = c.q.indexOf(o); return v[n] || b[n] || x.ev && o.b; }) && !ad.some(function (z) { return z.slice(-12) === a.slice(-12); })) ad.push(a); });
       if (!ad.length) return; if (en && en.x.s[0] === x.s[0]) ad.forEach(function (a) { if (en.ad.indexOf(a) < 0) en.ad.push(a); }); else if (!en || ad.length > en.ad.length + 2) en = { x: x, ad: ad };
     }); return en;
   }
@@ -153,6 +154,7 @@
       var bs = gecen(x.s[1], c.q), bp = 0, tp = 0; c.q.forEach(function (o, n) { tp += o.idf; bp += o.idf * (bs[n] || 0); }); x.bas = bp / tp; x.p *= 1 + .8 * x.bas; if (c.tur.some(function (t) { return /tel|posta|yer/.test(t[0]); }) && /iletisim|contact/.test(katla(x.s[1])) && (!c.birim || x.ev)) { x.p *= 2; x.ilet = 1; }
       if (x.s[2]) { var g = (bugun - Date.parse(x.s[2])) / 864e5; x.gun = g; if (!eskiSoru) x.p *= g < 60 ? 1.15 : g < 330 ? 1 : g < 700 ? .72 : .5; }
       if (x.s[3] === 'sayfa') x.p *= 1.12; else if (/[?&]type=1(&|$)|detailType=news|bulten\./.test(x.s[0])) x.p *= .65; // haberler bilgi sayfalarından sonra gelir
+      if (/kurulu|komisyon|paydas/.test(katla(x.s[1])) && !/ (kurul|komisyon|paydas|uye)/.test(c.h)) x.p *= .55; if (c.en && /signature|name-surname/i.test(x.m)) x.p *= .3;
       if (/mevzuat\.gov\.tr/.test(x.s[0]) && !/ (kanun|madde|mevzuat|yonetmelik|law|regulation)/.test(c.h)) x.p *= .5;
       if (c.birim && !x.ev && c.birim.ev !== 'www' && !/\/\/www\./.test(x.s[0])) x.p *= .75;
       // cümle penceresi
@@ -171,7 +173,7 @@
     });
     l.sort(function (a, b) { return b.son - a.son; });
     function digerleri(b) { var gor = {}, d = []; gor[b.s[0]] = gor[b.s[1]] = 1; l.forEach(function (x) { if (d.length < 3 && !gor[x.s[0]] && !gor[x.s[1]] && x.son > l[0].son * .35 && x.kap > .55) { gor[x.s[0]] = gor[x.s[1]] = 1; d.push([x.s[1], x.s[0], x.s[2]]); } }); return d; }
-    if (c.rol || c.hoca && c.cok) {
+    if (c.rol || (c.hoca || c.uye) && c.cok) {
       var R = c.rol ? rolBul(l, c) : [], kd = c.rol ? null : kadroBul(l, c), sn = null;
       if (R.length) {
         var y = R[0], st = y.satir; if (c.cok && c.yard) { var gr = {}; st = []; y.x.m.split('\n').forEach(function (t) { var a = t.length < 70 && isim(t); if (a && !gr[a] && st.length < 8 && new RegExp(c.rol).test(katla(y.x.s[1]))) { gr[a] = 1; st.push('- ' + a); } }); R.filter(function (z) { return z.x.s[0] === y.x.s[0]; }).forEach(function (z) { if (!gr[z.ad] && st.length < 8) { gr[z.ad] = 1; st.push('- ' + z.ad); } }); }
@@ -194,7 +196,7 @@
     // "kaç öğrenci": sayı, sorulan şeyin hemen önünde olmalı
     var kacUygun = true, ks = c.h.match(/ (?:kac|how many) (\S+)/); if (ks && c.tur.length && !/^(tl|lira|para|gibi|almak|almali\w*|olmali|gerek\w*|al\w*|puan\w*)$/.test(ks[1])) { var kg = govde(ks[1]), ksoz = kelimeler(parca.join(' ')), SAY = /^(\d+|bir|iki|uc|dort|bes|alti|yedi|sekiz|dokuz|on|yirmi|otuz|kirk|elli|yuz|bin)$/, hd = c.q.filter(function (o) { return o.k === kg; })[0]; kacUygun = ksoz.some(function (w, i) { var g = govde(w); return (g === kg || g.indexOf(kg) === 0 || hd && hd.kabul[g]) && ksoz.slice(Math.max(0, i - 3), i).some(function (z) { return SAY.test(z) && !/^20[012]\d$/.test(z); }); }); }
     var gv = b.kap * (cift ? yk2 / cift >= .5 ? 1 : yk2 ? .85 : .6 : 1); if (oz.length === 1 && c.q.length > 1 && !(b.bas > 0) && !(b.ev && c.tur.length)) gv *= .7; if (b.ilet && e.t) gv = Math.max(gv, .85);
-    return { guven: gv, tam: gv >= (c.en ? .6 : .7) && (b.ilet || e.kv >= (c.en ? .6 : .66)) && (!c.tur.length || e.t) && kacUygun, bas: b.s[1], url: b.s[0], tarih: b.s[2], gun: b.gun, etiket: etiket, satir: parca, tur: c.tur.map(function (t) { return t[0]; }), bic: bic, diger: diger, eksik: c.q.filter(function (o) { return !Object.keys(o.kabul).length && !o.ek; }).length };
+    return { guven: gv, tam: gv >= (c.en ? .6 : .7) && (b.ilet || e.kv >= (c.en ? .6 : .69)) && (!c.tur.length || e.t) && kacUygun, bas: b.s[1], url: b.s[0], tarih: b.s[2], gun: b.gun, etiket: etiket, satir: parca, tur: c.tur.map(function (t) { return t[0]; }), bic: bic, diger: diger, eksik: c.q.filter(function (o) { return !Object.keys(o.kabul).length && !o.ek; }).length };
   }
   // hazır yanıt varken siteye bakılsın mı: bakılmayacaksa null, bakılacaksa sitedeki yanıtın aşması gereken güven
   Arsiv.esik = function (r, soru, dil) {
@@ -208,7 +210,7 @@
   // hazır yanıtın bu soruya uymadığı bilinen durumlar
   Arsiv.duzelt = function (r, soru, dil) { return /madde|birim|secenek/.test(r.tur) && coz(soru, dil).dis ? { tur: 'yok', dis: true } : r; };
   // hazır bir yanıt sorudaki bütün konu sözlerini karşılıyor mu
-  Arsiv.kapsar = function (soru, dil, yazi) { var v = {}; kelimeler(yazi).forEach(function (w) { v[govde(w)] = 1; }); v = Object.keys(v); return coz(soru, dil).q.every(function (o) { return o.az || [o.k].concat(o.es).some(function (k) { return v.some(function (t) { return t === k || k.length > 3 && t.indexOf(k) === 0 || t.length > 3 && k.indexOf(t) === 0; }); }); }); };
+  Arsiv.kapsar = function (soru, dil, yazi) { var v = {}; kelimeler(yazi).forEach(function (w) { v[govde(w)] = 1; }); v = Object.keys(v); return coz(soru, dil).q.every(function (o) { return o.az || [o.k].concat(o.es).some(function (k) { return v.some(function (t) { return t === k || k.length > 3 && t.indexOf(k) === 0 || t.length > 3 && k.indexOf(t) === 0 && k.length - t.length < 3; }); }); }); };
   Arsiv.coz = coz; Arsiv.sozluk = function (x) { if (x) CEVIR = x; return CEVIR; };
   return Arsiv;
 }));

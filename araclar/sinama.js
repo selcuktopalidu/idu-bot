@@ -1,7 +1,9 @@
 // node araclar/sinama.js  -> motoru gerçek öğrenci sorularıyla sınar
 const fs=require('fs'),path=require('path'),M=require('../kaynak/motor.js');
 const m=new M(JSON.parse(fs.readFileSync(path.join(__dirname,'../kaynak/bilgi.json'))));
-const S=`finaller ne zaman|final
+const S=`hazırlık muafiyet sınavı ne zaman|muafiyetsinavi
+proficiency ne zaman|muafiyetsinavi
+finaller ne zaman|final
 finaler nezaman basliyo|final
 vize tarihleri|vize
 bütler ne zaman başlıyo|but
@@ -186,7 +188,7 @@ mevzuat|yonetmelik
 yatay geçiş için kaç ortalama lazım|yatay
 linkedin için sertifika alabilir miyim|kuark
 nasıl sertifika toplarım|kuark
-hazırlık sınıfı muafiyet sınavı ne zaman|hazirlik
+hazırlık sınıfı muafiyet sınavı ne zaman|muafiyetsinavi
 hangi takımlısın|goztepe
 galatasaraylı mısın|goztepe
 Göztepeli misin|goztepe
