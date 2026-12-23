@@ -195,3 +195,48 @@ EN tuition fees for international students
 EN is there a preparatory class
 EN who is the rector
 EN mission of the university
+# üçüncü tur
+bap başvuru formu
+bap proje türleri
+endüstri mühendisliği bölüm başkanı kim
+fizyoterapi bölüm başkanı kim
+ebelik bölümü var mı
+beslenme ve diyetetik hocaları kimler
+kamu yönetimi bölümü hocaları kimler
+işletme bölüm başkanı kim
+iktisat bölümü başkanı
+müzik bölümü var mı
+grafik tasarım bölümü
+çocuk gelişimi programı
+yazılım mühendisliği var mı
+yapay zeka mühendisliği var mı
+tıp fakültesi öğrenci sayısı
+kampüsler nerede
+konak yerleşkesi adresi
+kütüphane veri tabanları
+açık erişim arşivi
+yayın teşvik ödülü
+patent başvurusu
+tübitak destekleri
+yaz stajı ne zaman başlıyor
+staj sigortası nasıl yapılıyor
+diploma ne zaman verilir
+diploma fotokopisi
+engelli öğrenci desteği
+engelsiz kampüs
+psikolog var mı
+öğrenci yemek ücreti
+kart kaybettim
+harç iadesi
+kayıt donduran öğrenci ders alabilir mi
+üç ders sınavı
+mazeret sınavı başvurusu
+not itirazı kaç gün içinde yapılır
+azami öğrenim süresi
+yatay geçiş taban puan
+ikinci öğretim var mı
+rektör yardımcısı Ecehan Yeşilova kimdir
+kütüphane çalışma saatleri hafta sonu
+EN how can I contact the international office
+EN Erasmus coordinator
+EN where is the campus
