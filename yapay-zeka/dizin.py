@@ -75,7 +75,7 @@ def calis(cikis, v=None):
     G = 24
     for g in range(0, N, G):
         p = satir[g:g + G]; ur = list(dict.fromkeys(r["url"] for r in p))
-        yaz(f"p-{g // G}", {"s": [[u, sayfa[u]["baslik"], sayfa[u]["tarih"] or "", sayfa[u]["tur"]] for u in ur], "p": [[ur.index(r["url"]), r["metin"]] for r in p]})
+        yaz(f"p-{g // G}", {"s": [[u, sayfa[u]["baslik"], (sayfa[u]["tarih"] or "") if (sayfa[u]["tarih"] or "") <= time.strftime("%Y-%m-%d") else "", sayfa[u]["tur"]] for u in ur], "p": [[ur.index(r["url"]), r["metin"]] for r in p]})
     ust = {"surum": surum, "tarih": time.strftime("%Y-%m-%dT%H:%M"), "sayfa": len(sayfa), "parca": N, "grup": G, "unvan": unvanlar(v), "duyurular": sonlar(v, r"//www\.idu.*type=0(&|$)|//(oidb|sksdb)\..*detailType=announcement"), "etkinlikler": sonlar(v, r"//www\.idu.*type=2(&|$)"), "kova": adlar, "azami": round(math.log(1 + N + .5), 2)}
     (cikis / "dizin.yeni").write_text(json.dumps(ust, separators=(",", ":")), encoding="utf-8"); (cikis / "dizin.yeni").replace(cikis / "dizin.json")
     for e in sorted(x for x in cikis.iterdir() if x.is_dir() and re.fullmatch(r"\d{12}", x.name))[:-2]: shutil.rmtree(e)   # açık sayfalar için bir önceki sürüm kalır

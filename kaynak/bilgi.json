@@ -437,6 +437,34 @@
    ]
   },
   {
+   "id": "tiptakvim",
+   "b": "Tıp Fakültesinin sınav ve ders tarihleri ne?",
+   "s": [
+    "tıp fakültesi akademik takvim",
+    "tıp final sınavı ne zaman",
+    "tıp bütünleme ne zaman",
+    "tıp fakültesi ne zaman açılıyor"
+   ],
+   "k": [
+    "tıp takvim"
+   ],
+   "y": "Tıp Fakültesinin 2026-2027 takvimi üniversite takviminden farklı:\n- **Dönem 1, 2 ve 3:** Güz dersleri 15 Ocak 2027'de bitiyor. Bahar 1 Şubat - 18 Haziran 2027. Dönem sonu final **1-2 Temmuz**, bütünleme **15-16 Temmuz 2027**.\n- **Dönem 4:** Güz dersleri 22 Ocak'ta, bahar dersleri 25 Haziran 2027'de bitiyor. Bütünleme **12-16 Temmuz**.\n- **Dönem 5:** Güz dersleri 8 Ocak'ta, bahar dersleri 4 Haziran 2027'de bitiyor. Bütünleme **21-25 Haziran**.\nOrtak derslerin sınavları üniversite takvimine göre yapılıyor.",
+   "l": [
+    [
+     "Tıp Fakültesi takvimi",
+     "https://tip.idu.edu.tr/?department=1092&detail=1850&detailType=announcement"
+    ]
+   ],
+   "n": [
+    "Tıp Fakültesi, 2026-2027 akademik takvimi",
+    "https://tip.idu.edu.tr/?department=1092&detail=1850&detailType=announcement"
+   ],
+   "i": [
+    "takvim",
+    "final"
+   ]
+  },
+  {
    "id": "kampus",
    "b": "Bölümüm hangi kampüste?",
    "s": [

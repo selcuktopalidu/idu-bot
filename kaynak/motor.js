@@ -175,6 +175,7 @@
     var donem = EN ? (/\bspring/.test(h) ? 'Spring' : /\b(fall|autumn)/.test(h) ? 'Fall' : null) : /\bbahar/.test(h) ? 'Bahar' : /\bguz/.test(h) ? 'Güz' : null;
     if (EN && /\b(exam|final|midterm|test)/.test(h) && /\b(study|studying|prepare|preparing|revise|preparation|practice)\b/.test(h) && !/\bwhen\b/.test(h) && this.ara('calisma')) return { tur: 'madde', m: this.ara('calisma') };
     if (!EN && /(sinav|final|vize|but)\w*/.test(h) && /\b(calis|hazirlan|hazirlik)/.test(h) && !/ne zaman|muafiyet|saat|hazirlik (sinif|atlama)/.test(h) && this.ara('calisma')) return { tur: 'madde', m: this.ara('calisma') };
+    if (!EN && /\btip\b/.test(h) && /\b(final|finaller|but|butunleme|butunlemeler|akademik takvim|takvim\w*|dersler|sinav takvim\w*|donem)\b/.test(h) && !/ders program|kurul|yonerge|gecme|mufredat|uzmanlik|dekan|koordinator/.test(h) && this.ara('tiptakvim')) return { tur: 'madde', m: this.ara('tiptakvim'), p: 1 };
     var bb = this.belgeBul(soru, h); if (bb) return { tur: 'belge', d: bb };
     var p = this.puanla(soru), b = this.birimBul(soru);
     if (b && (!p[0] || p[0].p < 1)) return { tur: 'birim', b: b };

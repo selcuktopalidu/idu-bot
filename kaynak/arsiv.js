@@ -236,13 +236,13 @@
   Arsiv.esik = function (r, soru, dil) {
     if (r.tur === 'belge' && /(yonetmeli|yonerge)\w*\W*$/.test(katla(soru)) || r.tur === 'madde' && r.p >= 1) return null; if (/yok|secenek|belge/.test(r.tur) || r.zayif) return .01; var c = coz(soru, dil);
     if (r.tur === 'birim') return c.tur.length || c.rol || c.q.some(function (o) { return !o.b; }) ? .01 : null;
-    if (r.tur !== 'madde') return null; if (c.birim && c.birim.ev === 'tip' && /^(takvim|final|vize|but|donem)$/.test(r.m.id)) return .7; if (c.rol && !/kim/.test(katla(r.m.b))) { r.eksik = true; return .01; }
+    if (r.tur !== 'madde') return null; if (c.rol && !/kim/.test(katla(r.m.b))) { r.eksik = true; return .01; }
     var t0 = c.tur.length ? c.tur[0][0] : ''; if (r.m.duyuru || r.m.t && (!t0 || t0 === 'zaman')) return null;
     if (t0 && !/^(kisi|yer)$/.test(t0)) { var kp = Arsiv.kapsar(soru, dil, r.m.b + ' ' + r.m.y); if (!kp || !c.tur.some(function (t) { return t[2].test(r.m.y.replace(/\*\*/g, '')); })) { var on = c.q.filter(function (o) { return !o.az; }), kac = on.filter(function (o) { return Arsiv.kapsar(o.k, dil, r.m.b + ' ' + r.m.y); }).length; if (on.length > 1 && kac / on.length >= .6 && kac >= on.length - 1 && c.tur.some(function (t) { return t[2].test(r.m.y.replace(/\*\*/g, '')); })) return null; r.eksik = !kp; return .7; } }
     return Arsiv.kapsar(soru, dil, [r.m.b, (r.m.s || []).join(' '), (r.m.k || []).join(' '), r.m.y].join(' ')) ? null : dil === 'en' ? .62 : .9;
   };
   // hazır yanıtın bu soruya uymadığı bilinen durumlar
-  Arsiv.duzelt = function (r, soru, dil) { return /madde|birim|secenek/.test(r.tur) && coz(soru, dil).dis ? { tur: 'yok', dis: true } : r.tur === 'madde' && r.m.id === 'mazeret' && / sinav| vize| final/.test(' ' + katla(soru)) ? { tur: 'yok' } : r.tur === 'madde' && r.m.id === 'saglik' && /staj/.test(katla(soru)) ? { tur: 'yok' } : r; };
+  Arsiv.duzelt = function (r, soru, dil) { return /madde|birim|secenek/.test(r.tur) && coz(soru, dil).dis ? { tur: 'yok', dis: true } : r.tur === 'madde' && r.m.id === 'mazeret' && / sinav| vize| final/.test(' ' + katla(soru)) ? { tur: 'yok' } : r.tur === 'madde' && r.m.id === 'ogrno' && !/numara|\bno/.test(katla(soru)) ? { tur: 'yok' } : r.tur === 'madde' && r.m.id === 'saglik' && /staj/.test(katla(soru)) ? { tur: 'yok' } : r; };
   // hazır bir yanıt sorudaki bütün konu sözlerini karşılıyor mu
   Arsiv.kapsar = function (soru, dil, yazi) { var v = {}; kelimeler(yazi).forEach(function (w) { v[govde(w)] = 1; }); v = Object.keys(v); return coz(soru, dil).q.every(function (o) { return o.az || [o.k].concat(o.es).some(function (k) { return v.some(function (t) { return t === k || k.length > 3 && t.indexOf(k) === 0 || t.length > 3 && k.indexOf(t) === 0 && k.length - t.length < 3; }); }); }); };
   Arsiv.coz = coz; Arsiv.sozluk = function (x) { if (x) CEVIR = x; return CEVIR; };
