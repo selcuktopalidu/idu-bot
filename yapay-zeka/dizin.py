@@ -13,6 +13,7 @@ YAYIN = re.compile(r"^[ \t]*(\d{1,2} (Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temm
 
 def oncelik(u, r):                                     # eski rapor ve boş formlar güncel sayfaların önüne geçmesin
     if r["tur"] != "belge": return .75 if re.search(r"[?&]type=1(&|$)|detailType=news|//bulten\.", u) else 1
+    if "mevzuat.gov.tr" in u: return .5
     a = ortak.katla(r["baslik"] + " " + u.rsplit("/", 1)[-1])
     return .5 if re.search(r"rapor|bidr|gorev tanim|_gt_|is akis|faaliyet", a) else .6 if re.search(r"form|dilekce|tutanak|beyan|\bkanun", a) else .85
 
@@ -31,7 +32,7 @@ def calis(cikis, v=None):
         for x, k in ((m, 1), (sayfa[r["url"]]["baslik"], 3), (ilk, 1.5)):
             for w in kelimeler(x):
                 if w not in DUR and (len(w) > 1 or w.isdigit()): c[govde(w)] += k
-        boy.append(sum(c.values())); c["zz" + (re.match(r"https?://([^./]+)", r["url"]) or ["", ""])[1]] = 1      # hangi birimin sitesi
+        boy.append(sum(c.values())); c["zz" + (re.match(r"https?://([^./]+)\.idu\.edu\.tr", r["url"]) or ["", ""])[1]] = 1      # hangi birimin sitesi
         if sayfa[r["url"]]["tur"] == "sayfa": c["zysayfa"] = 1
         agir.append(c); dag.update(c.keys())
     N, ort = len(satir), sum(boy) / max(1, len(boy)); ters = collections.defaultdict(list); one = {u: oncelik(u, r) for u, r in sayfa.items()}
