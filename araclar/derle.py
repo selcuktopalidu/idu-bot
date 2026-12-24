@@ -21,7 +21,7 @@ for m in bilgi["maddeler"]:
     for i in m.get("i", []): assert i in idler, f'{m["id"]}: "{i}" diye bir konu yok'
     for t in m.get("t", []): assert t == "*" or t in [x["id"] for x in bilgi["takvim"]], f'{m["id"]}: "{t}" takvimde yok'
 yazi = ""
-for ad, ar in (("temel", "U+0000-00FF,U+2000-206F"), ("ek", "U+0100-024F")):
+for ad, ar in (("temel", "U+0000-00FF,U+2000-206F"), ("ek", "U+0100-0130,U+0132-024F"), ("noktasiz", "U+0131")):
     b = base64.b64encode((k / f"yazi-{ad}.woff2").read_bytes()).decode()
     yazi += f'@font-face{{font-family:"Mona IDU";font-weight:200 900;font-stretch:75% 125%;font-display:swap;unicode-range:{ar};src:url(data:font/woff2;base64,{b}) format("woff2")}}'
 js = oku("arayuz.js").replace("/*BILGI*/null", json.dumps(bilgi, ensure_ascii=False, separators=(",", ":"))).replace("/*YAZI*/''", json.dumps(yazi, ensure_ascii=False)).replace("/*CSS*/''", json.dumps(oku("arayuz.css"), ensure_ascii=False))
