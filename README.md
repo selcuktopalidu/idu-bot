@@ -19,6 +19,10 @@ Bütün sayfalarda sağ altta "İDÜ Bot" düğmesi çıkar. Sunucu, veritabanı
 
 Sitede içerik güvenlik politikası (CSP) varsa `script-src` ve `connect-src` listelerine `https://selcuktopalidu.github.io` ekleyin; satır içi stil için `style-src 'unsafe-inline'`, yazı tipi için `font-src data:` gerekir.
 
+## Paylaşma
+
+Açılıştaki paylaş simgesi ve yanıtların altındaki "Yanıtı paylaş" düğmesi, `asistan.js` dosyasının bulunduğu klasördeki bot sayfasının bağlantısını gönderir. Başka bir sayfa isterseniz satıra `data-paylas="https://…/"` ekleyin. WhatsApp önizlemesi tam adres ister, bot taşınırsa `araclar/derle.py` içindeki `ADRES` değerini değiştirip betiği yeniden çalıştırın.
+
 ## Kendi alan adıyla
 
 `bot.idu.edu.tr` için `selcuktopalidu.github.io` hedefli bir CNAME kaydı açılır, ardından depo sahibinin Settings, Pages bölümünde bu adı "Custom domain" alanına yazması gerekir.

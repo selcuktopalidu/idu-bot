@@ -71,7 +71,7 @@
 @keyframes nab{to{opacity:0}}
 .kays{margin:14px 0 0}.kays p{margin:0 0 6px}.kays a{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:44px;padding:9px 13px;margin-top:6px;color:var(--vurgu);font-weight:650;text-decoration:none;line-height:1.35;background:var(--kopuk);border-radius:12px 3px 12px 3px}.kays a:hover{text-decoration:underline}.kays small{flex:none;font-size:13px;font-weight:500;color:var(--soluk)}
 .uyari{padding:10px 14px;border-radius:12px 3px 12px 3px;box-shadow:inset 0 0 0 2px var(--tur);background:var(--simdi)}
-.din{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;color:var(--soluk);font-size:15px;font-weight:650}.din svg{width:20px;height:20px}.din:hover{color:var(--vurgu)}
+.din{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;color:var(--soluk);font-size:15px;font-weight:650}.din svg{width:20px;height:20px}.din:hover{color:var(--vurgu)}.din+.pay{margin-left:20px}.kucuk [data-is=paylas]{display:none}
 /* yazma alanı */
 .alt{flex:none;position:relative;padding:10px 14px 12px;background:var(--zemin)}
 .tam{position:absolute;z-index:4;left:14px;right:14px;bottom:calc(100% - 4px);margin:0;padding:6px;list-style:none;background:var(--dg);border-radius:14px 4px 14px 4px;box-shadow:0 0 0 2px var(--mavi),0 -14px 34px -10px rgba(8,12,50,.6)}
