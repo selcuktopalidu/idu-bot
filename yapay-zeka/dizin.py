@@ -4,7 +4,7 @@
 
   IDIL_AYAR=ayar-dizin.json python3 dizin.py ../yayin/bellek
 """
-import collections, datetime, json, math, pathlib, re, shutil, sys, time
+import collections, datetime, hashlib, json, math, pathlib, re, shutil, sys, time
 import ortak
 from ortak import baglan, govde, kelimeler, DUR
 
@@ -114,7 +114,32 @@ def etkinlikler(v, bugun=None):                            # duyurulardaki etkin
     for x in l:                                            # aynı etkinliği hem ana site hem fakülte duyurur
         k = {w[:6] for w in ortak.katla(x[1]).split() if len(w) > 4}
         if not any(y[0] == x[0] and (y[4] == x[4] or not x[4]) and len(k & {w[:6] for w in ortak.katla(y[1]).split() if len(w) > 4}) >= min(3, max(1, len(k))) for y in tek): tek.append(x)
-    return tek[:40]
+    return [[x[0], re.sub(r" (Düzenlen\S*|Gerçekleştirilecek)$", "", x[1]), *x[2:], hashlib.md5(x[2].encode()).hexdigest()[:8]] for x in tek[:40]]
+
+def ics(l):                                                # etkinliklerin takvim dosyası: bir gün ve bir saat önce hatırlatır
+    k = lambda t: re.sub(r"([\\,;])", r"\\\1", t).replace("\n", "\\n"); T = lambda d: d.replace("-", "")
+    def kat(x):                                            # satır en çok 75 bayt
+        b, o = x.encode(), []
+        while len(b) > 73:
+            n = 73
+            while b[n] & 0xC0 == 0x80: n -= 1
+            o.append(b[:n]); b = b[n:]
+        return "\r\n ".join(y.decode() for y in o + [b])
+    c = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//IDU//IDU Bot//TR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:İDÜ Etkinlikleri", "X-WR-TIMEZONE:Europe/Istanbul", "REFRESH-INTERVAL;VALUE=DURATION:PT12H", "X-PUBLISHED-TTL:PT12H"]
+    for g, ad, url, son, saat, yer, no in l:
+        c += ["BEGIN:VEVENT", f"UID:{no}@idu-bot", "DTSTAMP:" + time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())]
+        if saat and not son:                               # Türkiye bütün yıl UTC+3
+            b = datetime.datetime.fromisoformat(g + "T" + saat.replace(".", ":")) - datetime.timedelta(hours=3); c += [f"DTSTART:{b:%Y%m%dT%H%M%SZ}", f"DTEND:{b + datetime.timedelta(hours=2):%Y%m%dT%H%M%SZ}"]; ALR = ["-P1D", "-PT1H"]
+        else: c += ["DTSTART;VALUE=DATE:" + T(g), f"DTEND;VALUE=DATE:{datetime.date.fromisoformat(son or g) + datetime.timedelta(1):%Y%m%d}"]; ALR = ["-PT15H"]
+        c += ["SUMMARY:" + k(ad)] + (["LOCATION:" + k(yer)] if yer else []) + ["DESCRIPTION:" + k((f"Başlangıç: {saat}\n" if saat else "") + "Duyuru: " + url), "URL:" + url]
+        for a in ALR: c += ["BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + k(ad), "TRIGGER:" + a, "END:VALARM"]
+        c.append("END:VEVENT")
+    return "\r\n".join(kat(x) for x in c + ["END:VCALENDAR"]) + "\r\n"
+
+def takvim_yaz(cikis, l):
+    d = cikis / "etkinlik"; shutil.rmtree(d, ignore_errors=True); d.mkdir(parents=True)
+    for x in l: (d / (x[6] + ".ics")).write_bytes(ics([x]).encode())
+    (cikis / "etkinlikler.ics").write_bytes(ics(l).encode()); (cikis / "etkinlik.json").write_text(json.dumps(l, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 def sonlar(v, kosul):                                      # her gece yenilenen "son duyurular" ve "etkinlikler"
     gor, l = set(), []
@@ -166,6 +191,7 @@ def calis(cikis, v=None):
         if m and sayfa[u]["tur"] == "sayfa" and "contb.aspx" not in u: evler[m[1]].append([sayfa[u]["baslik"], u, i])
     yaz("sayfalar", evler); yaz("kisiler", kisiler(v, unvanlar(v)))
     ust = {"surum": surum, "tarih": time.strftime("%Y-%m-%dT%H:%M"), "sayfa": len(sayfa), "parca": N, "grup": G, "unvan": unvanlar(v), "duyurular": sonlar(v, r"//www\.idu.*type=0(&|$)|//(oidb|sksdb)\..*detailType=announcement"), "etkinlikler": sonlar(v, r"//www\.idu.*type=2(&|$)"), "yaklasan": etkinlikler(v), "kova": adlar, "azami": round(math.log(1 + N + .5), 2)}
+    takvim_yaz(cikis, ust["yaklasan"])
     (cikis / "dizin.yeni").write_text(json.dumps(ust, separators=(",", ":")), encoding="utf-8"); (cikis / "dizin.yeni").replace(cikis / "dizin.json")
     for e in sorted(x for x in cikis.iterdir() if x.is_dir() and re.fullmatch(r"\d{12}", x.name))[:-2]: shutil.rmtree(e)   # açık sayfalar için bir önceki sürüm kalır
     print("unvan farkı:", len(ust["unvan"])); [print("  ", *x) for x in ust["duyurular"] + ["-"] + ust["yaklasan"]]; print(f"dizin: {len(sayfa)} sayfa, {N} parça, {len(ters)} kök, {sum(f.stat().st_size for f in d.iterdir()) / 1e6:.1f} MB")
