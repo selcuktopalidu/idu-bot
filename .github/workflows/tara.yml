@@ -1,11 +1,27 @@
 name: Siteyi tara ve yayınla
 on:
-  schedule: [{cron: "0 11 * * *"}]   # her gün 14.00 (Türkiye)
+  schedule: [{cron: "53 10 * * *"}, {cron: "23 12 * * *"}, {cron: "41 14 * * *"}]   # her gün 14.00 dolayı (Türkiye); GitHub ilkini atlarsa öbürleri yedek
   workflow_dispatch: {inputs: {dakika: {description: "Tarama süresi (dakika)", default: "300"}}}
-permissions: {contents: read, pages: write, id-token: write}
+permissions: {actions: read, contents: read, pages: write, id-token: write}
 concurrency: {group: tara, cancel-in-progress: false}
 jobs:
+  gerek:                                              # bugünkü tarama yapıldıysa yedekler boş geçer
+    runs-on: ubuntu-latest
+    outputs: {evet: "${{ steps.b.outputs.evet }}"}
+    steps:
+      - id: b
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          n=0
+          if [ "${{ github.event_name }}" = schedule ]; then
+            for i in $(gh api "repos/${{ github.repository }}/actions/workflows/tara.yml/runs?event=schedule&status=success&created=>=$(date -u +%F)" --jq '.workflow_runs[].id'); do
+              n=$((n + $(gh api "repos/${{ github.repository }}/actions/runs/$i/jobs" --jq '[.jobs[]|select(.name=="tara" and .conclusion=="success")]|length')))
+            done
+          fi
+          echo "bugün biten otomatik tarama: $n"; [ "$n" -gt 0 ] && echo "evet=hayir" >> $GITHUB_OUTPUT || echo "evet=evet" >> $GITHUB_OUTPUT
   tara:
+    needs: gerek
+    if: needs.gerek.outputs.evet == 'evet'
     runs-on: ubuntu-latest
     timeout-minutes: 350
     environment: {name: github-pages, url: "${{ steps.y1.outputs.page_url || steps.y2.outputs.page_url }}"}
