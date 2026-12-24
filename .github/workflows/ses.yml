@@ -5,16 +5,14 @@ jobs:
   ses:
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    strategy:
-      fail-fast: false
-      matrix: {include: [{b: chatter, p: chatterbox-tts}, {b: vox, p: voxcpm}, {b: super, p: supertonic}]}
+    strategy: {fail-fast: false, matrix: {j: [0,1,2,3,4,5]}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
       - run: |
-          mkdir cikti; [ ${{ matrix.b }} = super ] || pip install -q 'torch==2.8.0' 'torchaudio==2.8.0' --index-url https://download.pytorch.org/whl/cpu
-          pip install -q ${{ matrix.p }} soundfile 'setuptools<81'; python ${{ matrix.b }}.py
+          mkdir cikti; pip install -q 'torch==2.8.0' 'torchaudio==2.8.0' --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts soundfile 'setuptools<81'; python chatter.py ${{ matrix.j }}
       - if: always()
         run: |
-          git config user.name ses; git config user.email ses@users.noreply.github.com; git checkout --orphan ses-${{ matrix.b }}; git rm -rfq --cached .; git add -f cikti; git commit -qm cikti; git push -f origin ses-${{ matrix.b }}
+          git config user.name ses; git config user.email ses@users.noreply.github.com; git checkout --orphan ses-c${{ matrix.j }}; git rm -rfq --cached .; git add -f cikti; git commit -qm cikti; git push -f origin ses-c${{ matrix.j }}

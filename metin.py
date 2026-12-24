@@ -1,1 +1,12 @@
-A="Merhaba Sayın Rektörüm. Ben İdü Bot, üniversitemizin öğrenci asistanıyım. Finaller ne zaman, burs nasıl alınır? Yanıtı, resmî kaynağıyla birlikte veririm."
+C=[("a0","tr","Merhaba Sayın Rektörüm. Ben İdü Bot, üniversitemizin öğrenci asistanıyım."),
+("a1","tr","Ana sayfamızın sağ alt köşesinde duracağım. Bana dokunan öğrenci, sorusunu hemen sorar."),
+("a2","tr","Finaller ne zaman, burs nasıl alınır? Yanıtı, resmî kaynağıyla birlikte veririm."),
+("a3","tr","Yönetmelik sorularını, madde numarasıyla açıklarım."),
+("a4","tr","Yedi bini aşkın sayfa ve belgeyi taradım. Hocaların iletişim bilgisini, adı yanlış yazılsa bile bulurum."),
+("a5","tr","Haftanın etkinliklerini gösteririm. Zile dokunana, telefonu vaktinde hatırlatır."),
+("a6","tr","İngilizce soruya, İngilizce yanıt veririm."),
+("a7","tr","Görme engelli öğrencilerimiz için, sesli okuma ve büyük yazı sunarım."),
+("a8","tr","Gece gündüz açığım. Yazılanlar, öğrencinin cihazından çıkmaz."),
+("a9","tr","Öğrencimiz aradığını saniyeler içinde bulsun. İzmir'in kalbinde, hizmetinizdeyim."),
+("tr","tr","Hoş geldiniz! Ben İdü Bot. Size yardımcı olmak benim görevim."),
+("en","en","Welcome! I am Idoo Bot. It is my job to help you.")]
