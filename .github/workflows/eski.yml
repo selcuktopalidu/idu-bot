@@ -1,0 +1,14 @@
+name: Eski site yoklama
+on: workflow_dispatch
+jobs:
+  y:
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get install -yq poppler-utils tesseract-ocr tesseract-ocr-tur catdoc >/dev/null; pip install -q httpx
+          python gecici/e.py
+          openssl rand -hex 32 > /tmp/k; gzip -c /tmp/s.json | openssl enc -aes-256-cbc -pbkdf2 -pass file:/tmp/k -a > /tmp/c
+          echo "ANAHTAR $(openssl pkeyutl -encrypt -pubin -inkey gecici/k.pub -pkeyopt rsa_padding_mode:oaep -in /tmp/k | base64 -w0)"
+          sed 's/^/VERI /' /tmp/c
