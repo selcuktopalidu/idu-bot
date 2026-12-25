@@ -1,6 +1,6 @@
 name: Siteyi tara ve yayınla
 on:
-  schedule: [{cron: "53 10 * * *"}, {cron: "23 12 * * *"}, {cron: "41 14 * * *"}]   # her gün 14.00 dolayı (Türkiye); GitHub ilkini atlarsa öbürleri yedek
+  schedule: [{cron: "17,47 11-20 * * *"}]   # 14.17 ile 23.47 arası (Türkiye) yarım saatte bir yoklar; o gün tarama bittiyse boş geçer
   workflow_dispatch: {inputs: {dakika: {description: "Tarama süresi (dakika)", default: "300"}}}
 permissions: {actions: read, contents: read, pages: write, id-token: write}
 concurrency: {group: tara, cancel-in-progress: false}
