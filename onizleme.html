@@ -1044,7 +1044,7 @@ var Sahne = {
     if (yzAdres) { try { konusma = JSON.parse(sessionStorage.getItem(AN + '-yz')) || []; } catch (e) { konusma = []; } }
     var sd = dil; gecmis.forEach(function (x) { dilKur(x[2] === 'en' ? 'en' : 'tr'); yanitla(x[0], x[1] === '*' || x[1] && motor.ara(x[1]) ? x[1] : null, (yzAdres && !x[1] && konusma.filter(function (k) { return k.soru === x[0]; })[0]) || true); }); dilKur(sd);
     if (gecmis.length) setTimeout(function () { ak.scrollTop = ak.scrollHeight; }, 0);
-    if (sayfa) { goster(true); gelenSoru(); window.addEventListener('hashchange', gelenSoru); } else setTimeout(bildir, 1500);
+    if (sayfa) { goster(true); gelenSoru(); window.addEventListener('hashchange', gelenSoru); } else if (location.hash === '#idubot') goster(true); /* afişteki karekod */ else setTimeout(bildir, 1500);
   }
   // yanındaki bilgi.json güncellenmişse onu kullan; okunamazsa gömülü bilgiyle çalış
   var yol = betik && /^https?:/.test(betik.src) ? new URL('bilgi.json', betik.src).href : null;
