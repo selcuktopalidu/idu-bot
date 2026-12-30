@@ -22,7 +22,8 @@ OZELPOSTA = re.compile(r"[\w.+-]+@(?:gmail|hotmail|outlook|icloud|yahoo|yandex|w
 AD = r"[A-ZÇĞİÖŞÜ][A-Za-zÇĞİÖŞÜçğıöşü]+(?:[ \n]+[A-ZÇĞİÖŞÜ][A-Za-zÇĞİÖŞÜçğıöşü]+){1,3}"
 OGRENCI = re.compile(r"(?<!\d)[12]\d{7,10}(?!\d)[ |\n\t]*" + AD + r"|" + AD + r"\d{0,3}[ |\n\t]+[12]\d{7,10}(?!\d)")
 def liste_mi(m): return len(set(OGRENCI.findall(m))) >= 3  # öğrenci adı ve numarası yazan liste: dizine hiç girmez
-def gizle(m): return OZELPOSTA.sub("", CEP.sub("", m))      # cep telefonu ve kişisel e-posta dizine girmez
+SIFREKURAL = re.compile(r"[^\n]*(?:T\.?C\.?[ ]?K[İIi]ML[İIi]K[ ]?(?:NO)?[ ]?[İIi]DU|(?<!\d)\d{11}[ ]?[İIi]DU@|varsay[ıi]lan [şs]ifre)[^\n]*", re.I)   # varsayılan şifre kuralı
+def gizle(m): return SIFREKURAL.sub("", OZELPOSTA.sub("", CEP.sub("", m)))      # cep telefonu ve kişisel e-posta dizine girmez
 
 def birlestir(m):                                          # PDF'te satır sonunda bölünen cümleler
     m = re.sub(r"\((\d+)\s*\n\s*(\d+)\)", r"(\1\2)", m)
